@@ -1,0 +1,261 @@
+{
+  "track": "03-apache-iceberg",
+  "track_name": "Category 3 \u00b7 Direct Apache Iceberg Access",
+  "master": {
+    "filename": "00_cat3_apache_iceberg_full_silent.mp4",
+    "duration_s": 190.0,
+    "duration": "03:10",
+    "size_mb": 6.07,
+    "chapters": [
+      {
+        "filename": "01_aarav_trending_and_lift_silent.mp4",
+        "title": "Demo 1 \u2014 How 50K Iceberg Trends Power Aarav's Live UI (/for-you, /lookbook)",
+        "start_s": 0.0,
+        "end_s": 60.0,
+        "start": "00:00",
+        "end": "01:00",
+        "duration": "01:00"
+      },
+      {
+        "filename": "02_travel_cohort_switch_audit_silent.mp4",
+        "title": "Demo 2 \u2014 Zero-ETL Cohort Refresh Across Travel Cities & Audit (/lookbook)",
+        "start_s": 60.0,
+        "end_s": 122.0,
+        "start": "01:00",
+        "end": "02:02",
+        "duration": "01:02"
+      },
+      {
+        "filename": "03_live_50k_iceberg_htap_join_silent.mp4",
+        "title": "Demo 3 \u2014 Live 3-Way HTAP Join (583.7 ms) & 400 MB Columnar Engine (/)",
+        "start_s": 122.0,
+        "end_s": 190.0,
+        "start": "02:02",
+        "end": "03:10",
+        "duration": "01:08"
+      }
+    ]
+  },
+  "clips": [
+    {
+      "filename": "01_aarav_trending_and_lift_silent.mp4",
+      "title": "Demo 1 \u2014 How 50K Iceberg Trends Power Aarav's Live UI (/for-you, /lookbook)",
+      "act": "Part 1 \u00b7 Zero-ETL Trends in the App",
+      "duration_s": 60.0,
+      "duration": "01:00",
+      "size_mb": 1.77,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Meet Aarav: Lakehouse Trends in 29 ms",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 5",
+          "caption": "See 'Trending in San Francisco'? Computed directly from Apache Iceberg v2 Parquet on GCS!",
+          "route": "/for-you",
+          "start_s": 3.5,
+          "end_s": 13.5,
+          "start": "00:04",
+          "end": "00:14",
+          "dur_s": 10.0
+        },
+        {
+          "tag": "STEP 2 / 5",
+          "caption": "Every item in Aarav's SF evening plan (Wear + Eat + Do) is boosted by real cohort demand",
+          "route": "/for-you",
+          "start_s": 13.5,
+          "end_s": 23.0,
+          "start": "00:14",
+          "end": "00:23",
+          "dur_s": 9.5
+        },
+        {
+          "tag": "STEP 3 / 5",
+          "caption": "Admin header: 'Iceberg HTAP (797 cohort events)' + 1-click 'Iceberg Surging' filter pill",
+          "route": "/lookbook",
+          "start_s": 23.0,
+          "end_s": 34.5,
+          "start": "00:23",
+          "end": "00:34",
+          "dur_s": 11.5
+        },
+        {
+          "tag": "STEP 4 / 5",
+          "caption": "Live cohort stats right on shoppable cards: +26% \u00b7 37% CTR and +50% \u00b7 64% CTR from GCS!",
+          "route": "/lookbook",
+          "start_s": 34.5,
+          "end_s": 47.0,
+          "start": "00:34",
+          "end": "00:47",
+          "dur_s": 12.5
+        },
+        {
+          "tag": "STEP 5 / 5",
+          "caption": "Ranked List (#1\u2013#100, 45 ms DB): dedicated ICEBERG LIFT column (+48%, +26%) for all 100 picks",
+          "route": "/lookbook",
+          "start_s": 47.0,
+          "end_s": 60.0,
+          "start": "00:47",
+          "end": "01:00",
+          "dur_s": 13.0
+        }
+      ]
+    },
+    {
+      "filename": "02_travel_cohort_switch_audit_silent.mp4",
+      "title": "Demo 2 \u2014 Zero-ETL Cohort Refresh Across Travel Cities & Audit (/lookbook)",
+      "act": "Part 2 \u00b7 Dynamic City & Season Cohorts",
+      "duration_s": 62.0,
+      "duration": "01:02",
+      "size_mb": 1.59,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Instant Cohort Shift When Aarav Travels",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 5",
+          "caption": "San Francisco Home (47\u00b0F winter): joins 797 winter-SF cohort events from GCS Parquet (29 ms)",
+          "route": "/lookbook",
+          "start_s": 3.5,
+          "end_s": 13.5,
+          "start": "00:04",
+          "end": "00:14",
+          "dur_s": 10.0
+        },
+        {
+          "tag": "STEP 2 / 5",
+          "caption": "1-click switch to Austin Summit (66\u00b0F spring): now backed by 890 Austin Iceberg cohort events!",
+          "route": "/lookbook",
+          "start_s": 13.5,
+          "end_s": 26.5,
+          "start": "00:14",
+          "end": "00:26",
+          "dur_s": 13.0
+        },
+        {
+          "tag": "STEP 3 / 5",
+          "caption": "Add Tokyo or any future trip -> queries GCS Iceberg live + writes fresh Top-100 in ~1 sec!",
+          "route": "/lookbook",
+          "start_s": 26.5,
+          "end_s": 38.5,
+          "start": "00:26",
+          "end": "00:38",
+          "dur_s": 12.0
+        },
+        {
+          "tag": "STEP 4 / 5",
+          "caption": "Audit Log (20 ms DB): Chicago 0.94s (831 ev) \u00b7 Austin 1.02s (890 ev) \u00b7 SF 1.30s (797 ev)",
+          "route": "/lookbook \u00b7 Audit",
+          "start_s": 38.5,
+          "end_s": 51.0,
+          "start": "00:38",
+          "end": "00:51",
+          "dur_s": 12.5
+        },
+        {
+          "tag": "STEP 5 / 5",
+          "caption": "Lakehouse signal drives commerce: +26.4% Iceberg Lift shown beside Try-On & 4 store links",
+          "route": "/lookbook \u00b7 Try-On",
+          "start_s": 51.0,
+          "end_s": 62.0,
+          "start": "00:51",
+          "end": "01:02",
+          "dur_s": 11.0
+        }
+      ]
+    },
+    {
+      "filename": "03_live_50k_iceberg_htap_join_silent.mp4",
+      "title": "Demo 3 \u2014 Live 3-Way HTAP Join (583.7 ms) & 400 MB Columnar Engine (/)",
+      "act": "Part 3 \u00b7 Zero-ETL GCS Parquet & SQL Proof",
+      "duration_s": 68.0,
+      "duration": "01:08",
+      "size_mb": 2.71,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Live 3-Way HTAP Join Over 50K GCS Rows",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 6",
+          "caption": "How it works: GCS v2 Snappy Parquet -> USING iceberg -> Columnar Engine -> JOIN live PG OLTP",
+          "route": "Architecture",
+          "start_s": 3.5,
+          "end_s": 13.0,
+          "start": "00:04",
+          "end": "00:13",
+          "dur_s": 9.5
+        },
+        {
+          "tag": "STEP 2 / 6",
+          "caption": "LIVE! 50,000 rows \u00b7 583.7 ms 3-way join \u00b7 #1 Espresso Tech-Wool Overshirt: 49 ev, 81.6% CTR!",
+          "route": "/ \u00b7 Iceberg HTAP",
+          "start_s": 13.0,
+          "end_s": 28.0,
+          "start": "00:13",
+          "end": "00:28",
+          "dur_s": 15.0
+        },
+        {
+          "tag": "STEP 3 / 6",
+          "caption": "Both tables live: iceberg_user_interactions (50K) + iceberg_regional_trends (1,560) + flags",
+          "route": "/ \u00b7 Iceberg HTAP",
+          "start_s": 28.0,
+          "end_s": 42.0,
+          "start": "00:28",
+          "end": "00:42",
+          "dur_s": 14.0
+        },
+        {
+          "tag": "STEP 4 / 6",
+          "caption": "Live HTAP fusion: +56.5% Iceberg lift joined with fresh OLTP user_feedback in real time!",
+          "route": "/",
+          "start_s": 42.0,
+          "end_s": 52.0,
+          "start": "00:42",
+          "end": "00:52",
+          "dur_s": 10.0
+        },
+        {
+          "tag": "STEP 5 / 6",
+          "caption": "PostgreSQL EXPLAIN: Hash Left Joins on ic.cohort_ctr, it.trend_lift_pct & user_feedback",
+          "route": "/ \u00b7 EXPLAIN",
+          "start_s": 52.0,
+          "end_s": 61.0,
+          "start": "00:52",
+          "end": "01:01",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 6 / 6",
+          "caption": "Flags enabled: columnar_engine=on (400 MB) + enable_iceberg_reads=on + predicate_pushdown=on",
+          "route": "/ \u00b7 System",
+          "start_s": 61.0,
+          "end_s": 68.0,
+          "start": "01:01",
+          "end": "01:08",
+          "dur_s": 7.0
+        }
+      ]
+    }
+  ]
+}

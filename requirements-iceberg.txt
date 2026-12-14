@@ -1,0 +1,5 @@
+# Dependencies only needed locally to generate Apache Iceberg tables & run tests
+pyarrow>=18.0.0
+pyiceberg[sql-sqlite,gcsfs]>=0.8.0
+sqlalchemy>=2.0.0
+pytest>=8.0.0

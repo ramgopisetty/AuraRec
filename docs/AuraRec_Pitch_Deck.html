@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AuraRec AI — AlloyDB Express Hackathon Pitch Deck (13 Slides)</title>
+<style>
+  :root {
+    --bg: #0b0f17; --card: #121826; --card2: #182133; --border: #263249;
+    --text: #eef2f8; --muted: #93a2bd; --green: #10b981; --green-l: #6ee7b7;
+    --blue: #38bdf8; --blue-l: #7dd3fc; --purple: #a78bfa; --purp-l: #ddd6fe;
+    --amber: #f59e0b; --amber-l: #fcd34d; --red: #f43f5e; --ivory: #f8f6f2;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans); background: #05080f; color: var(--text);
+    height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .topbar {
+    height: 40px; background: #0a0f1c; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+    font-size: 12px; flex-shrink: 0;
+  }
+  .topbar .left { display: flex; align-items: center; gap: 9px; font-weight: 700; color: #fff; }
+  .topbar .controls { display: flex; align-items: center; gap: 7px; }
+  .tbtn {
+    background: var(--card2); border: 1px solid var(--border); color: var(--text);
+    padding: 3px 10px; border-radius: 6px; cursor: pointer; font-size: 11.5px; font-weight: 600;
+  }
+  .tbtn:hover { border-color: var(--green); color: var(--green-l); }
+  .progress { height: 3px; background: #111827; flex-shrink: 0; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--green), var(--blue), var(--purple)); transition: width 0.25s ease; }
+
+  .stage { flex: 1; display: grid; place-items: center; padding: 10px; overflow: hidden; }
+  .slide {
+    display: none;
+    width: min(97vw, calc((100vh - 64px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.68);
+    position: relative;
+    overflow: hidden;
+    padding: 1.9% 3.2% 3.5%;
+    flex-direction: column;
+  }
+  .slide::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--green), var(--blue), var(--purple));
+  }
+  .slide.active { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0.35; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+  .eyebrow { font-size: clamp(8px, 0.78vw, 11px); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-l); flex-shrink: 0; }
+  h1.stitle { font-size: clamp(16px, 2.0vw, 28px); font-weight: 800; margin-top: 1px; color: #fff; letter-spacing: -0.02em; line-height: 1.15; flex-shrink: 0; }
+  .ssub { font-size: clamp(9px, 0.90vw, 13px); color: var(--muted); margin-top: 2px; margin-bottom: 8px; flex-shrink: 0; }
+  .body { flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
+
+  .img-fit {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    background: #080c14; border: 1px solid var(--border); border-radius: 9px; overflow: hidden;
+  }
+  .img-fit.ivory { background: var(--ivory); }
+  .img-fit img, .img-fit video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 9px; flex-shrink: 0; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 8px; text-align: center;
+  }
+  .kpi.g { border-color: var(--green); } .kpi.b { border-color: var(--blue); }
+  .kpi.p { border-color: var(--purple); } .kpi.a { border-color: var(--amber); }
+  .kpi b { display: block; font-size: clamp(14px, 1.6vw, 23px); color: var(--green); line-height: 1.1; }
+  .kpi.b b { color: var(--blue); } .kpi.p b { color: var(--purple); } .kpi.a b { color: var(--amber); }
+  .kpi span { display: block; font-size: clamp(8px, 0.76vw, 10.8px); color: var(--text); font-weight: 700; margin-top: 2px; }
+  .kpi small { display: block; font-size: clamp(7px, 0.64vw, 9px); color: var(--muted); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; min-height: 0; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; min-height: 0; }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; flex-shrink: 0; }
+  .col { display: flex; flex-direction: column; min-height: 0; gap: 4px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px;
+    font-size: clamp(8px, 0.76vw, 10.8px); line-height: 1.38;
+  }
+  .card h4 { font-size: clamp(8.5px, 0.84vw, 11.8px); color: var(--green-l); margin-bottom: 3px; font-weight: 800; }
+  .code {
+    background: #080c14; border: 1px solid var(--border); border-radius: 7px; padding: 6px 9px;
+    font-family: var(--mono); font-size: clamp(7.2px, 0.68vw, 9.7px); color: #dbeafe;
+    white-space: pre-wrap; line-height: 1.35; flex-shrink: 0;
+  }
+  .cap { font-size: clamp(7.2px, 0.68vw, 9.6px); color: var(--blue-l); text-align: center; font-weight: 700; flex-shrink: 0; }
+  .rchip {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 5px 8px; text-align: center;
+  }
+  .rchip code { display: block; font-family: var(--mono); font-weight: 800; font-size: clamp(8.5px, 0.8vw, 11px); }
+  .rchip span { font-size: clamp(7px, 0.64vw, 9px); color: var(--muted); }
+
+  .sfoot {
+    position: absolute; bottom: 0; left: 3.2%; right: 3.2%; height: 24px;
+    border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
+    font-size: clamp(7.2px, 0.66vw, 9.5px); color: var(--muted); background: var(--bg);
+  }
+  code { font-family: var(--mono); font-size: 0.94em; }
+
+  table.ft { width: 100%; border-collapse: collapse; font-size: clamp(7.8px, 0.74vw, 10.6px); line-height: 1.32; }
+  table.ft th { text-align: left; padding: 6px 8px; background: var(--card2); color: var(--blue-l); border-bottom: 1px solid var(--border); font-weight: 800; }
+  table.ft td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.ft.flog { font-size: clamp(8.2px, 0.77vw, 11.0px); line-height: 1.35; }
+  table.ft.flog th { padding: 7px 9px; }
+  table.ft.flog td { padding: 7.5px 9px; }
+  .fy-zoom img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.26); transform-origin: center 54%; }
+  table.ft tr.active-row td { background: rgba(16,185,129,0.09); }
+  table.ft tr.dead-row td { background: rgba(244,63,94,0.09); }
+  .sev { display: inline-block; padding: 1px 6px; border-radius: 999px; font-weight: 800; font-size: 0.82em; border: 1px solid; white-space: nowrap; }
+  .sev.crit { color: var(--red); border-color: var(--red); background: rgba(244,63,94,0.14); }
+  .sev.high { color: var(--amber-l); border-color: var(--amber); background: rgba(245,158,11,0.14); }
+  .sev.med  { color: var(--blue-l); border-color: var(--blue); background: rgba(56,189,248,0.14); }
+
+  @media print {
+    body { height: auto; overflow: visible; background: #0b0f17; }
+    .topbar, .progress { display: none !important; }
+    .stage { display: block; padding: 0; }
+    .slide { display: flex !important; width: 100%; border: none; border-radius: 0; page-break-after: always; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="left">
+      <span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#10b981,#0ea5e9);color:#04131a;font-weight:900;">A</span>
+      <span>AuraRec AI · AlloyDB Express Hackathon (rev 00006-jb4 · gemini-4-neon)</span>
+    </div>
+    <div class="controls">
+      <button class="tbtn" onclick="go(-1)">← Prev</button>
+      <span id="counter" style="font-family:var(--mono);color:var(--blue-l);min-width:58px;text-align:center;">1 / 13</span>
+      <button class="tbtn" onclick="go(1)">Next →</button>
+      <button class="tbtn" onclick="show(11)">▶ Video</button>
+      <button class="tbtn" onclick="document.documentElement.requestFullscreen?.()">⛶ Fullscreen</button>
+      <button class="tbtn" onclick="window.print()">🖨 Print / PDF</button>
+    </div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="pbar"></div></div>
+
+  <div class="stage">
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active">
+      <div class="two" style="grid-template-columns:1.38fr 1fr;align-items:center;gap:20px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div><span style="background:rgba(16,185,129,0.14);border:1px solid var(--green);color:var(--green-l);padding:4px 12px;border-radius:999px;font-size:clamp(8px,0.75vw,10.5px);font-weight:800;letter-spacing:0.06em;">ALLOYDB EXPRESS HACKATHON · DEC 7–14, 2026 · CAT. 4 BEST COMBO</span></div>
+          <div style="font-size:clamp(32px,4.2vw,60px);font-weight:900;letter-spacing:-0.03em;line-height:1.02;background:linear-gradient(135deg,#fff 40%,#6ee7b7 80%,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AuraRec AI</div>
+          <div style="font-size:clamp(13px,1.5vw,21px);color:var(--blue-l);line-height:1.26;">3-Page Serverless Multimodal Lifestyle Recommendation Platform on AlloyDB Express</div>
+          <div style="font-size:clamp(9px,0.88vw,12.5px);color:var(--muted);line-height:1.45;">Minimalist consumer <code>/for-you</code> persona review, instant <b>38.7 ms</b> <code>/lookbook</code> Top-100 with Virtual Try-On &amp; online purchase links, future-travel auto-recompute, and a live SQL/EXPLAIN Studio — on <b style="color:#fff;">one auto-pausing PostgreSQL 18.4 database</b>.</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="card" style="border-color:var(--green);"><h4>AI Search + Geo</h4><span style="color:var(--muted);">ScaNN + Image Embed + BM25 + PostGIS</span></div>
+            <div class="card" style="border-color:var(--purple);"><h4 style="color:var(--purple);">AI Functions + Batch</h4><span style="color:var(--muted);">7× SQL ai.* + 100-Row 25× Lower Cost</span></div>
+            <div class="card" style="border-color:var(--blue);"><h4 style="color:var(--blue-l);">Direct Iceberg HTAP</h4><span style="color:var(--muted);">50K GCS Parquet Rows · Zero-ETL</span></div>
+            <div class="card" style="border-color:var(--amber);"><h4 style="color:var(--amber-l);">Friction Log (Cat. 5)</h4><span style="color:var(--muted);">18 Verified PG 18 &amp; Gemini 4 Findings</span></div>
+          </div>
+          <div class="three" style="gap:8px;">
+            <div class="rchip" style="border-color:var(--green);"><code style="color:var(--green-l);">/for-you</code><span>Minimal Persona Review</span></div>
+            <div class="rchip" style="border-color:var(--purple);"><code style="color:var(--purp-l);">/lookbook</code><span>Top-100 + Try-On + Travel</span></div>
+            <div class="rchip" style="border-color:var(--blue);"><code style="color:var(--blue-l);">/</code><span>Real-Time SQL Studio</span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;height:94%;min-height:0;">
+          <div class="img-fit" style="border-color:var(--green);border-width:2px;"><img src="images/sample-demo-look.jpg" alt="Deep Autumn fashion flatlay" style="object-fit:cover;" /></div>
+          <div class="card" style="flex-shrink:0;">
+            <h4>LIVE PRODUCTION DEPLOYMENT (us-west1)</h4>
+            • <b>Cloud Run:</b> <code>aurarec-api-00006-jb4</code> (min=0 · 24 API paths)<br/>
+            • <b>AlloyDB Express:</b> PG 18.4 · 6s setup · auto-pause $0 idle<br/>
+            • <b>Catalog:</b> 120 items · 1,000 Top-100 rows · 86 editorial JPEGs<br/>
+            • <b>Iceberg v2:</b> 51,560 GCS Parquet rows · <b>Zero ETL</b><br/>
+            • <b>Models:</b> <code>gemini-4-neon</code> + <code>3.1-flash-lite-image</code> (0 legacy 2.5)
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>https://aurarec-api-815285974600.us-west1.run.app · Project: pso-query-benchmark · 100% Serverless</span><span>1 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 2: BEFORE / AFTER -->
+    <section class="slide">
+      <div class="eyebrow">01 · The Problem &amp; Why AlloyDB Express</div>
+      <h1 class="stitle">From 5 Fragmented Services to 1 Serverless Database Engine</h1>
+      <div class="ssub">Multimodal personalization shouldn't require maintaining a vector DB, search cluster, geo DB, ETL lakehouse, and LLM middleware.</div>
+      <div class="body">
+        <div class="img-fit"><img src="images/before-after-consolidation.jpg" alt="Before vs After consolidation" /></div>
+        <div class="kpi-row">
+          <div class="kpi g"><b>5 → 1</b><span>Unified PG 18 Engine</span><small>Vector+BM25+Geo+AI+Iceberg</small></div>
+          <div class="kpi b"><b>6 sec</b><span>Cluster + Primary Setup</span><small>3s cluster + 3s instance</small></div>
+          <div class="kpi p"><b>0 ETL</b><span>Direct GCS Iceberg</span><small>51,560 live Parquet rows</small></div>
+          <div class="kpi a"><b>$0 idle</b><span>True Scale-to-Zero</span><small>Auto-pause + Cloud Run min=0</small></div>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · AlloyDB Express Hackathon (Dec 2026) · Best Combo + Best Friction Log</span><span>2 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 3: ARCHITECTURE -->
+    <section class="slide">
+      <div class="eyebrow">02 · Serverless Cloud Architecture</div>
+      <h1 class="stitle">Co-Located End-to-End Serverless Stack in us-west1</h1>
+      <div class="ssub">Zero static IP exposure: Cloud Run connects over mTLS via pooled AlloyDB Python Connector (1.2 ms warm) with Secret Manager credentials.</div>
+      <div class="body">
+        <div class="img-fit" style="border-color:var(--blue);"><img src="images/architecture-diagram.jpg" alt="Serverless architecture diagram" /></div>
+        <div class="card" style="text-align:center;color:var(--blue-l);border-color:var(--blue);flex-shrink:0;">
+          <b>LIVE (pso-query-benchmark · us-west1):</b> Cloud Run <code>aurarec-api-00006-jb4</code> (min=0, IAM-auth + <code>local_proxy.py</code>) · AlloyDB Express <code>aurarec-express-v2</code> (PG 18.4, 8 ext, 9 flags, 400 MB Columnar, 9 PG + 2 Iceberg tables) · GCS <code>gs://pso-query-benchmark-aurarec-usw1</code> (UBLA, PAP, CSEK-restricted, per-cluster SA) · Vertex AI <code>global</code>: <code>gemini-4-neon</code> &amp; <code>3.1-flash-lite-image</code>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · AlloyDB Express Hackathon (Dec 2026)</span><span>3 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 4: PIPELINE & PRECOMPUTE PATTERN -->
+    <section class="slide">
+      <div class="eyebrow">03 · Multimodal Pipeline &amp; Production Precompute Pattern</div>
+      <h1 class="stitle">From 23.1s Live AI SQL to 38.7 ms Instant Storefront Reads (~600× Faster)</h1>
+      <div class="ssub">Pair offline 100-row Smart Batching (<code>AIFunctionApply</code>, 25× lower cost) with atomic Top-100 snapshots in AlloyDB Express.</div>
+      <div class="body">
+        <div class="img-fit"><img src="images/recommendation-pipeline.jpg" alt="3-Way Multimodal Recommendation Pipeline" /></div>
+        <div class="three" style="flex-shrink:0;">
+          <div class="card" style="border-color:var(--green);">
+            <h4>Batch-to-Instant Precompute</h4>
+            • Live 16-feature AI pipeline: <b>23.14s</b> warm (SQL Studio)<br/>
+            • Offline 100-row Smart Batching: <b>25× lower</b> EXPLAIN cost<br/>
+            • Atomic Top-100 per (user, trip) → <b>38.7 ms DB reads</b><br/>
+            • Future-travel HTAP recompute: <b>913 ms – 1.38s</b> warm
+          </div>
+          <div class="card" style="border-color:var(--blue);">
+            <h4 style="color:var(--blue-l);">Unified Multimodal Search + Geo</h4>
+            • <code>gemini-embedding-2</code> (768-dim MRL L2-normalized, F4)<br/>
+            • Text + raw photo share one vector space inside SQL<br/>
+            • 3-way RRF: <b>ScaNN</b> + <code>pg_textsearch</code> <b>BM25</b> + photo<br/>
+            • PostGIS GiST <code>ST_DWithin</code> exact km + 13 travel presets
+          </div>
+          <div class="card" style="border-color:var(--purple);">
+            <h4 style="color:var(--purp-l);">Responsible AI &amp; Privacy-First</h4>
+            • <code>gemini-4-neon</code> maps complexion → 12-season palette<br/>
+            • Height/weight → constructive proportion &amp; fit tips<br/>
+            • Studio <code>/</code> uploads ephemeral (not stored; 1d GCS TTL)<br/>
+            • <code>/for-you</code> &amp; <code>/lookbook</code> avatars are explicit opt-in
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · db/05_precomputed_lookbook.sql · Batch-to-Instant Architecture</span><span>4 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 5: NEW /for-you MINIMAL PERSONA -->
+    <section class="slide">
+      <div class="eyebrow">04 · New Experience: Consumer Persona App (/for-you · alias /persona)</div>
+      <h1 class="stitle">Zero-Jargon Minimalist Review — With 1-Tap In-Place &ldquo;On Me&rdquo; Flip</h1>
+      <div class="ssub">Warm-ivory editorial UX for everyday shoppers: no SQL or ScaNN jargon, just calm decisions recorded live to AlloyDB.</div>
+      <div class="body">
+        <div class="three" style="flex:1;min-height:0;">
+          <div class="col">
+            <div class="img-fit ivory fy-zoom" style="border-color:var(--green);border-width:2px;"><img src="screenshots/aarav_fy_01_review_item.png" alt="Aarav For You Review Item Photo" /></div>
+            <div class="cap" style="color:var(--green-l);">1. Review Picks — Aarav Flatlay (89% · $310 · Shop ↗)</div>
+          </div>
+          <div class="col">
+            <div class="img-fit ivory fy-zoom" style="border-color:var(--purple);border-width:2px;"><img src="screenshots/aarav_fy_02_on_me.png" alt="Aarav For You On Me Virtual Try-On" /></div>
+            <div class="cap" style="color:var(--purp-l);">2. Tap &ldquo;✨ On Me&rdquo; — Aarav In-Place Try-On</div>
+          </div>
+          <div class="col">
+            <div class="img-fit ivory fy-zoom" style="border-color:var(--blue);border-width:2px;"><img src="screenshots/aarav_fy_03_todays_plan.png" alt="Aarav For You Todays Plan Trio" /></div>
+            <div class="cap" style="color:var(--blue-l);">3. Today&rsquo;s Plan — SF Wear + Eat + Golden Gate</div>
+          </div>
+        </div>
+        <div class="four">
+          <div class="card" style="border-color:var(--green);"><h4>Keyboard &amp; Card Flow</h4><code>← Skip · S Save · → Love · Space Try On · Undo</code> · Collapsed <i>More details &amp; stores ▾</i></div>
+          <div class="card" style="border-color:var(--purple);"><h4 style="color:var(--purp-l);">In-Place Try-On Flip</h4><code>Item Photo | ✨ On Me</code> swaps flatlay onto Aarav without opening any modal or leaving flow</div>
+          <div class="card" style="border-color:var(--blue);"><h4 style="color:var(--blue-l);">Browse, Bag &amp; Trips</h4>Pinterest photo wall + Saved wardrobe budget ($310) + 3-field <i>Going somewhere?</i> sheet</div>
+          <div class="card" style="border-color:var(--amber);"><h4 style="color:var(--amber-l);">Zero Separate Backend</h4>Same <b>38.7 ms</b> AlloyDB API; every skip, save, love &amp; outbound link click recorded live</div>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · Live Route: /for-you (alias /persona) · 0 Console Errors</span><span>5 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 6: NEW /lookbook TOP-100 & VIRTUAL TRY-ON -->
+    <section class="slide">
+      <div class="eyebrow">05 · New Experience: Precomputed Top-100 Lookbook (/lookbook)</div>
+      <h1 class="stitle">Click-Photo Virtual Try-On, Online Shopping Links &amp; Future Travel</h1>
+      <div class="ssub">4 stored demographic profiles · 120 embedded items (86 editorial JPEGs) · 1,000 ranked rows · 4 curated retailer links per item.</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.38fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--purple);border-width:2px;"><img src="screenshots/aarav_lb_04_tryon_cognac.png" alt="Virtual Try-On Before After Aarav" /></div>
+            <div class="cap" style="color:var(--purp-l);">▲ Aarav Before/After Try-On: <code>gemini-3.1-flash-lite-image</code> + 3-model picker · +26.4% Iceberg · 4 shop links</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;min-height:0;">
+            <div class="col" style="flex:1;">
+              <div class="img-fit" style="border-color:var(--green);"><img src="screenshots/aarav_lb_07_austin_trip.png" alt="Aarav Austin Summit Trip Switch" /></div>
+              <div class="cap" style="color:var(--green-l);">▲ Aarav Austin Summit Trip (66°F · 890 cohort events)</div>
+            </div>
+            <div class="col" style="flex:1;">
+              <div class="img-fit" style="border-color:var(--blue);"><img src="screenshots/aarav_lb_03_ranked_100.png" alt="Aarav Ranked List 1 to 100" /></div>
+              <div class="cap" style="color:var(--blue-l);">▲ Ranked List #1–#100 (45 ms DB · ScaNN/BM25/Iceberg/Links)</div>
+            </div>
+          </div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi g"><b>38.7 ms</b><span>Top-100 DB Read</span><small>36 ms Miami switch</small></div>
+          <div class="kpi b"><b>1,000</b><span>Stored Top-100 Rows</span><small>4 users × 10 contexts</small></div>
+          <div class="kpi p"><b>3.71 s</b><span>Live Try-On (3.1×↑)</span><small>5.27s e2e · 255ms cache</small></div>
+          <div class="kpi b"><b>913 ms</b><span>Future Travel Sync</span><small>Warm HTAP 120 items</small></div>
+          <div class="kpi a"><b>22 ms</b><span>Recorded Audit Log</span><small>Jobs, try-ons &amp; clicks</small></div>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · Live Route: /lookbook · 11 Lookbook API Paths + 3 Media Routes</span><span>6 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 7: REAL-TIME DEVELOPER STUDIO (/) -->
+    <section class="slide">
+      <div class="eyebrow">06 · Real-Time Developer SQL &amp; AI Studio (/)</div>
+      <h1 class="stitle">Live 16-Feature Best-Combo Pipeline With Full SQL &amp; EXPLAIN Trace</h1>
+      <div class="ssub">Captured live from Cloud Run: photo upload + live weather + 7× <code>ai.*</code> functions + PostGIS + Direct Iceberg + OLTP feedback.</div>
+      <div class="body">
+        <div class="two">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--green);"><img src="screenshots/03_recommend_persona_and_dress.png" alt="Recommend Studio Persona and Dress" /></div>
+            <div class="cap" style="color:var(--green-l);">▲ Live Persona: Warm Autumn palette + <code>ai.extract()</code> + <code>ai.classify()</code> + Day Plan</div>
+          </div>
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--blue);"><img src="screenshots/05_recommend_food_postgis.png" alt="Food Cards PostGIS and Iceberg" /></div>
+            <div class="cap">▲ Food Cards: PostGIS exact km + <code>ai.if()</code> allergen gate + Iceberg trend lift &amp; CTR</div>
+          </div>
+        </div>
+        <div class="four">
+          <div class="card" style="border-color:var(--green);"><h4>Multimodal Photo Input</h4><code>gemini-4-neon</code> color season + in-SQL <code>ai.image_embedding('gemini-embedding-2')</code> (5.76s)</div>
+          <div class="card" style="border-color:var(--purple);"><h4 style="color:var(--purp-l);">Allergen &amp; Climate Gate</h4><code>ai.extract()</code> parses <code>avoid_allergens: peanuts</code> from prose; <code>ai.if()</code> filters semantically</div>
+          <div class="card" style="border-color:var(--blue);"><h4 style="color:var(--blue-l);">Exact Geo + Iceberg Lift</h4>PostGIS <code>ST_Distance</code> km joined live with 50K GCS Iceberg cohort CTR &amp; trend lifts</div>
+          <div class="card" style="border-color:var(--amber);"><h4 style="color:var(--amber-l);">Live Loop + SQL Trace</h4>Click Like → <code>ai.analyze_sentiment()</code> (771 ms) + full SQL &amp; <code>EXPLAIN</code> on every call</div>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · Live Route: / · Warm 16-Feature Combo: 23.14s (down from 153s)</span><span>7 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 8: SMART BATCHING + GEMINI 4 STACK -->
+    <section class="slide">
+      <div class="eyebrow">07 · In-DB AI Functions, 100-Row Smart Batching &amp; Tiered Gemini 4 Stack</div>
+      <h1 class="stitle">25× Lower Planner Cost + 25% Cheaper Gemini 4 Neon (Zero Legacy 2.5)</h1>
+      <div class="ssub">Smart Batching rewrites <code>ai.if()</code> to <code>Custom Scan (AIFunctionApply)</code> with zero SQL edits; right-sized models per latency tier.</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.05fr 1fr;gap:12px;">
+          <div style="display:flex;flex-direction:column;gap:6px;min-height:0;">
+            <div class="img-fit" style="border-color:var(--purple);"><img src="screenshots/08_smart_batching_explain.png" alt="Smart Batching EXPLAIN ON vs OFF" /></div>
+            <div class="cap" style="color:var(--purp-l);">▲ Live Smart Batching Lab: 50-row = 12.5× lower cost · 1.51× faster warm</div>
+            <div class="code" style="border-color:var(--green);">-- STORED 100-ROW PRECOMPUTE EXPLAIN (recommendation_batch_jobs):
+Custom Scan (AIFunctionApply)  (cost=500044.06..500045.05 rows=33)
+  Filter: ai.if(..., model_id =&gt; 'gemini-4-neon')  [100 rows]
+vs. Row-by-Row Scalar: ~12,500,000 cost  =&gt;  25× LOWER COST!
+7× SQL ai.*: extract · classify · if · rank · generate · sentiment · summarize</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;min-height:0;justify-content:center;">
+            <div style="font-size:clamp(8.2px,0.78vw,11px);font-weight:800;color:var(--blue-l);letter-spacing:0.05em;">VERIFIED LIVE MODEL &amp; GLOBAL PRICING MATRIX (DEC 14, 2026)</div>
+            <table class="ft">
+              <thead><tr><th>Model ID</th><th>Global $/1M</th><th>Live Latency</th><th>Role / Status</th></tr></thead>
+              <tbody>
+                <tr class="active-row"><td><code>gemini-4-neon</code></td><td><b>$3 / $15</b></td><td>3.82s Vis · 3.52s SQL</td><td style="color:var(--green-l);font-weight:800;">ACTIVE · 25% &lt; Argon</td></tr>
+                <tr><td><code>gemini-4-hydrogen</code></td><td><b>$1.50 / $7.50</b></td><td>4.92s Vis · 4.02s SQL</td><td>GA alt (free tier)</td></tr>
+                <tr class="dead-row"><td><code>gemini-4-argon</code></td><td>$4 / $20</td><td>2.99s Vis · 2.05s SQL</td><td style="color:var(--red);font-weight:800;">DEPRECATED → Carbon</td></tr>
+                <tr class="active-row"><td><code>gemini-3.5-flash-lite</code></td><td>Low-cost</td><td><b>797 ms</b> SQL ai.if</td><td style="color:var(--green-l);font-weight:800;">ACTIVE scalar SQL</td></tr>
+                <tr class="active-row"><td><code>3.1-flash-lite-image</code></td><td>Image tier</td><td><b>3.71s</b> raw · 5.27s e2e</td><td style="color:var(--green-l);font-weight:800;">ACTIVE Try-On (3.1×↑)</td></tr>
+                <tr><td><code>3.1-flash-image</code></td><td>Image tier</td><td>8.10s raw (HD)</td><td>Modal picker option</td></tr>
+                <tr><td><code>gemini-nano-banana-3</code></td><td>Image tier</td><td>15.34s raw (no temp)</td><td>Modal picker option</td></tr>
+                <tr class="dead-row"><td><code>gemini-2.5-flash-img</code></td><td>Removed</td><td>11.4s avg</td><td style="color:var(--red);font-weight:800;">REMOVED (0 left)</td></tr>
+                <tr class="active-row"><td><code>gemini-embedding-2</code></td><td>Embed tier</td><td><b>207 ms</b> (768d MRL)</td><td style="color:var(--green-l);font-weight:800;">ACTIVE text + photo</td></tr>
+              </tbody>
+            </table>
+            <div class="card" style="border-color:var(--amber);flex-shrink:0;">
+              <h4 style="color:var(--amber-l);">Why Tiered Models + Global Endpoint Win</h4>
+              • <code>gemini-4-neon</code> works natively in SQL with <b>zero <code>create_model()</code></b> (<code>ai.if</code> 3.52s, <code>classify</code> 4.38s, <code>generate</code> 5.03s, <code>rank</code> 5.20s) &amp; fixed Vision palette (<code>Deep Autumn</code> vs <code>bright_spring</code> on 3.5-flash-lite).<br/>
+              • <code>VERTEX_AI_LOCATION=global</code> avoids ~10% regional uplift · Interactive scalar SQL keeps <code>3.5-flash-lite</code> (4.4× faster).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · All 7 AlloyDB PG 18 AI Functions + Live Tiered Vertex AI Models</span><span>8 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 9: DIRECT ICEBERG HTAP -->
+    <section class="slide">
+      <div class="eyebrow">08 · Direct Apache Iceberg Access (Zero-ETL HTAP)</div>
+      <h1 class="stitle">Live 3-Way Join Over 50,000 GCS Parquet Rows in 583.7 ms</h1>
+      <div class="ssub">No BigQuery export, no CDC sync: AlloyDB Express queries Iceberg v2 natively via the fixed 400 MB Columnar Engine.</div>
+      <div class="body">
+        <div class="two">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--blue);"><img src="images/iceberg-htap-diagram.jpg" alt="Iceberg HTAP Diagram" /></div>
+            <div class="cap">▲ Zero-ETL Architecture: GCS Parquet → Columnar Engine (400 MB) → OLTP</div>
+          </div>
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--green);"><img src="screenshots/10_iceberg_htap_trends.png" alt="Live Iceberg HTAP UI" /></div>
+            <div class="cap" style="color:var(--green-l);">▲ Live Cloud Run Tab: 50,000 GCS Events + 1,560 Trends + Live <code>user_feedback</code></div>
+          </div>
+        </div>
+        <div class="two" style="flex:0 0 auto;">
+          <div class="code" style="border-color:var(--blue);">CREATE TABLE iceberg_user_interactions (
+  event_id BIGINT NOT NULL, item_id TEXT NOT NULL, ...
+) USING iceberg WITH (
+  uri='gs://pso-query-benchmark-aurarec-usw1/iceberg/user_interaction_history');</div>
+          <div class="code" style="border-color:var(--green);color:var(--green-l);">-&gt; Custom Scan (columnar scan) on iceberg_user_interactions · mode: native
+✓ COUNT(*) 50,000 rows: 513 ms   |   ✓ Filtered Agg: 301.5 ms
+✓ 3-Way Live HTAP Join (Iceberg + catalog + feedback): 583.7 ms
+✓ Secured via per-cluster SA (c-...@gcp-sa-alloydb · F12 &amp; F14)</div>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · Direct Iceberg v2 Snappy Parquet on GCS (us-west1)</span><span>9 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 10: VERIFIED LIVE BENCHMARKS -->
+    <section class="slide">
+      <div class="eyebrow">09 · Verified Live Benchmarks (Cloud Run rev 00006-jb4 + PG 18.4)</div>
+      <h1 class="stitle">Smart Batching O(1) Scaling Curve &amp; End-to-End Production Latencies</h1>
+      <div class="ssub">Measured live on <code>aurarec-express-v2</code> (1 vCPU, <code>us-west1-a</code>) and Cloud Run — 5/5 pytest + 0 console errors across all 3 pages.</div>
+      <div class="body">
+        <div class="img-fit"><img src="images/live-benchmarks-chart.png" alt="Live Benchmarks Chart" /></div>
+        <div class="kpi-row">
+          <div class="kpi g"><b>38.7 ms</b><span>Top-100 DB Read</span><small>36 ms Miami · 22 ms audit</small></div>
+          <div class="kpi g"><b>~600×</b><span>Online Speedup</span><small>vs 23.14s warm live AI</small></div>
+          <div class="kpi p"><b>25×</b><span>Lower EXPLAIN Cost</span><small>100-row AIFunctionApply</small></div>
+          <div class="kpi p"><b>3.71 s</b><span>Try-On (3.1×↑)</span><small>vs 11.4s old 2.5 model</small></div>
+          <div class="kpi b"><b>301 ms</b><span>50K Iceberg Agg</span><small>584 ms 3-way HTAP join</small></div>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · 100% Live Verified Measurements (No Synthetic Latency Claims)</span><span>10 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 11: FRICTION LOG (18 FINDINGS) -->
+    <section class="slide">
+      <div class="eyebrow">10 · Category 5 Bonus: Best Friction Log (18 Verified Findings · F1–F18)</div>
+      <h1 class="stitle">Actionable Engineering Feedback With Exact Errors, Logs &amp; Op IDs</h1>
+      <div class="ssub"><b>1 Critical · 6 High · 7 Medium · 4 Low</b> — top 9 highlights from <code>FRICTION_LOG.md</code> (full repro SQL &amp; C++ lines included).</div>
+      <div class="body" style="justify-content:center;gap:10px;">
+        <table class="ft flog">
+          <thead><tr><th style="width:4%;">ID</th><th style="width:8%;">Severity</th><th style="width:13%;">Area</th><th style="width:45%;">Verified Observation</th><th style="width:30%;">Workaround Applied</th></tr></thead>
+          <tbody>
+            <tr><td><code>F14</code></td><td><span class="sev crit">CRITICAL</span></td><td>Iceberg / Columnar</td><td><code>google_columnar_engine_add(iceberg, force_foreground=&gt;true)</code> spawns 2 workers on 1 vCPU, wedges PG (state stays <code>READY</code>) &amp; fails <code>instances restart</code>.</td><td style="color:var(--green-l);">Skip <code>force_foreground</code>; direct SELECT runs native columnar scan (301 ms).</td></tr>
+            <tr><td><code>F16</code></td><td><span class="sev high">HIGH</span></td><td>Model Registry</td><td><code>model_info_view</code> ONLY lists <b>deprecated <code>gemini-4-argon</code></b> ($4/$20 → Carbon) and omits GA <code>gemini-4-neon</code> ($3/$15) &amp; <code>hydrogen</code> ($1.50/$7.50) — yet all 3 work natively in SQL!</td><td style="color:var(--green-l);">Pass explicit <code>model_id=&gt;'gemini-4-neon'</code>; 3.5-flash-lite for fast scalar SQL.</td></tr>
+            <tr><td><code>F5</code></td><td><span class="sev high">HIGH</span></td><td>Smart Batching</td><td><code>AIFunctionApply</code> &amp; array TVFs incur flat ~20.0s fixed overhead per op (6 rows=20.9s, 50 rows=20.97s; &lt;1s actual parallel inference!).</td><td style="color:var(--green-l);">Adaptive Batching: scalar ≤25 rows, <code>AIFunctionApply</code> &gt;25 / offline Top-100.</td></tr>
+            <tr><td><code>F6</code></td><td><span class="sev high">HIGH</span></td><td>AI Query Planner</td><td>Wrapping table in <code>FROM (SELECT ... LIMIT n)</code> silently disables <code>AIFunctionApply</code> (row-by-row <code>Subquery Scan</code>).</td><td style="color:var(--green-l);">Flat single-table query: <code>WHERE item_id = ANY(ARRAY[...])</code>.</td></tr>
+            <tr><td><code>F3</code></td><td><span class="sev high">HIGH</span></td><td>Model Catalog</td><td>Retired <code>gemini-2.5-flash</code> still listed as <code>GOOGLE_AVAILABLE</code> in <code>model_info_view</code> → HTTP 404.</td><td style="color:var(--green-l);">Removed all 2.5; use default <code>3.5-flash-lite</code> or <code>gemini-4-neon</code>.</td></tr>
+            <tr><td><code>F4</code></td><td><span class="sev high">HIGH</span></td><td>Embeddings</td><td><code>ai.text_embedding</code> &amp; <code>ai.image_embedding</code> ignore <code>out_dimensions=&gt;768</code>, always returning 3072 dims (also timed out ScaNN on 1 vCPU, F8).</td><td style="color:var(--green-l);"><code>l2_normalize(subvector(..., 1, 768))</code> Matryoshka SQL helper.</td></tr>
+            <tr><td><code>F12</code></td><td><span class="sev high">HIGH</span></td><td>Iceberg IAM</td><td>Direct Iceberg authenticates as per-cluster SA (<code>c-...@gcp-sa-alloydb</code>), not project agent <code>service-&lt;NUM&gt;@</code>.</td><td style="color:var(--green-l);">Auto-discover via <code>clusters describe serviceAccountEmail</code>.</td></tr>
+            <tr><td><code>F17</code></td><td><span class="sev med">MEDIUM</span></td><td>Gemini 4 / NB3 API</td><td>Gemini 4 rejects <code>thinking_level=MINIMAL/NONE</code> &amp; returns empty text on tiny <code>max_output_tokens</code>; opaque 400 on IMAGE; NB3 rejects <code>temperature</code>.</td><td style="color:var(--green-l);"><code>thinking_level=LOW</code> + 1536 tok; <code>3.1-flash-lite-image</code>; omit temp for NB3.</td></tr>
+            <tr><td><code>F18</code></td><td><span class="sev med">MEDIUM</span></td><td>Async Connector</td><td>Sync <code>pg8000</code> Connector inside FastAPI <code>async def</code> stalls event loop (2.99s cached Try-On); request-time <code>ai.*</code> (23.1s) too slow for consumer UX.</td><td style="color:var(--green-l);"><code>asyncio.to_thread</code> + projection + LRU (<b>255 ms</b>) + Top-100 precompute (<b>38.7 ms</b>).</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:clamp(7px,0.65vw,9.2px);color:var(--muted);flex-shrink:0;">+ 9 more verified findings in <code>FRICTION_LOG.md</code>: F1 (<code>--cpu-count=2</code> vs <code>--help</code>) · F2 (alpha-only / no cluster <code>--labels</code>) · F7 (20s cold session init) · F8 (ScaNN 3072d timeout + opclass) · F9 (trailing DNS dot) · F10 (region) · F11 (no <code>flags list</code>) · F13 (deferred <code>NOT NULL</code>) · F15 (warm-pool 55s flag restart).</div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · FRICTION_LOG.md (Category 5 Deliverable — 18 Verified Findings)</span><span>11 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 12: EMBEDDED LIVE DEMO VIDEO -->
+    <section class="slide">
+      <div class="eyebrow">11 · Recorded 3-Page Live Demo Video (1280×720 · 04:36 · Narrated MP4)</div>
+      <h1 class="stitle">Watch AuraRec AI Live: /for-you, /lookbook &amp; Developer SQL Studio</h1>
+      <div class="ssub">14-chapter narrated walkthrough of Cloud Run <code>rev 00006-jb4</code> — <code>On Me</code> try-on, <code>3.1-flash-lite-image</code>, <code>36 ms</code> Miami switch, Smart Batching &amp; 50K Iceberg HTAP.</div>
+      <div class="body">
+        <div class="img-fit" style="border-color:var(--green);border-width:2px;">
+          <video id="demoVid" controls preload="auto" poster="screenshots/aarav_fy_02_on_me.png">
+            <source src="AuraRec_Demo_Video.mp4" type="video/mp4" />
+            Open <code>docs/AuraRec_Demo_Video.mp4</code> in QuickTime or Chrome to play.
+          </video>
+        </div>
+      </div>
+      <div class="sfoot"><span>File: docs/AuraRec_Demo_Video.mp4 (H.264 High + AAC 48kHz · +faststart · Drive-ready)</span><span>12 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 13: IMPACT & DELIVERABLES -->
+    <section class="slide">
+      <div class="eyebrow">12 · Enterprise Impact, Full Auditability &amp; Submission Deliverables</div>
+      <h1 class="stitle">One Database. Zero ETL. $0 Idle. — Ready for Demo Slam</h1>
+      <div class="ssub">Prototype on AlloyDB Express in 6 seconds at $0 idle, then upgrade seamlessly to production HA AlloyDB.</div>
+      <div class="body">
+        <div class="three" style="flex:1;min-height:0;">
+          <div class="card" style="border-color:var(--green);display:flex;flex-direction:column;gap:14px;padding:16px 18px;font-size:clamp(9.2px,0.88vw,12.2px);line-height:1.48;">
+            <h4 style="font-size:clamp(11px,1.02vw,14px);margin-bottom:2px;">🏢 Enterprise Use Cases</h4>
+            <div><b style="color:#fff;">Retail &amp; Fashion:</b> 1-tap Virtual Try-On + 12-season color harmony + precomputed Top-100 + tracked retailer purchase links.</div>
+            <div><b style="color:#fff;">Travel &amp; Hospitality:</b> Future-travel auto-recompute w/ live, 14-day &amp; seasonal climate + PostGIS dining &amp; activities.</div>
+            <div><b style="color:#fff;">Loyalty &amp; Super-Apps:</b> Real-time OLTP likes/saves/clicks joined directly with GCS Iceberg cohorts — zero ETL.</div>
+            <div><b style="color:#fff;">Why Express Wins:</b> 6s spin-up · auto-pause $0 idle · PG 18.4 · seamless HA AlloyDB upgrade path · full SQL governance.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;min-height:0;">
+            <div class="col" style="flex:1;">
+              <div class="img-fit" style="border-color:var(--blue);"><img src="screenshots/aarav_lb_09_audit.png" alt="Aarav Recorded Batch Jobs and Audit" /></div>
+              <div class="cap">▲ Aarav Recorded Batch Jobs &amp; Audit (20 ms DB)</div>
+            </div>
+            <div class="col" style="flex:1;">
+              <div class="img-fit" style="border-color:var(--purple);"><img src="screenshots/12_openapi_swagger.png" alt="OpenAPI Swagger 24 paths" /></div>
+              <div class="cap" style="color:var(--purp-l);">▲ 24 Documented OpenAPI Paths (<code>/docs</code>)</div>
+            </div>
+          </div>
+          <div class="card" style="border-color:var(--purple);display:flex;flex-direction:column;gap:11px;padding:16px 18px;font-size:clamp(9.0px,0.85vw,11.8px);line-height:1.45;">
+            <h4 style="color:var(--purp-l);font-size:clamp(11px,1.02vw,14px);margin-bottom:2px;">📦 Deliverables Checklist</h4>
+            <div>✅ <b style="color:#fff;">Narrated 3-Page Video:</b> <code>docs/AuraRec_Demo_Video.mp4</code> (04:36, 14 ch, 11.3 MB)</div>
+            <div>✅ <b style="color:#fff;">3 Live Web Apps (0 errors):</b> <code>/for-you</code> · <code>/lookbook</code> · <code>/</code> (<code>rev 00006-jb4</code>)</div>
+            <div>✅ <b style="color:#fff;">24 OpenAPI Paths + Proxy:</b> Swagger <code>/docs</code> + <code>scripts/local_proxy.py</code></div>
+            <div>✅ <b style="color:#fff;">Pitch Decks:</b> 12-slide PPTX (w/ notes) + 13-slide HTML (w/ video)</div>
+            <div>✅ <b style="color:#fff;">Repo &amp; 5 SQL Scripts:</b> 120 items · 1K stored · 51.5K Iceberg · 5/5 pytest</div>
+            <div>✅ <b style="color:#fff;">Friction Log (Cat. 5):</b> <b>18 verified findings</b> in <code>FRICTION_LOG.md</code></div>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(16,185,129,0.12);border-color:var(--green);text-align:center;color:var(--green-l);font-weight:700;flex-shrink:0;padding:7px 10px;">
+          Thank You! &nbsp;·&nbsp; Launch locally (zero 403s): &nbsp;<code>.venv/bin/python scripts/local_proxy.py</code> &nbsp;→&nbsp; <code>http://127.0.0.1:8080/for-you</code> | <code>/lookbook</code> | <code>/</code>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · AlloyDB Express Hackathon (Dec 2026) · pso-query-benchmark · us-west1</span><span>13 / 13</span></div>
+    </section>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let idx = 0;
+    function show(n) {
+      slides[idx].querySelectorAll("video").forEach(v => v.pause());
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+      document.getElementById("counter").textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById("pbar").style.width = `${((idx + 1) / slides.length) * 100}%`;
+    }
+    function go(d) { show(idx + d); }
+    document.addEventListener("keydown", e => {
+      if (["ArrowRight","PageDown"," "].includes(e.key) && e.target.tagName !== "VIDEO") { e.preventDefault(); go(1); }
+      if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
+      if (e.key === "Home") show(0);
+      if (e.key === "End") show(slides.length - 1);
+    });
+    show(0);
+  </script>
+</body>
+</html>

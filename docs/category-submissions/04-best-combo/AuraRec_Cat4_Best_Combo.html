@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AuraRec AI — 5-Act Hackathon Presentation &amp; Short Demo Videos</title>
+<style>
+  :root {
+    --bg: #0b0f17; --card: #121826; --card2: #182133; --border: #263249;
+    --text: #eef2f8; --muted: #93a2bd; --green: #10b981; --green-l: #6ee7b7;
+    --blue: #38bdf8; --blue-l: #7dd3fc; --purple: #a78bfa; --purp-l: #ddd6fe;
+    --amber: #f59e0b; --amber-l: #fcd34d; --red: #f43f5e; --ivory: #f8f6f2;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans); background: #05080f; color: var(--text);
+    height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .topbar {
+    height: 40px; background: #0a0f1c; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+    font-size: 11.5px; flex-shrink: 0; gap: 8px;
+  }
+  .topbar .left { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #fff; white-space: nowrap; }
+  .topbar .acts { display: flex; align-items: center; gap: 4px; overflow: hidden; }
+  .topbar .controls { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .tbtn {
+    background: var(--card2); border: 1px solid var(--border); color: var(--text);
+    padding: 3px 8px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600;
+  }
+  .tbtn:hover, .tbtn.on { border-color: var(--green); color: var(--green-l); background: rgba(16,185,129,0.12); }
+  .abtn {
+    background: transparent; border: 1px solid transparent; color: var(--muted);
+    padding: 3px 7px; border-radius: 5px; cursor: pointer; font-size: 10.5px; font-weight: 700;
+  }
+  .abtn:hover { color: #fff; border-color: var(--border); }
+  .abtn.cur { color: var(--green-l); border-color: var(--green); background: rgba(16,185,129,0.12); }
+
+  .progress { height: 3px; background: #111827; flex-shrink: 0; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--green), var(--blue), var(--purple)); transition: width 0.22s ease; }
+
+  .stage { flex: 1; display: grid; place-items: center; padding: 8px; overflow: hidden; min-height: 0; }
+  .slide {
+    display: none;
+    width: min(97vw, calc((100vh - 60px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 20px 56px rgba(0,0,0,0.68);
+    position: relative;
+    overflow: hidden;
+    padding: 1.7% 3.0% 3.3%;
+    flex-direction: column;
+  }
+  body.notes-open .slide {
+    width: min(96vw, calc((100vh - 182px) * 16 / 9));
+  }
+  .slide::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--green), var(--blue), var(--purple));
+  }
+  .slide.active { display: flex; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0.35; } to { opacity: 1; } }
+
+  .notes-drawer {
+    display: none; height: 122px; background: #0c1322; border-top: 2px solid var(--green);
+    padding: 9px 18px; overflow-y: auto; flex-shrink: 0; font-size: 13px; line-height: 1.5; color: #e2e8f0;
+  }
+  body.notes-open .notes-drawer { display: block; }
+  .notes-drawer .nh { font-size: 10.5px; font-weight: 800; color: var(--green-l); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+
+  .eyebrow { font-size: clamp(7.8px, 0.74vw, 10.5px); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-l); flex-shrink: 0; }
+  .eyebrow.b { color: var(--blue-l); } .eyebrow.p { color: var(--purp-l); } .eyebrow.a { color: var(--amber-l); }
+  h1.stitle { font-size: clamp(15px, 1.9vw, 27px); font-weight: 800; margin-top: 1px; color: #fff; letter-spacing: -0.02em; line-height: 1.14; flex-shrink: 0; }
+  .ssub { font-size: clamp(8.6px, 0.85vw, 12.2px); color: var(--muted); margin-top: 2px; margin-bottom: 7px; flex-shrink: 0; }
+  .body { flex: 1; display: flex; flex-direction: column; gap: 7px; min-height: 0; overflow: hidden; }
+
+  .img-fit {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    background: #080c14; border: 1px solid var(--border); border-radius: 9px; overflow: hidden;
+  }
+  .img-fit.ivory { background: var(--ivory); }
+  .img-fit img, .img-fit video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .fy-zoom img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.22); transform-origin: center 54%; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; min-height: 0; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; min-height: 0; }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; flex-shrink: 0; }
+  .five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; flex-shrink: 0; }
+  .col { display: flex; flex-direction: column; min-height: 0; gap: 4px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px;
+    font-size: clamp(7.6px, 0.74vw, 10.4px); line-height: 1.36;
+  }
+  .card h4 { font-size: clamp(8.2px, 0.82vw, 11.4px); color: var(--green-l); margin-bottom: 2px; font-weight: 800; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 6px 7px; text-align: center;
+  }
+  .kpi.g { border-color: var(--green); } .kpi.b { border-color: var(--blue); }
+  .kpi.p { border-color: var(--purple); } .kpi.a { border-color: var(--amber); }
+  .kpi b { display: block; font-size: clamp(13px, 1.5vw, 22px); color: var(--green); line-height: 1.1; }
+  .kpi.b b { color: var(--blue); } .kpi.p b { color: var(--purple); } .kpi.a b { color: var(--amber); }
+  .kpi span { display: block; font-size: clamp(7.8px, 0.72vw, 10.4px); color: #fff; font-weight: 700; margin-top: 1px; }
+  .kpi small { display: block; font-size: clamp(6.8px, 0.62vw, 8.8px); color: var(--muted); }
+
+  .code {
+    background: #080c14; border: 1px solid var(--border); border-radius: 7px; padding: 6px 9px;
+    font-family: var(--mono); font-size: clamp(7.0px, 0.66vw, 9.4px); color: #dbeafe;
+    white-space: pre-wrap; line-height: 1.35; flex-shrink: 0;
+  }
+  .cap { font-size: clamp(7.0px, 0.65vw, 9.2px); color: var(--blue-l); text-align: center; font-weight: 700; flex-shrink: 0; }
+  code { font-family: var(--mono); font-size: 0.93em; }
+
+  .step-cue {
+    background: var(--card2); border-left: 3px solid var(--green); border-radius: 6px;
+    padding: 4px 8px; font-size: clamp(7.3px, 0.70vw, 9.8px); line-height: 1.3;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .step-cue:hover { background: rgba(16,185,129,0.14); }
+  .step-cue b { font-family: var(--mono); color: var(--green-l); margin-right: 4px; font-size: 0.92em; }
+  .step-cue.p { border-left-color: var(--purple); } .step-cue.p b { color: var(--purp-l); }
+  .step-cue.b { border-left-color: var(--blue); } .step-cue.b b { color: var(--blue-l); }
+  .step-cue.a { border-left-color: var(--amber); } .step-cue.a b { color: var(--amber-l); }
+
+  .vtab {
+    background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+    padding: 4px 10px; border-radius: 7px; cursor: pointer; font-size: clamp(7.5px, 0.72vw, 10px); font-weight: 700;
+  }
+  .vtab.active { background: rgba(16,185,129,0.16); border-color: var(--green); color: var(--green-l); }
+
+  table.ft { width: 100%; border-collapse: collapse; font-size: clamp(7.1px, 0.68vw, 9.7px); line-height: 1.28; }
+  table.ft th { text-align: left; padding: 5px 6px; background: var(--card2); color: var(--blue-l); border-bottom: 1px solid var(--border); font-weight: 800; }
+  table.ft td { padding: 5px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.ft tr:nth-child(even) td { background: rgba(255,255,255,0.018); }
+  .sev { display: inline-block; padding: 1px 6px; border-radius: 999px; font-weight: 800; font-size: 0.8em; border: 1px solid; }
+  .sev.crit { color: var(--red); border-color: var(--red); background: rgba(244,63,94,0.14); }
+  .sev.high { color: var(--amber-l); border-color: var(--amber); background: rgba(245,158,11,0.14); }
+  .sev.med  { color: var(--blue-l); border-color: var(--blue); background: rgba(56,189,248,0.14); }
+
+  .sfoot {
+    position: absolute; bottom: 0; left: 3.0%; right: 3.0%; height: 22px;
+    border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
+    font-size: clamp(7px, 0.62vw, 9px); color: var(--muted); background: var(--bg);
+  }
+  @media print {
+    body { height: auto; overflow: visible; background: #0b0f17; }
+    .topbar, .progress, .notes-drawer { display: none !important; }
+    .stage { display: block; padding: 0; }
+    .slide { display: flex !important; width: 100% !important; border: none; border-radius: 0; page-break-after: always; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="left">
+      <span style="display:inline-grid;place-items:center;width:21px;height:21px;border-radius:5px;background:linear-gradient(135deg,#10b981,#0ea5e9);color:#04131a;font-weight:900;">A</span>
+      <span>AuraRec AI · Cat 4: Best Combo</span>
+    </div>
+    <div class="acts">
+      <button class="abtn" data-range="0,0" onclick="show(0)">Intro</button>
+      <button class="abtn" data-range="1,1" onclick="show(1)">1·Persona Demo</button>
+      <button class="abtn" data-range="2,3" onclick="show(2)">2·Concept</button>
+      <button class="abtn" data-range="4,5" onclick="show(4)">3·Architecture</button>
+      <button class="abtn" data-range="6,9" onclick="show(6)">4·AlloyDB Features</button>
+      <button class="abtn" data-range="10,12" onclick="show(10)">5·Admin &amp; Live</button>
+      <button class="abtn" data-range="13,14" onclick="show(13)">Proof &amp; Q&amp;A</button>
+    </div>
+    <div class="controls">
+      <button class="tbtn" onclick="go(-1)">←</button>
+      <span id="counter" style="font-family:var(--mono);color:var(--blue-l);min-width:48px;text-align:center;">1 / 15</span>
+      <button class="tbtn" onclick="go(1)">→</button>
+      <button class="tbtn" id="notesBtn" onclick="toggleNotes()" title="Press N to toggle voice-over script">🗣 Notes (N)</button>
+      <button class="tbtn" onclick="document.documentElement.requestFullscreen?.()">⛶</button>
+      <button class="tbtn" onclick="window.print()">🖨 PDF</button>
+    </div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="pbar"></div></div>
+
+  <div class="stage">
+    <!-- SLIDE 1: TITLE & 5-ACT AGENDA -->
+    <section class="slide active">
+      <div class="two" style="grid-template-columns:1.38fr 1fr;gap:18px;align-items:center;">
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <div><span style="background:rgba(16,185,129,0.14);border:1px solid var(--green);color:var(--green-l);padding:3px 12px;border-radius:999px;font-size:clamp(7.5px,0.72vw,10px);font-weight:800;letter-spacing:0.06em;">ALLOYDB EXPRESS HACKATHON · BEST COMBO + FRICTION LOG</span></div>
+          <div style="font-size:clamp(32px,4.2vw,60px);font-weight:900;letter-spacing:-0.03em;line-height:1.0;background:linear-gradient(135deg,#fff 40%,#6ee7b7 80%,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AuraRec AI</div>
+          <div style="font-size:clamp(13px,1.48vw,21px);color:var(--blue-l);line-height:1.25;">Your Personal AI Stylist, Food Guide &amp; Travel Planner — Powered by One Database</div>
+          <div style="font-size:clamp(8.5px,0.84vw,12px);color:var(--muted);line-height:1.45;">Instant outfits you can virtually try on, nearby restaurants safe for your allergies, local experiences, online shopping links &amp; automatic trip updates — <b style="color:#fff;">100% serverless on AlloyDB Express (PG 18.4)</b>.</div>
+          <div style="font-size:clamp(7.2px,0.68vw,9.5px);font-weight:800;color:var(--green-l);letter-spacing:0.07em;margin-top:2px;">TODAY&rsquo;S 5-PART WALKTHROUGH</div>
+          <div class="five">
+            <div class="card" style="border-color:var(--green);text-align:center;cursor:pointer;" onclick="show(1)"><div style="color:var(--green-l);font-weight:800;font-size:0.82em;">ACT 1</div><b style="color:#fff;">User Demo</b><div style="color:var(--muted);font-size:0.82em;">Regular shopper view</div></div>
+            <div class="card" style="border-color:var(--blue);text-align:center;cursor:pointer;" onclick="show(2)"><div style="color:var(--blue-l);font-weight:800;font-size:0.82em;">ACT 2</div><b style="color:#fff;">Concept</b><div style="color:var(--muted);font-size:0.82em;">Kitchen Prep idea</div></div>
+            <div class="card" style="border-color:var(--blue);text-align:center;cursor:pointer;" onclick="show(4)"><div style="color:var(--blue-l);font-weight:800;font-size:0.82em;">ACT 3</div><b style="color:#fff;">Architecture</b><div style="color:var(--muted);font-size:0.82em;">4 simple blocks</div></div>
+            <div class="card" style="border-color:var(--purple);text-align:center;cursor:pointer;" onclick="show(6)"><div style="color:var(--purp-l);font-weight:800;font-size:0.82em;">ACT 4</div><b style="color:#fff;">AlloyDB Map</b><div style="color:var(--muted);font-size:0.82em;">WHERE used</div></div>
+            <div class="card" style="border-color:var(--amber);text-align:center;cursor:pointer;" onclick="show(10)"><div style="color:var(--amber-l);font-weight:800;font-size:0.82em;">ACT 5</div><b style="color:#fff;">Admin &amp; Live</b><div style="color:var(--muted);font-size:0.82em;">Full system demo</div></div>
+          </div>
+          <div class="card" style="background:var(--card2);text-align:center;font-size:clamp(7.2px,0.68vw,9.5px);">
+            <b>LIVE (us-west1 · rev 00006-jb4):</b> 6s DB Setup · <b>38.7 ms</b> Instant Reads · <code>gemini-4-neon</code> + <code>3.1-flash-lite-image</code> · 50K Iceberg · <b>$0 Idle</b>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;height:95%;min-height:0;">
+          <div class="col" style="flex:1.45;">
+            <div class="img-fit ivory fy-zoom" style="border-color:var(--green);border-width:2px;"><img src="images/aarav_fy_02_on_me.png" alt="Aarav For You On Me Try-On" /></div>
+            <div class="cap" style="color:var(--green-l);">Everyday Shopper (/for-you): Aarav 1-Tap &ldquo;On Me&rdquo; Try-On</div>
+          </div>
+          <div class="col" style="flex:1;">
+            <div class="img-fit" style="border-color:var(--purple);"><img src="images/aarav_lb_04_tryon_cognac.png" alt="Aarav Admin Lookbook Try-On" /></div>
+            <div class="cap" style="color:var(--purp-l);">Admin Lookbook (/lookbook): Before/After + 4 Online Stores</div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Tip: Press <b>N</b> anytime to open your plain-English voice-over script · All 5 demo videos are silent for your narration!</span><span>1 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 2: ACT 1 — USER PERSONA DEMO (VIDEO 1 EMBEDDED) -->
+    <section class="slide">
+      <div class="eyebrow">Act 1 · Small Demo: Everyday User Persona (/for-you · Zero Tech Talk)</div>
+      <h1 class="stitle">Meet Aarav: Simple, Calm Recommendations in 48 Seconds</h1>
+      <div class="ssub">Watch as a regular shopper first — silent clip ready for your live voice-over (click any timestamp on the right to jump!).</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.85fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit ivory" style="border-color:var(--green);border-width:2px;">
+              <video id="vid1" controls preload="metadata" poster="images/aarav_fy_02_on_me.png">
+                <source src="videos/01_user_persona_demo_silent.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap" style="color:var(--green-l);">▶ Silent Video 1: <code>videos/01_user_persona_demo_silent.mp4</code> (00:48 · 1.2 MB · No AI Voice)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;justify-content:space-between;min-height:0;">
+            <div style="font-size:clamp(7.5px,0.72vw,10px);font-weight:800;color:var(--green-l);letter-spacing:0.05em;">VOICE-OVER STEP CUES (CLICK TO SEEK)</div>
+            <div class="step-cue" onclick="seekVid('vid1',4)"><b>0:04</b> <b>Morning Pick</b> — 47°F San Francisco, &ldquo;89% for you&rdquo;, Cognac Suede ($310)</div>
+            <div class="step-cue" onclick="seekVid('vid1',11.5)"><b>0:11</b> <b>Tap &ldquo;On Me&rdquo; ✨</b> — Outfit flips onto Aarav right inside the card!</div>
+            <div class="step-cue" onclick="seekVid('vid1',20.5)"><b>0:20</b> <b>Today&rsquo;s Plan</b> — SF evening: Wear + Saffron Cypress + Golden Gate</div>
+            <div class="step-cue" onclick="seekVid('vid1',28.5)"><b>0:28</b> <b>Browse All</b> — Clean visual photo wall with saved hearts</div>
+            <div class="step-cue" onclick="seekVid('vid1',34.5)"><b>0:34</b> <b>Saved Bag</b> — Favorite picks + estimated budget ($310)</div>
+            <div class="step-cue" onclick="seekVid('vid1',40.5)"><b>0:40</b> <b>Going Somewhere?</b> — 3-field trip sheet updates for new weather</div>
+            <div class="card" style="border-color:var(--green);background:rgba(16,185,129,0.08);">
+              <b>Why Judges Love This:</b> Zero SQL or database jargon — Aarav just taps Skip, Save, Love, or &ldquo;On Me&rdquo; — yet <i>every tap</i> runs on AlloyDB Express in 29 ms!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Act 1 · Live route: http://127.0.0.1:8080/for-you (alias /persona) · Press N for speaking script</span><span>2 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 3: ACT 2 — CONCEPT & DESIGN STORY -->
+    <section class="slide">
+      <div class="eyebrow b">Act 2 · Concept Based on Design</div>
+      <h1 class="stitle">The Problem &amp; Our Design: 5 Disconnected Systems → 1 Smart Engine</h1>
+      <div class="ssub">Planning an outfit, meal &amp; evening usually juggles 5 apps — and building it used to require 5 separate backend systems.</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.58fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit"><img src="images/before-after-consolidation.jpg" alt="5 services to 1 AlloyDB Express" /></div>
+            <div class="cap">▲ Replace Vector DB + Search + Maps + ETL Warehouse + AI Glue with ONE PostgreSQL 18 DB</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;justify-content:space-between;min-height:0;">
+            <div style="font-size:clamp(7.5px,0.72vw,10px);font-weight:800;color:var(--green-l);letter-spacing:0.05em;">ONE BACKEND · 3 AUDIENCE VIEWS</div>
+            <div class="card" style="border-color:var(--green);"><h4><code>/for-you</code> · Everyday Shopper</h4>Warm, calm, zero jargon. Review 1 pick at a time, tap &ldquo;On Me&rdquo;, plan tonight&rsquo;s outfit + dinner + activity.</div>
+            <div class="card" style="border-color:var(--purple);"><h4 style="color:var(--purp-l);"><code>/lookbook</code> · Admin &amp; Power User</h4>4 saved profiles, full Top-100 list, Before/After Try-On, 3 AI model picker, 4 store links, travel &amp; audit log.</div>
+            <div class="card" style="border-color:var(--blue);"><h4 style="color:var(--blue-l);"><code>/</code> · Live Engineer Studio</h4>Real-time AI sandbox showing exact SQL queries, EXPLAIN plans, Smart Batching &amp; 50K Iceberg history.</div>
+            <div class="card" style="border-color:var(--amber);"><h4 style="color:var(--amber-l);">Privacy-First Responsible AI</h4>No creepy biometric scoring! Tone → seasonal color palette (<i>Warm Autumn</i>); height/weight → helpful fit tips.</div>
+          </div>
+        </div>
+        <div class="four">
+          <div class="kpi g"><b>5 → 1</b><span>Unified Database</span><small>Zero sync headaches</small></div>
+          <div class="kpi b"><b>6 sec</b><span>Setup Time</span><small>3s cluster + 3s primary</small></div>
+          <div class="kpi p"><b>120</b><span>Curated Items</span><small>Dress, food &amp; activities</small></div>
+          <div class="kpi a"><b>$0 idle</b><span>Auto-Pause Cost</span><small>Pay only when active</small></div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Act 2 · Design Concept &amp; Consolidation · Press N for plain-English speaking notes</span><span>3 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 4: ACT 2 — RESTAURANT KITCHEN PREP ANALOGY -->
+    <section class="slide">
+      <div class="eyebrow b">Act 2 · Core Design Insight (Plain English)</div>
+      <h1 class="stitle">The &ldquo;Restaurant Kitchen&rdquo; Pattern: Making AI ~600× Faster for Shoppers</h1>
+      <div class="ssub">Instead of making shoppers wait 23 seconds for live AI on every click, prep their Top 100 in the background ahead of time!</div>
+      <div class="body">
+        <div class="img-fit" style="border-color:var(--green);border-width:2px;"><img src="images/precompute_vs_realtime_diagram.png" alt="Restaurant Kitchen Prep: Real-time vs Precomputed Top-100" /></div>
+      </div>
+      <div class="sfoot"><span>Act 2 · Faster than a human blink (38.7 ms vs 300 ms blink) · Auto-refreshes when you travel</span><span>4 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 5: ACT 3 — ARCHITECTURE DESIGN -->
+    <section class="slide">
+      <div class="eyebrow b">Act 3 · Architecture Design (100% Serverless · us-west1)</div>
+      <h1 class="stitle">Four Simple Building Blocks — Zero Servers to Manage, $0 When Idle</h1>
+      <div class="ssub">Everything sits in one Google Cloud region (<code>us-west1</code>) for low latency, encrypted mTLS security, and zero cross-region fees.</div>
+      <div class="body">
+        <div class="img-fit" style="border-color:var(--blue);"><img src="images/architecture-diagram.jpg" alt="Serverless Architecture Diagram" /></div>
+        <div class="four">
+          <div class="card" style="border-color:var(--green);"><h4>1 · Front Door: Cloud Run</h4>Hosts 3 web pages + 24 APIs. Scales automatically &amp; sleeps to 0 when idle (<code>rev 00006-jb4</code>).</div>
+          <div class="card" style="border-color:var(--blue);"><h4 style="color:var(--blue-l);">2 · Brain: AlloyDB Express</h4>PG 18.4, created in 6s. Holds live data, search, GPS &amp; runs AI in SQL. <b>1.2 ms</b> encrypted tunnel.</div>
+          <div class="card" style="border-color:var(--purple);"><h4 style="color:var(--purp-l);">3 · History: GCS Iceberg</h4>50,000 past visits as Parquet files. Read directly — <b>zero ETL copy!</b> Per-cluster IAM.</div>
+          <div class="card" style="border-color:var(--amber);"><h4 style="color:var(--amber-l);">4 · Eyes: Vertex AI (Global)</h4><code>gemini-4-neon</code> reads photo colors · <code>3.1-flash-lite-image</code> does Try-On · Open-Meteo weather.</div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Act 3 · Passwords stored in Secret Manager · No static DB IPs exposed</span><span>5 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 6: ACT 3 — DATA FLOW & WHAT LIVES WHERE -->
+    <section class="slide">
+      <div class="eyebrow b">Act 3 · End-to-End Data Flow &amp; Storage Design</div>
+      <h1 class="stitle">How a Recommendation Is Built — And What Lives in AlloyDB vs. Iceberg</h1>
+      <div class="ssub">Fast everyday data lives in AlloyDB; huge historical archives stay in Cloud Storage — joined live in one SQL query!</div>
+      <div class="body">
+        <div class="img-fit"><img src="images/recommendation-pipeline.jpg" alt="Recommendation Pipeline 5 Steps" /></div>
+        <div class="two" style="flex:0 0 auto;grid-template-columns:1.22fr 1fr;">
+          <div class="card" style="border-color:var(--green);">
+            <h4>INSIDE ALLOYDB EXPRESS (9 Live Everyday Tables — Fast Read/Write)</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:3px;">
+              <div>
+                • <code>catalog_items</code> — <b>120 items</b> (86 photos + 4 store links each)<br/>
+                • <code>user_profiles</code> — 4 saved users, colors &amp; portraits<br/>
+                • <code>user_travel_plans</code> — 10 home &amp; upcoming trips
+              </div>
+              <div>
+                • <code>user_precomputed_recommendations</code> — <b>1,000 rows</b> (10×100)<br/>
+                • <code>virtual_tryon_history</code> — 6 cached Try-On renders<br/>
+                • <code>batch_jobs</code>, <code>activity_events</code>, <code>user_feedback</code>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="border-color:var(--blue);">
+            <h4 style="color:var(--blue-l);">IN CLOUD STORAGE / APACHE ICEBERG (Zero-Copy History)</h4>
+            • <code>iceberg_user_interactions</code> — <b>50,000 rows</b> (1.0 MB Parquet): past clicks, views, likes &amp; purchases by city, age &amp; season.<br/>
+            • <code>iceberg_regional_trends</code> — <b>1,560 rows</b> (39 KB): surging styles &amp; cuisines.<br/>
+            • <b>Why?</b> Cheap shared storage — AlloyDB reads it live with <b>ZERO ETL copy jobs!</b>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Act 3 · Schema files: db/02_schema.sql, db/03_iceberg_tables.sql, db/05_precomputed_lookbook.sql</span><span>6 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 7: ACT 4 — VISUAL FEATURE MAP (PINS 1..9) -->
+    <section class="slide">
+      <div class="eyebrow p">Act 4 · AlloyDB Express Features — Visual Overview (1 of 4)</div>
+      <h1 class="stitle">Where Every AlloyDB Feature Shows Up on the Actual Screens</h1>
+      <div class="ssub">Follow numbered pins <b>1–9</b> from what a shopper sees straight down to the exact AlloyDB feature powering it!</div>
+      <div class="body">
+        <div class="img-fit" style="border-color:var(--purple);border-width:2px;"><img src="images/alloydb_feature_map_visual.png" alt="Visual map of AlloyDB features 1 to 9 on live screens" /></div>
+      </div>
+      <div class="sfoot"><span>Act 4 · Next 3 slides explain each group in plain English + exact screen &amp; speed</span><span>7 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 8: ACT 4 — DEEP-DIVE 1/3: AI SEARCH & GPS -->
+    <section class="slide">
+      <div class="eyebrow">Act 4 · AlloyDB Feature Deep-Dive (2 of 4) — Smart Search &amp; Location</div>
+      <h1 class="stitle">AI Search + GPS: Finding the Right Outfit, Meal &amp; Activity Every Time</h1>
+      <div class="ssub"><b>Hackathon Track 1:</b> Four search superpowers combined inside ONE SQL query — replaces separate vector, text &amp; map engines!</div>
+      <div class="body" style="justify-content:space-between;">
+        <table class="ft">
+          <thead><tr><th style="width:17%;">AlloyDB Feature</th><th style="width:25%;">What It Does (Plain English)</th><th style="width:18%;">Everyday Analogy</th><th style="width:25%;">EXACT Place Used in AuraRec</th><th style="width:15%;">Live Proof</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--green-l);"><code><b>alloydb_scann</b></code><br/><small>USING scann cosine</small></td><td>Searches by <b>MEANING &amp; VIBE</b> — finds &ldquo;emerald silk-linen wrap&rdquo; when you search &ldquo;breezy rooftop outfit&rdquo;.</td><td style="color:var(--amber-l);">A smart boutique stylist who understands your vibe.</td><td>• <code>/for-you</code> &amp; <code>/lookbook</code> Top-100<br/>• <code>/</code> Hybrid Search (<code>ScaNN cos %</code>)<br/>• <code>catalog_items.embedding</code></td><td style="color:var(--blue-l);">768-dim MRL<br/>120 / 120 items<br/>Sub-ms scan</td></tr>
+            <tr><td style="color:var(--green-l);"><code><b>ai.text_embedding</b></code><br/><small>gemini-embedding-2</small></td><td>Converts profile, notes, or search words into 768 meaning numbers — directly inside SQL.</td><td style="color:var(--amber-l);">Turning taste notes into coordinates on a &ldquo;style map&rdquo;.</td><td>• Search bar, Live Recommend &amp; Future Travel recompute<br/>• Helper: <code>embed_text_768()</code></td><td style="color:var(--blue-l);"><b>207 ms</b> warm<br/>0 external code</td></tr>
+            <tr><td style="color:var(--green-l);"><code><b>ai.image_embedding</b></code><br/><small>gemini-embedding-2</small></td><td>Turns a <b>RAW PHOTO</b> into the exact same 768-number space as catalog text — search clothes with a picture!</td><td style="color:var(--amber-l);">Showing a photo on your phone to a friend to match outfits.</td><td>• <code>/</code> Studio photo dropzone<br/>• <code>POST /recommend/upload</code><br/>• Matches color &amp; silhouette</td><td style="color:var(--blue-l);"><b>5.76 s</b> full photo<br/>+ RRF + Iceberg</td></tr>
+            <tr><td style="color:var(--green-l);"><code><b>pg_textsearch</b></code><br/><small>Native BM25 &lt;@&gt;</small></td><td>Exact keyword search so critical words like <i>linen</i>, <i>Thai</i>, or <i>gluten-free</i> are never missed.</td><td style="color:var(--amber-l);">Alphabetical index at the back of a cookbook.</td><td>• <code>/</code> Hybrid Search (<code>BM25</code> score)<br/>• <code>/lookbook</code> Top-100 scoring<br/>• Index: <code>idx_catalog_bm25</code></td><td style="color:var(--blue-l);">Built into PG 18<br/>No Elasticsearch!</td></tr>
+            <tr><td style="color:var(--green-l);"><code><b>3-Way RRF Fusion</b></code><br/><small>SQL CTE ranking</small></td><td>Blends Text Meaning + Photo Meaning + Exact Words into one fair final score.</td><td style="color:var(--amber-l);">Combining 3 judges&rsquo; scorecards into one fair winner.</td><td>• <b>&ldquo;89% for you&rdquo;</b> on <code>/for-you</code><br/>• <b>#1–#100</b> on <code>/lookbook</code><br/>• Live SQL EXPLAIN panel</td><td style="color:var(--blue-l);"><b>492 ms</b> HTTP<br/>(397.8 ms DB)</td></tr>
+            <tr><td style="color:var(--green-l);"><code><b>PostGIS 3.6.4</b></code><br/><small>GiST ST_DWithin</small></td><td>Exact Earth-curved GPS radius search and km distance from user&rsquo;s latitude &amp; longitude.</td><td style="color:var(--amber-l);">Built-in GPS tape measure inside the database.</td><td>• <code>1.51 km · East Austin</code> badges<br/>• <code>Local Only</code> filter on <code>/lookbook</code><br/>• 6 US hubs + 13 travel presets</td><td style="color:var(--blue-l);">Exact WGS84 km<br/>Spatial GiST index</td></tr>
+          </tbody>
+        </table>
+        <div class="code" style="border-color:var(--green);color:var(--green-l);">-- ALL FOUR RUN TOGETHER IN ONE SQL QUERY (NO EXTERNAL SEARCH ENGINE!):
+• Meaning:  embedding &lt;=&gt; ai.text_embedding('gemini-embedding-2', query)    • Photo:    embedding &lt;=&gt; ai.image_embedding('gemini-embedding-2', photo)
+• Keywords: search_document &lt;@&gt; to_bm25query(query, 'idx_catalog_bm25')     • Distance: ST_Distance(location, ST_MakePoint(lon, lat)::geography)/1000.0</div>
+      </div>
+      <div class="sfoot"><span>Act 4 (Deep-Dive 1/3) · Pronounce ScaNN as &ldquo;scan&rdquo; · BM25 = exact keyword score · Press N for notes</span><span>8 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 9: ACT 4 — DEEP-DIVE 2/3: AI FUNCTIONS + SMART BATCHING -->
+    <section class="slide">
+      <div class="eyebrow p">Act 4 · AlloyDB Feature Deep-Dive (3 of 4) — Built-In AI Brain &amp; Smart Batching</div>
+      <h1 class="stitle">7 AI Functions Inside SQL + Smart Batching (25× Lower Cost!)</h1>
+      <div class="ssub"><b>Hackathon Track 2:</b> AlloyDB itself understands messy notes, blocks allergens, ranks results &amp; explains why — right in SQL.</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:2.45fr 1fr;gap:11px;">
+          <div style="display:flex;flex-direction:column;justify-content:center;">
+            <table class="ft">
+              <thead><tr><th style="width:21%;">SQL AI Function</th><th style="width:32%;">Plain-English Job</th><th style="width:30%;">EXACT Screen Where Used</th><th style="width:17%;">Model / Speed</th></tr></thead>
+              <tbody>
+                <tr><td style="color:var(--purp-l);"><code><b>ai.extract()</b></code></td><td>Reads messy notes (<i>&ldquo;NO peanuts!&rdquo;</i>) → clean structured tags.</td><td><code>/</code> Studio Persona pill tags</td><td style="color:var(--blue-l);">PG 18 preview</td></tr>
+                <tr><td style="color:var(--purp-l);"><code><b>ai.classify()</b></code></td><td>Sorts into fixed categories (<i>Smart Casual</i>, <i>Spicy/Bold</i>).</td><td><code>/</code> Style badges &amp; Enrich tab</td><td style="color:var(--blue-l);">4-neon: 4.38s</td></tr>
+                <tr><td style="color:var(--purp-l);"><code><b>ai.if() ★</b></code></td><td>Strict YES/NO safety &amp; weather gate (blocks peanut dishes!).</td><td><code>✓ AI Verified</code> · Top-100 batch</td><td style="color:var(--green-l);"><b>797 ms · 25× batch</b></td></tr>
+                <tr><td style="color:var(--purp-l);"><code><b>ai.rank()</b></code></td><td>1–10 holistic score for color, fit, weather &amp; hobbies.</td><td><code>ai.rank 9.5/10</code> · Hybrid Search</td><td style="color:var(--blue-l);">610 ms / 5.2s</td></tr>
+                <tr><td style="color:var(--purp-l);"><code><b>ai.generate()</b></code></td><td>Writes friendly 3-sentence Day Plan &amp; why-it-fits notes.</td><td><code>/</code> Personalized Day Plan box</td><td style="color:var(--blue-l);">4-neon: 5.03s</td></tr>
+                <tr><td style="color:var(--purp-l);"><code><b>ai.analyze_sentiment</b></code></td><td>Auto-labels comment as positive / neutral / negative.</td><td>Click <b>👍 Like</b> → live toast</td><td style="color:var(--blue-l);"><b>771 ms</b> e2e</td></tr>
+                <tr><td style="color:var(--purp-l);"><code><b>ai.summarize()</b></code></td><td>Writes crisp 12-word taglines for catalog items.</td><td><code>/</code> AI Enrichment button</td><td style="color:var(--blue-l);">4.80s (3×2)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;justify-content:center;">
+            <div class="card" style="border-color:var(--purple);background:rgba(167,139,250,0.09);">
+              <h4 style="color:var(--purp-l);">🚌 Smart Batching Analogy</h4>
+              <b>OFF:</b> 100 items = <b>100 separate taxis</b><br/><small style="color:var(--muted);">(DB cost: ~12,500,000)</small><br/>
+              <b>ON (1 flag!):</b> 100 items = <b>1 single bus!</b><br/>
+              <code>Custom Scan (AIFunctionApply)</code><br/>
+              <b style="color:var(--green-l);">Cost: 500,045 → 25× LOWER!</b><br/>
+              <small style="color:var(--muted);">Zero SQL changes · 1.51× faster at 50 rows</small>
+            </div>
+            <div class="card" style="border-color:var(--green);background:rgba(16,185,129,0.09);">
+              <h4>Smart Tiered Models (0 Old 2.5!)</h4>
+              • <code>gemini-4-neon</code>: <b>$3/$15</b> (25% cheaper than deprecated Argon $4/$20!)<br/>
+              • <code>gemini-4-hydrogen</code>: $1.50/$7.50 alt<br/>
+              • <code>3.5-flash-lite</code>: <b>797 ms</b> fast SQL<br/>
+              • <code>3.1-flash-lite-image</code>: <b>3.71 s</b> Try-On
+            </div>
+          </div>
+        </div>
+        <div class="two" style="flex:0 0 auto;">
+          <div class="card" style="border-color:var(--amber);"><h4 style="color:var(--amber-l);">1. Adaptive Smart Batching Rule</h4>Small live queries (≤25 items) use direct scalar calls (~0.8s); bulk Top-100 prep uses <code>AIFunctionApply</code> → dropped live combo from <b>153s → 23.1s</b> &amp; cut 100-row batch cost <b>25×</b>!</div>
+          <div class="card" style="border-color:var(--purple);"><h4 style="color:var(--purp-l);">2. Try-On Speed Upgrade (3.1× Faster!)</h4>Removed old <code>2.5-flash-image</code> (11.4s). New default <code>3.1-flash-lite-image</code> renders in <b>3.71s</b> (<b>255 ms</b> cached!), plus live 3-model picker (Lite / HD / Nano Banana 3).</div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Act 4 (Deep-Dive 2/3) · All 7 AlloyDB PG 18 AI Functions work with ZERO create_model() boilerplate!</span><span>9 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 10: ACT 4 — DEEP-DIVE 3/3: DIRECT ICEBERG & EXPRESS SERVERLESS -->
+    <section class="slide">
+      <div class="eyebrow b">Act 4 · AlloyDB Feature Deep-Dive (4 of 4) — Zero-Copy History &amp; Serverless</div>
+      <h1 class="stitle">Direct Apache Iceberg, Columnar Engine &amp; Auto-Pausing Express</h1>
+      <div class="ssub"><b>Hackathon Track 3:</b> Read 50,000 historical visits straight off Cloud Storage — like reading a library book instead of photocopying it!</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.05fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--blue);"><img src="images/iceberg-htap-diagram.jpg" alt="Direct Iceberg Zero-ETL HTAP" /></div>
+            <div class="cap">▲ Zero-ETL: GCS Parquet → 400 MB Columnar Engine → Live OLTP Tables</div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:center;">
+            <table class="ft">
+              <thead><tr><th>AlloyDB Feature</th><th>Everyday Analogy</th><th>WHERE Used</th><th>Live Speed</th></tr></thead>
+              <tbody>
+                <tr><td style="color:var(--blue-l);"><code><b>USING iceberg</b></code><br/><small>Direct GCS v2</small></td><td style="color:var(--amber-l);">Read a 50K-page book on the shelf — 0 photocopying!</td><td><code>+56.5% Surging</code> badges, cohort CTR, travel boost, <code>/</code> Iceberg tab</td><td style="color:var(--green-l);"><b>50,000 rows</b><br/>+ 1,560 trends<br/>513 ms COUNT</td></tr>
+                <tr><td style="color:var(--blue-l);"><code><b>Columnar Engine</b></code><br/><small>400 MB cache</small></td><td style="color:var(--amber-l);">Scan ONLY the 2 columns you need in a spreadsheet.</td><td>Automatic on Iceberg reads + live 3-way join w/ catalog &amp; likes</td><td style="color:var(--green-l);"><b>301.5 ms</b> agg<br/><b>583.7 ms</b> join</td></tr>
+                <tr><td style="color:var(--blue-l);"><code><b>Express Mode</b></code><br/><small>Auto-pause PG18</small></td><td style="color:var(--amber-l);">Smart light switch — $0 when nobody is in the room.</td><td>Backs all 3 live web apps &amp; 24 APIs; upgrades to HA AlloyDB</td><td style="color:var(--green-l);"><b>6 sec</b> setup<br/><b>$0 idle</b></td></tr>
+                <tr><td style="color:var(--blue-l);"><code><b>AlloyDB Connector</b></code><br/><small>Pooled mTLS</small></td><td style="color:var(--amber-l);">Encrypted security badge — no open IP firewall holes.</td><td>Every Cloud Run → DB call; Secret Manager password</td><td style="color:var(--green-l);"><b>1.2 ms</b> warm<br/>0 static IPs</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="border-color:var(--blue);flex-shrink:0;">
+          <h4 style="color:var(--blue-l);">REAL EXAMPLE: WHAT HAPPENS IN 1 SINGLE QUERY FOR AARAV&rsquo;S AUSTIN SUMMIT TRIP</h4>
+          <div class="four" style="margin-top:4px;">
+            <div class="card" style="background:var(--card2);border-color:var(--blue);text-align:center;"><b style="color:var(--blue-l);">1. Iceberg (GCS)</b><br/>Checks 50K past visits for <i>Austin + spring + age 25–34</i> (890 hits)</div>
+            <div class="card" style="background:var(--card2);border-color:var(--green);text-align:center;"><b style="color:var(--green-l);">2. Live Catalog</b><br/>Joins 120 items, prices, photos &amp; 4 store links</div>
+            <div class="card" style="background:var(--card2);border-color:var(--amber);text-align:center;"><b style="color:var(--amber-l);">3. Live Feedback</b><br/>Includes Aarav&rsquo;s likes made 2 seconds ago!</div>
+            <div class="card" style="background:var(--card2);border-color:var(--purple);text-align:center;"><b style="color:var(--purp-l);">4. Instant Badge</b><br/>Displays <b>+26% to +56.5%</b> lift in <b>583.7 ms</b>!</div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Act 4 (Deep-Dive 3/3) · Pronounce Parquet as &ldquo;par-kay&rdquo; · ETL = Extract-Transform-Load copy jobs</span><span>10 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 11: ACT 5A — ADMIN DEMO: LOOKBOOK & TRY-ON (VIDEO 2 EMBEDDED) -->
+    <section class="slide">
+      <div class="eyebrow p">Act 5 · Full Admin Demo (Part A) — Storefront &amp; Virtual Try-On (/lookbook)</div>
+      <h1 class="stitle">Precomputed Top-100, Before/After Virtual Try-On &amp; Online Stores</h1>
+      <div class="ssub">4 stored profiles · 120 embedded items (86 editorial photos) · 1,000 ready-made picks · Silent video ready for your voice-over!</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.85fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--purple);border-width:2px;">
+              <video id="vid2" controls preload="metadata" poster="images/aarav_lb_04_tryon_cognac.png">
+                <source src="videos/02_admin_lookbook_tryon_silent.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap" style="color:var(--purp-l);">▶ Silent Video 2: <code>videos/02_admin_lookbook_tryon_silent.mp4</code> (00:58 · 2.2 MB · No AI Voice)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;justify-content:space-between;min-height:0;">
+            <div style="font-size:clamp(7.5px,0.72vw,10px);font-weight:800;color:var(--purp-l);letter-spacing:0.05em;">VOICE-OVER STEP CUES (CLICK TO SEEK)</div>
+            <div class="step-cue p" onclick="seekVid('vid2',4)"><b>0:04</b> <b>Aarav SF (29 ms DB!)</b> + 4 stored profiles + Smart-Batch AI (100)</div>
+            <div class="step-cue p" onclick="seekVid('vid2',13)"><b>0:13</b> <b>Shoppable Cards</b> — Try-On Saved, +26%–50% Iceberg lift, 4 store links</div>
+            <div class="step-cue p" onclick="seekVid('vid2',21.5)"><b>0:21</b> <b>Ranked List #1–#100</b> — all 100 stored SF picks in <b>45 ms DB</b></div>
+            <div class="step-cue p" onclick="seekVid('vid2',29.5)"><b>0:29</b> <b>Cognac Suede Try-On</b> — <code>3.1-flash-lite-image</code> + 3-model picker</div>
+            <div class="step-cue p" onclick="seekVid('vid2',41.5)"><b>0:41</b> <b>4-Look Gallery</b> — all 4 Aarav looks in AlloyDB + GCS (<b>29 ms DB</b>)</div>
+            <div class="step-cue p" onclick="seekVid('vid2',49.5)"><b>0:49</b> <b>Olive Field Jacket</b> — 92% match · +26.4% lift · 4 menswear links</div>
+            <div class="card" style="border-color:var(--purple);background:rgba(167,139,250,0.08);">
+              <b>Zero Old 2.5 Models:</b> Fresh renders take <b>3.71 s</b> (3.1× faster!) + 4 direct links (Google Shopping, Nordstrom, Banana Republic, Amazon).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Act 5A · Live route: http://127.0.0.1:8080/lookbook · Press N for voice-over notes</span><span>11 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 12: ACT 5B — ADMIN DEMO: TRAVEL & AUDIT (VIDEO 3 EMBEDDED) -->
+    <section class="slide">
+      <div class="eyebrow b">Act 5 · Full Admin Demo (Part B) — Future Travel &amp; Audit Log (/lookbook)</div>
+      <h1 class="stitle">Instant Trip Switching, Future Travel Recompute &amp; Full Audit</h1>
+      <div class="ssub">Picks automatically follow you to any new city or future trip — and every single action is recorded for admin auditability.</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.85fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--blue);border-width:2px;">
+              <video id="vid3" controls preload="metadata" poster="images/aarav_lb_07_austin_trip.png">
+                <source src="videos/03_admin_travel_and_audit_silent.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap">▶ Silent Video 3: <code>videos/03_admin_travel_and_audit_silent.mp4</code> (00:38 · 1.2 MB · No AI Voice)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;justify-content:space-between;min-height:0;">
+            <div style="font-size:clamp(7.5px,0.72vw,10px);font-weight:800;color:var(--blue-l);letter-spacing:0.05em;">VOICE-OVER STEP CUES (CLICK TO SEEK)</div>
+            <div class="step-cue b" onclick="seekVid('vid3',4)"><b>0:04</b> <b>Home: SF (47°F · 29 ms)</b> — warm jackets, coats &amp; local SF dining</div>
+            <div class="step-cue b" onclick="seekVid('vid3',11)"><b>0:11</b> <b>Austin Summit (66°F)</b> — 1-click switch · 890 Iceberg cohort events!</div>
+            <div class="step-cue b" onclick="seekVid('vid3',20)"><b>0:20</b> <b>Plan Future Travel</b> — pick Tokyo / GPS · Fast (<b>944 ms</b>) or Smart-Batch AI</div>
+            <div class="step-cue b" onclick="seekVid('vid3',29)"><b>0:29</b> <b>Audit Dashboard (20 ms)</b> — 300 rows, 3 trips (0.94s–1.30s) &amp; 4 Try-Ons!</div>
+            <div class="card" style="border-color:var(--blue);background:rgba(56,189,248,0.08);">
+              <h4 style="color:var(--blue-l);">Weather Intelligence</h4>
+              • Today → live Open-Meteo<br/>
+              • Next 14 days → live forecast<br/>
+              • Future months → seasonal climate
+            </div>
+            <div class="card" style="border-color:var(--amber);background:rgba(245,158,11,0.08);">
+              <h4 style="color:var(--amber-l);">Everything Recorded!</h4>
+              Batch jobs + SQL EXPLAIN + cached Try-Ons + exact outbound retailer URLs clicked.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Act 5B · 13 global destination presets + custom lat/lon + browser GPS</span><span>12 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 13: ACT 5C & 5D — ONLINE LIVE STUDIO, SMART BATCHING & ICEBERG (VIDEOS 4 & 5!) -->
+    <section class="slide">
+      <div class="eyebrow a">Act 5 · Online Live Demo — Real-Time Studio, Smart Batching, 50K Iceberg &amp; APIs</div>
+      <h1 class="stitle">Under-the-Hood Live Proof: SQL, EXPLAIN, Smart Batch &amp; 24 APIs</h1>
+      <div class="ssub" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span>Switch between Demo 4 &amp; Demo 5 below — or jump to your live browser tab (<code>scripts/local_proxy.py</code>)!</span>
+        <span style="display:flex;gap:5px;">
+          <button class="vtab active" id="vt4" onclick="switchLiveVid(4)">▶ Video 4: Live Studio (00:54)</button>
+          <button class="vtab" id="vt5" onclick="switchLiveVid(5)">▶ Video 5: Batch + Iceberg + API (00:50)</button>
+        </span>
+      </div>
+      <div class="body">
+        <!-- Panel 4 -->
+        <div id="vp4" class="two" style="grid-template-columns:1.85fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--green);border-width:2px;">
+              <video id="vid4" controls preload="metadata" poster="images/03_recommend_persona_and_dress.png">
+                <source src="videos/04_live_realtime_studio_silent.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap" style="color:var(--green-l);">▶ Silent Video 4: <code>videos/04_live_realtime_studio_silent.mp4</code> (00:54 · Includes smooth Hybrid Search scroll!)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;justify-content:space-between;min-height:0;">
+            <div style="font-size:clamp(7.5px,0.72vw,10px);font-weight:800;color:var(--green-l);">DEMO 4 CUES (CLICK TO SEEK)</div>
+            <div class="step-cue" onclick="seekVid('vid4',4)"><b>0:04</b> <b>Live Studio</b> — connected to PG 18.4 + Iceberg LIVE</div>
+            <div class="step-cue" onclick="seekVid('vid4',10.5)"><b>0:10</b> <b>Upload Photo</b> + GPS + &ldquo;strictly avoid peanuts!&rdquo;</div>
+            <div class="step-cue" onclick="seekVid('vid4',17)"><b>0:16</b> <b>Live Result (23.14s)</b> — weather, palette, <code>ai.extract()</code>, Day Plan</div>
+            <div class="step-cue" onclick="seekVid('vid4',27)"><b>0:26</b> <b>Food Cards</b> — PostGIS km, <code>ai.if()</code>, +56.5% Iceberg, 👍 sentiment</div>
+            <div class="step-cue" onclick="seekVid('vid4',36)"><b>0:35</b> <b>Live SQL &amp; EXPLAIN</b> — full query traceability</div>
+            <div class="step-cue" onclick="seekVid('vid4',45)"><b>0:44</b> <b>Hybrid Search (492 ms)</b> — ScaNN + BM25 + RRF</div>
+            <div class="code" style="border-color:var(--blue);font-size:clamp(6.4px,0.60vw,8.4px);">LIVE: .venv/bin/python scripts/local_proxy.py
+→ http://127.0.0.1:8080/  (and /docs)</div>
+          </div>
+        </div>
+        <!-- Panel 5 -->
+        <div id="vp5" class="two" style="display:none;grid-template-columns:1.85fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--amber);border-width:2px;">
+              <video id="vid5" controls preload="metadata" poster="images/08_smart_batching_explain.png">
+                <source src="videos/05_live_smart_batch_and_iceberg_silent.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap" style="color:var(--amber-l);">▶ Silent Video 5: <code>videos/05_live_smart_batch_and_iceberg_silent.mp4</code> (00:50 · Smart Batching + 50K Iceberg + 24 APIs)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;justify-content:space-between;min-height:0;">
+            <div style="font-size:clamp(7.5px,0.72vw,10px);font-weight:800;color:var(--amber-l);">DEMO 5 CUES (CLICK TO SEEK)</div>
+            <div class="step-cue a" onclick="seekVid('vid5',4)"><b>0:04</b> <b>Smart Batching ON vs OFF</b> — <code>AIFunctionApply</code> (12.5× / 25× cost!)</div>
+            <div class="step-cue a" onclick="seekVid('vid5',15.5)"><b>0:15</b> <b>Catalog Enrichment</b> — 3 AI fns in 1 SQL query (4.80s)</div>
+            <div class="step-cue a" onclick="seekVid('vid5',23.5)"><b>0:23</b> <b>50K Iceberg HTAP</b> — 301 ms agg · <b>583.7 ms</b> 3-way live join!</div>
+            <div class="step-cue a" onclick="seekVid('vid5',34.5)"><b>0:34</b> <b>System Introspection</b> — 8 active PG 18 extensions &amp; flags</div>
+            <div class="step-cue a" onclick="seekVid('vid5',42.5)"><b>0:42</b> <b>OpenAPI Swagger</b> — 24 documented REST endpoints (<code>/docs</code>)</div>
+            <div class="code" style="border-color:var(--blue);font-size:clamp(6.4px,0.60vw,8.4px);">Full combined silent clip (04:08):
+videos/00_cat4_best_combo_full_silent.mp4</div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Act 5C/D · Note: Studio / captures show initial live run (90 items); live rev 00006 serves 120 items + gemini-4-neon</span><span>13 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 14: VERIFIED BENCHMARKS + FRICTION LOG -->
+    <section class="slide">
+      <div class="eyebrow">Hackathon Proof · Verified Live Benchmarks &amp; Category 5 Friction Log</div>
+      <h1 class="stitle">Real Cloud Measurements + 18 Verified Findings for Product Engineering</h1>
+      <div class="ssub">Measured live on <code>aurarec-express-v2</code> (PG 18.4, 1 vCPU, <code>us-west1</code>) &amp; Cloud Run <code>rev 00006-jb4</code> — 5/5 pytest passed.</div>
+      <div class="body">
+        <div class="img-fit" style="flex:1.25;"><img src="images/live-benchmarks-chart.png" alt="Live Benchmarks Chart" /></div>
+        <div style="font-size:clamp(7px,0.66vw,9.2px);font-weight:800;color:var(--amber-l);letter-spacing:0.04em;flex-shrink:0;">TOP HIGHLIGHTS FROM <code>FRICTION_LOG.md</code> (18 TOTAL: 1 CRITICAL · 6 HIGH · 7 MEDIUM · 4 LOW — PLAIN ENGLISH)</div>
+        <table class="ft" style="flex-shrink:0;font-size:clamp(6.8px,0.64vw,9.1px);">
+          <thead><tr><th style="width:7%;">ID</th><th style="width:9%;">Level</th><th style="width:48%;">What We Hit (Plain English)</th><th style="width:36%;">How We Worked Around It</th></tr></thead>
+          <tbody>
+            <tr><td><code><b>F14</b></code></td><td><span class="sev crit">CRITICAL</span></td><td>Force-loading Iceberg into memory hung the 1-vCPU DB &amp; stalled restart (state stayed <code>READY</code>).</td><td style="color:var(--green-l);">Skip force-load — normal SELECT already uses Columnar Engine (301 ms)!</td></tr>
+            <tr><td><code><b>F16</b></code></td><td><span class="sev high">HIGH</span></td><td><code>model_info_view</code> only showed deprecated <code>gemini-4-argon</code> ($4/$20), hiding cheaper GA <code>neon</code> ($3/$15) &amp; <code>hydrogen</code> ($1.50/$7.50).</td><td style="color:var(--green-l);">Called <code>gemini-4-neon</code> directly (0 setup!) → saved 25%.</td></tr>
+            <tr><td><code><b>F5</b></code></td><td><span class="sev high">HIGH</span></td><td>Smart Batching has a fixed ~20s startup delay whether checking 6 or 50 rows (&lt;1s actual AI work!).</td><td style="color:var(--green-l);">Adaptive: direct calls ≤25 rows; Smart Batch for bulk / Top-100.</td></tr>
+            <tr><td><code><b>F4/F12</b></code></td><td><span class="sev high">HIGH</span></td><td>Embeddings ignored 768 limit (returned 3072); Iceberg required per-cluster SA, not project SA.</td><td style="color:var(--green-l);">768-dim Matryoshka SQL helper; auto-discovered cluster SA.</td></tr>
+            <tr><td><code><b>F17/F18</b></code></td><td><span class="sev med">MEDIUM</span></td><td>Gemini 4 empty text on tiny token limit; sync DB stalled async FastAPI (2.99s cached Try-On).</td><td style="color:var(--green-l);"><code>thinking_level=LOW</code> + <code>asyncio.to_thread</code> + LRU → <b>255 ms (11×↑)</b>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sfoot"><span>Full repro SQL, C++ log lines &amp; GCP op IDs in FRICTION_LOG.md (Category 5 Deliverable)</span><span>14 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 15: BUSINESS VALUE & Q&A -->
+    <section class="slide">
+      <div class="eyebrow">Summary · Real-World Business Impact &amp; Live Q&amp;A</div>
+      <h1 class="stitle">One Database. Zero ETL. $0 Idle. — Ready for Real Customers!</h1>
+      <div class="ssub">Prototype in 6 seconds on AlloyDB Express, then upgrade smoothly to enterprise high-availability AlloyDB with zero code rewrites.</div>
+      <div class="body" style="justify-content:space-between;">
+        <div class="five" style="gap:10px;">
+          <div class="kpi b" style="padding:10px 8px;"><b>6 sec</b><span>DB Creation</span><small>Instant Express spin-up</small></div>
+          <div class="kpi g" style="padding:10px 8px;"><b>38.7 ms</b><span>Top-100 Read</span><small>~600× faster than live AI</small></div>
+          <div class="kpi p" style="padding:10px 8px;"><b>25×</b><span>Lower Batch Cost</span><small>100-row AIFunctionApply</small></div>
+          <div class="kpi b" style="padding:10px 8px;"><b>584 ms</b><span>50K Iceberg Join</span><small>Zero ETL copy jobs</small></div>
+          <div class="kpi a" style="padding:10px 8px;"><b>$0 idle</b><span>Serverless Bill</span><small>Auto-pause + Cloud Run 0</small></div>
+        </div>
+        <div class="three" style="gap:12px;">
+          <div class="card" style="border-color:var(--green);padding:14px 16px;font-size:clamp(8.8px,0.85vw,12px);line-height:1.48;">
+            <h4 style="font-size:clamp(10.5px,1vw,14px);margin-bottom:6px;">🛍 Retail &amp; Fashion</h4>
+            Shoppers see outfits <b>on themselves</b> in seconds (3.71s new / 255 ms cached) and jump straight to buy online — every click tracked for attribution.
+          </div>
+          <div class="card" style="border-color:var(--blue);padding:14px 16px;font-size:clamp(8.8px,0.85vw,12px);line-height:1.48;">
+            <h4 style="color:var(--blue-l);font-size:clamp(10.5px,1vw,14px);margin-bottom:6px;">✈️ Travel &amp; Hospitality</h4>
+            Airlines, hotels &amp; concierges auto-update wardrobe, restaurant &amp; activity tips the moment a customer books a trip to a new city.
+          </div>
+          <div class="card" style="border-color:var(--purple);padding:14px 16px;font-size:clamp(8.8px,0.85vw,12px);line-height:1.48;">
+            <h4 style="color:var(--purp-l);font-size:clamp(10.5px,1vw,14px);margin-bottom:6px;">💳 Loyalty &amp; Super-Apps</h4>
+            Blend years of historical purchase data (Iceberg on GCS) with a tap made 2 seconds ago — without building slow nightly data pipelines.
+          </div>
+        </div>
+        <div class="card" style="background:var(--card2);padding:11px 16px;font-size:clamp(8.5px,0.82vw,11.5px);">
+          <h4 style="color:var(--blue-l);margin-bottom:5px;">WHAT&rsquo;S READY IN THIS HACKATHON PRESENTATION KIT</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;line-height:1.55;">
+            <div>
+              ✅ <b>3 Live Web Apps</b> (<code>/for-you</code> · <code>/lookbook</code> · <code>/</code>) — 0 console errors<br/>
+              ✅ <b>24 OpenAPI REST Endpoints</b> (<code>/docs</code>) + <code>scripts/local_proxy.py</code><br/>
+              ✅ <b>120 Items · 1,000 Stored Picks · 51,560 Iceberg Rows</b>
+            </div>
+            <div>
+              ✅ <b>5 Silent Short Videos + Combined Master (04:08)</b> for your voice-over<br/>
+              ✅ <b>15-Slide Presentation</b> (PPTX + HTML) + Layman Speaking Script<br/>
+              ✅ <b>Category 5 Friction Log:</b> 18 Verified Findings (<code>FRICTION_LOG.md</code>)
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(16,185,129,0.14);border-color:var(--green);border-width:2px;text-align:center;padding:12px;">
+          <div style="font-size:clamp(15px,1.75vw,24px);font-weight:900;color:#fff;">Thank You! &nbsp;—&nbsp; Questions &amp; Live Demo Requests?</div>
+          <div style="font-family:var(--mono);font-size:clamp(7.5px,0.74vw,10.5px);color:var(--green-l);margin-top:3px;">.venv/bin/python scripts/local_proxy.py &nbsp;→&nbsp; http://127.0.0.1:8080/for-you &nbsp;|&nbsp; /lookbook &nbsp;|&nbsp; / &nbsp;|&nbsp; /docs</div>
+        </div>
+      </div>
+      <div class="sfoot"><span>AuraRec AI · AlloyDB Express Hackathon (Dec 2026) · pso-query-benchmark · us-west1</span><span>15 / 15</span></div>
+    </section>
+  </div>
+
+  <div class="notes-drawer" id="notesDrawer">
+    <div class="nh" id="notesTitle">🗣 Plain-English Voice-Over / Speaking Notes — Slide 1</div>
+    <div id="notesBody"></div>
+  </div>
+
+  <script>
+    const NOTES = ["Hello everyone! Today I want to show you AuraRec AI \u2014 a personal AI stylist, food guide, and travel planner built on Google Cloud's AlloyDB Express. Normally I'd start with architecture slides, but I want to flip it around: first, I'll show you a quick 45-second demo through the eyes of a regular shopper \u2014 zero tech talk! Then I'll share the concept behind our design, walk through the architecture in simple terms, show you a clear map of every AlloyDB Express feature and exactly WHERE it powers the screen, and finally wrap up with the full Admin demo and our live online system running on Google Cloud.", "[PLAY VIDEO 1: 01_user_persona_demo_silent.mp4 \u2014 48s, OR click live tab /for-you] Meet Aarav. He's a Cloud Architect in San Francisco, and it's a cool 47-degree morning. He opens AuraRec's 'For You' page \u2014 notice there is zero technical jargon anywhere. Step 1: It shows him one outfit at a time \u2014 a Cognac Suede Chelsea Jacket ($310) with a simple score ('89% for you'), a 'Trending in San Francisco' badge, and one sentence explaining why camel and rust flatter his Warm Autumn palette. Step 2 (the fun part!): Aarav taps 'On Me' \u2014 and right inside the same card, the flat outfit photo flips to Aarav actually wearing it on a San Francisco street! Step 3: 'Today's Plan' gives him one complete evening \u2014 what to wear, Saffron Cypress restaurant 1.7 km away, and Lands End Golden Gate photography. Step 4\u20135: He can scan a clean photo wall or check his Saved Bag, which totals his wardrobe budget ($310). Step 6: Planning a trip? He taps 'Going somewhere?', enters a city and dates, and his entire feed updates automatically for that trip's weather.", "So why did we design AuraRec this way? Think about what happens when you plan a dinner or a trip today \u2014 you open a weather app, a fashion app, a restaurant map, reviews, and still guess whether an outfit looks good on you. Behind the scenes, building one app that combines photos, personal taste, GPS distance, historical trends, and AI used to require FIVE separate software systems \u2014 all being copied and synced together. Our concept: replace all five systems with ONE database \u2014 AlloyDB Express \u2014 and build three clean screens on top of it for three different people: (1) 'For You' for everyday shoppers, (2) 'Lookbook' for power users & admins with Top-100 lists, Virtual Try-On & shopping links, and (3) 'Dev Studio' for engineers to watch live SQL. Also, it's privacy-first: we never score looks or store creepy biometrics \u2014 we just translate optional skin tone into fashion color palettes (like Warm Autumn) and height/weight into helpful fit tips.", "Here is the single biggest design insight of the whole project \u2014 I call it the 'Restaurant Kitchen' pattern. When we first ran all our AI checks live every time a user clicked a button (the red row on top), it took 23 seconds! That's awesome for a developer testing lab, but no real shopper waits 23 seconds just to see a dress. Think of a great restaurant: chefs don't chop every onion after you sit down \u2014 they prep ahead of time! So in the green row below, AlloyDB runs the heavy AI thinking ONCE in the background \u2014 checking 100 items in a single smart batch \u2014 and stores each person's ready-to-serve Top 100 recommendations right inside a table. Now when Aarav opens the app, it loads in 29 to 38.7 milliseconds \u2014 that's about 600 times faster, faster than blinking your eye! And if he travels somewhere new, it automatically preps a fresh Top 100 in around a second.", "Now let's look at the architecture in just FOUR simple building blocks \u2014 all sitting in the same Google Cloud region (us-west1) so data doesn't travel far: 1. Front Door \u2014 Cloud Run: hosts our 3 web pages and 24 APIs. It scales down to zero when nobody visits, so we pay $0 idle. 2. Brain & Memory \u2014 AlloyDB Express (PostgreSQL 18.4): our single database that took only 6 seconds to create! It stores profiles, catalog items, precomputed Top-100 picks, try-on history, and runs AI search & SQL AI functions. 3. Historical Filing Cabinet \u2014 Cloud Storage (Apache Iceberg): holds 50,000 past customer visits as compressed Parquet files. AlloyDB reads them straight off the shelf \u2014 zero copying! 4. Creative Eyes & Virtual Fitting Room \u2014 Vertex AI: Gemini 4 Neon understands uploaded photos, and Gemini 3.1 Flash-Lite Image generates the Virtual Try-On pictures. Every connection uses an encrypted automatic tunnel (1.2 ms) with passwords kept safely in Secret Manager.", "Before listing individual AlloyDB features, people always ask me two simple questions: 'What steps happen when picking recommendations?' and 'What goes in AlloyDB versus Iceberg?' Top diagram: 5 steps \u2014 (1) Understand messy user notes, (2) Turn photo and text into matching numbers, (3) Check exact GPS distance & live weather, (4) Blend in 50,000 past visitor trends, and (5) Double-check allergies and explain why in plain English. Bottom split: Live day-to-day operational data lives inside AlloyDB (9 tables: 120 catalog items, 4 profiles, 10 travel plans, 1,000 ready-made Top-100 picks, cached try-ons, and every click/like). Massive historical analytics live outside in Cloud Storage as Apache Iceberg (50,000 interaction events + 1,560 seasonal trends) \u2014 and AlloyDB joins both together in a single query!", "This is one of my favorite slides \u2014 it answers 'WHERE is each AlloyDB feature actually used?' visually! Follow the numbered pins 1 to 9 across our three real screens: On Screen 1 (/for-you): Pin 1 is photo & meaning search (ScaNN + Gemini Embedding 2); Pin 2 is exact keyword + combined ranking ('89% for you'); Pin 3 is every Like/Save/Skip going right into AlloyDB with automatic mood scoring. On Screen 2 (/lookbook): Pin 4 is our 29 ms precomputed read on serverless AlloyDB Express; Pin 5 is the Smart-Batch AI (100) button (100 items checked at once); Pin 6 is stored profiles & travel plans (San Francisco, Chicago, Austin). On Screen 3 (Live Studio): Pin 7 is PostGIS exact GPS distance ('4.96 km'); Pin 8 is the AI allergy & ranking check right inside SQL; Pin 9 is the '+56.5% surging' badge pulled straight from 50,000 Iceberg rows! On the next 3 slides, let's zoom into each group in clear, simple detail.", "Deep-Dive 1 of 3: How AlloyDB finds the right items out of the catalog \u2014 we combine FOUR search superpowers into ONE SQL query! 1. ScaNN Vector Search (pronounced 'scan') searches by MEANING & VIBE \u2014 so searching 'breezy rooftop outfit' still finds 'emerald silk-linen wrap dress' even without exact word overlap. 2. Multimodal Embeddings (gemini-embedding-2) put BOTH text descriptions AND raw uploaded photos into the same shared catalog \u2014 so you can literally search dresses using a picture! 3. Native BM25 (pg_textsearch) searches by EXACT WORDS \u2014 think of a book index so critical terms like 'linen', 'Thai', or 'peanut-free' are never missed. 4. Reciprocal Rank Fusion (RRF) acts like combining judges' scorecards fairly, and PostGIS acts like a built-in GPS tape measure giving exact distances in kilometers (like '1.51 km \u00b7 East Austin').", "Deep-Dive 2 of 3: Thinking directly inside the database \u2014 instead of writing lots of glue code, AlloyDB lets us call 7 AI functions right inside plain SQL! Look at the table: ai.extract reads messy text like 'avoid peanuts!' into clean tags; ai.classify sorts styles ('Smart Casual'); ai.if acts as a strict yes/no safety & weather gate; ai.rank scores items 1\u201310; ai.generate writes the 3-sentence Day Plan; ai.analyze_sentiment detects happy/unhappy feedback in 771 ms; and ai.summarize writes crisp 12-word catalog taglines. The hero feature here is Smart Batching (AIFunctionApply): imagine sending 100 passengers in ONE bus instead of 100 separate taxis! Flipping one database flag drops planner cost by 25\u00d7 for 100 rows \u2014 zero SQL changes! And we removed ALL old Gemini 2.5 models: we picked Gemini 4 Neon ($3/$15 per million tokens \u2014 25% cheaper than deprecated Argon at $4/$20!) for smart reasoning, kept Gemini 3.5 Flash-Lite (797 ms) for ultra-fast interactive checks, and upgraded Try-On to Gemini 3.1 Flash-Lite Image (3.71s \u2014 over 3\u00d7 faster!).", "Deep-Dive 3 of 3: Direct Apache Iceberg Access & Serverless Express! Think of Apache Iceberg like a giant library shelf in Cloud Storage holding 50,000 past shopping and dining events (plus 1,560 seasonal trends). Traditionally, teams build slow nightly ETL copy jobs to duplicate all that data into their app database \u2014 like photocopying a 50,000-page book before reading it. With AlloyDB Express 'USING iceberg', we simply point to the Cloud Storage folder and read it straight off the shelf \u2014 ZERO copies, ZERO ETL! Express's built-in 400 MB Columnar Engine speeds it up like scanning just the columns you need in a spreadsheet: 301 milliseconds for a filtered summary, and 584 milliseconds to join 50,000 Iceberg rows live with our catalog and fresh user likes! Where does the user see it? Every '+26% to +56.5% Surging' trend badge, cohort engagement rate, future-travel popularity boost (890 cohort events for Aarav's Austin trip!), and the live Iceberg HTAP dashboard.", "[PLAY VIDEO 2: 02_admin_lookbook_tryon_silent.mp4 \u2014 58s, OR demo live on /lookbook] Now let's switch to our FULL Admin & Power-User demo on /lookbook starring Aarav Sharma! Here an admin or power shopper sees everything behind the scenes: Aarav's saved profile (Warm Autumn, nut-free, San Francisco, 29 ms DB read!) alongside 3 other stored profiles (plus buttons to create/edit profiles or upload a photo), 120 embedded items with 86 photorealistic photos, and the Smart-Batch AI (100) button. Every card shows Iceberg trend lift (+26% to +50%), Try-On Saved badges, and 4 clickable online store or restaurant booking links. You can also switch to Ranked List (#1\u2013#100) to audit all 100 stored San Francisco picks in 45 milliseconds! Click any outfit photo to open the Before/After Virtual Try-On modal: here's Aarav in his Cognac Suede Chelsea Jacket ($310) powered by Gemini 3.1 Flash-Lite Image (3.71s fresh, down to 255 ms warm cache!) \u2014 with a live 3-model quality picker, backdrop selector, dressing room strip, and 4 online stores. Check out his 4-Look Saved Try-On Gallery and quick-switch to his Olive Waxed Field Jacket ($175, 92% match)!", "[PLAY VIDEO 3: 03_admin_travel_and_audit_silent.mp4 \u2014 38s, OR demo live on /lookbook] Next: what happens when Aarav travels or an admin wants to audit every action? Aarav starts at home in San Francisco, California (47\u00b0F cool, 29 ms DB) \u2014 tailored jackets, overcoats, and local SF dining. Watch him click his upcoming Austin, TX Summit trip (66\u00b0F mild spring, 890 Iceberg cohort events) \u2014 his Top 100 flips straight to Austin Indian, Mediterranean, Tex-Mex, and transitional conference layers! (Warm trip switches load in as little as 36 ms!) Click '+ Plan Future Travel' to add ANY city (like Tokyo, with trip dates or live GPS) \u2014 choose Fast HTAP (~944 ms) or full 100-row Smart-Batch AI \u2014 it fetches the forecast and builds a brand-new stored Top 100. Finally, open 'Recorded Activity & Batch Jobs' (loads in 20 ms!): admins can audit Aarav's 300 stored rows, all 3 batch jobs (Chicago 0.94s, Austin 1.02s, SF 1.30s), 4 cached Virtual Try-Ons, and every outbound store link click \u2014 nothing is lost!", "[PLAY VIDEO 4 (00:54) & VIDEO 5 (00:50), OR switch to live browser at http://127.0.0.1:8080/ and /docs] Now for the online live system \u2014 our Developer SQL Studio (/) and Swagger API (/docs)! In Demo 4 (Real-Time Studio): we upload a fashion photo live, enter 'avoid peanuts!' in plain English, and watch all 16 features execute together (23.14s warm) \u2014 Open-Meteo live weather, color palette, ai.extract(), Day Plan, PostGIS km, ai.if() allergy gate, Iceberg trend lift, clicking Like for live sentiment scoring, the full SQL & EXPLAIN inspector, and 492 ms Hybrid Search! In Demo 5 (Under-the-Hood Proof): Smart Batching ON vs OFF literally shows Custom Scan (AIFunctionApply) cutting cost 12.5\u00d7 at 50 rows and 25\u00d7 at 100 rows; one-query catalog enrichment; our live 50,000-row Direct Iceberg HTAP join (583.7 ms); all 8 active PostgreSQL 18 extensions; and 24 ready-to-use OpenAPI endpoints! [Tip: run `.venv/bin/python scripts/local_proxy.py` to click through live with zero 403 errors!]", "Here is our verified live proof \u2014 every single number was measured on Google Cloud Run and AlloyDB Express in us-west1. On the left chart: Smart Batching stays flat around 21 seconds whether checking 6 or 50 rows (we found a fixed ~20s setup cost!), beating row-by-row past 33 rows \u2014 and our blue precomputed line sits all the way down at 38.7 ms! On the right: 1.2 ms secure connector, 22 ms audit, 36 ms Miami trip switch, 255 ms cached Try-On, 301 ms 50K Iceberg summary, and 3.71s live Try-On (3.1\u00d7 faster than the old 2.5 model). Also, for Hackathon Category 5 (Best Friction Log), we documented 18 real issues to help the AlloyDB engineering team \u2014 in plain English: a critical hang when force-loading Iceberg on 1 vCPU (F14), an outdated model list showing deprecated Argon while hiding cheaper Gemini 4 Neon & Hydrogen (F16), the flat 20-second batch startup delay (F5), and 15 more \u2014 each with logs, exact commands, and working fixes!", "To wrap up \u2014 why does this matter for real businesses? Retail & fashion brands get instant 1-tap Virtual Try-On with tracked shopping links; travel & hospitality apps adapt automatically to weather and upcoming trips; loyalty & super-apps blend 50,000+ historical records with live clicks \u2014 without building a single ETL pipeline! You can prototype in 6 seconds on AlloyDB Express at $0 idle cost, and upgrade smoothly to full enterprise high-availability AlloyDB without rewriting your app. Thank you so much for listening! All 3 live pages, 24 APIs, 5 short demo videos, and our 18-item Friction Log are ready \u2014 I'd love to answer any questions or try a live city or outfit right now!"];
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const abtns = Array.from(document.querySelectorAll(".abtn"));
+    let idx = 0;
+
+    function pauseAllVideos() {
+      document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch (e) {} });
+    }
+    function show(n) {
+      pauseAllVideos();
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+      document.getElementById("counter").textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById("pbar").style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById("notesTitle").textContent = `🗣 Plain-English Voice-Over / Speaking Notes — Slide ${idx + 1} of ${slides.length}`;
+      document.getElementById("notesBody").textContent = NOTES[idx] || "";
+      abtns.forEach(b => {
+        const [a, z] = b.dataset.range.split(",").map(Number);
+        b.classList.toggle("cur", idx >= a && idx <= z);
+      });
+    }
+    function go(d) { show(idx + d); }
+    function toggleNotes() {
+      const on = document.body.classList.toggle("notes-open");
+      document.getElementById("notesBtn").classList.toggle("on", on);
+    }
+    function seekVid(id, sec) {
+      const v = document.getElementById(id);
+      if (!v) return;
+      v.currentTime = sec;
+      v.play().catch(() => {});
+    }
+    function switchLiveVid(which) {
+      pauseAllVideos();
+      document.getElementById("vp4").style.display = (which === 4) ? "grid" : "none";
+      document.getElementById("vp5").style.display = (which === 5) ? "grid" : "none";
+      document.getElementById("vt4").classList.toggle("active", which === 4);
+      document.getElementById("vt5").classList.toggle("active", which === 5);
+    }
+    document.addEventListener("keydown", e => {
+      if (e.target.tagName === "VIDEO") return;
+      if (["ArrowRight","PageDown"," "].includes(e.key)) { e.preventDefault(); go(1); }
+      else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
+      else if (e.key === "Home") show(0);
+      else if (e.key === "End") show(slides.length - 1);
+      else if (e.key === "n" || e.key === "N") toggleNotes();
+    });
+    show(0);
+  </script>
+</body>
+</html>

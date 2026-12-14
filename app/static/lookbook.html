@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraRec — Instant Top-100 Lookbook, Virtual Try-On &amp; Travel Planner</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310b981'/><text x='16' y='23' text-anchor='middle' font-size='20' font-weight='800' fill='white' font-family='sans-serif'>A</text></svg>" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --surface-3: #1e2940;
+      --border: #263249;
+      --border-hi: #364766;
+      --text: #eef2f8;
+      --muted: #93a2bd;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --accent-3: #a78bfa;
+      --warn: #f59e0b;
+      --danger: #f43f5e;
+      --radius: 14px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(920px 520px at 8% -5%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(760px 460px at 92% 0%, rgba(167, 139, 250, 0.12), transparent 55%),
+        radial-gradient(600px 400px at 50% 100%, rgba(56, 189, 248, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.46;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(11, 15, 23, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9, #8b5cf6);
+      display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #fff;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+    }
+    .brand h1 { font-size: 17px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+    .pill-badge {
+      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .pill-badge.sky { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.38); }
+    .pill-badge.purple { background: rgba(167, 139, 250, 0.15); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.4); }
+    .pill-badge.warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+    .header-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .speed-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7;
+    }
+    .speed-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .btn {
+      font-size: 12px; font-weight: 600; padding: 7px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent-2); background: var(--surface-2); text-decoration: none; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      border-color: transparent; color: #04131a; font-weight: 700;
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: linear-gradient(135deg, #10b981, #0ea5e9); border-color: transparent; }
+    .btn-purple {
+      background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.45); color: #ddd6fe;
+    }
+    .btn-purple:hover { background: rgba(167, 139, 250, 0.26); border-color: var(--accent-3); }
+    .btn-sm { font-size: 11px; padding: 5px 9px; border-radius: 7px; }
+
+    /* Container */
+    main { max-width: 1460px; margin: 0 auto; padding: 12px 24px 56px; display: flex; flex-direction: column; gap: 11px; }
+
+    /* Profile Switcher + Stored Demographics Hero */
+    .hero-card {
+      background: linear-gradient(135deg, rgba(18,24,38,0.96), rgba(24,33,51,0.92));
+      border: 1px solid var(--border); border-radius: 16px; padding: 11px 16px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+    }
+    .profile-switcher {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding-bottom: 9px; border-bottom: 1px solid var(--border);
+    }
+    .switcher-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-right: 4px; }
+    .profile-chip {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 5px 12px 5px 5px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      cursor: pointer; transition: 0.16s; color: var(--text);
+    }
+    .profile-chip:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+    .profile-chip.active {
+      background: rgba(16, 185, 129, 0.15); border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+    }
+    .profile-chip img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid rgba(255,255,255,0.2); }
+    .profile-chip .pname { font-size: 12.5px; font-weight: 700; }
+    .profile-chip .pcity { font-size: 10.5px; color: var(--muted); }
+
+    .hero-body {
+      display: grid; grid-template-columns: 92px 1fr auto; gap: 15px; align-items: center;
+    }
+    @media (max-width: 960px) { .hero-body { grid-template-columns: 92px 1fr; } .hero-stats { grid-column: 1 / -1; } }
+    .avatar-box {
+      position: relative; width: 92px; height: 114px; border-radius: 12px; overflow: hidden;
+      border: 2px solid var(--accent); cursor: pointer; background: var(--surface-2); flex-shrink: 0;
+    }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .avatar-box .upload-overlay {
+      position: absolute; inset: auto 0 0 0; padding: 5px 4px; text-align: center;
+      font-size: 10px; font-weight: 700; color: #fff;
+      background: linear-gradient(transparent, rgba(0,0,0,0.88));
+    }
+    .avatar-box:hover .upload-overlay { background: rgba(16, 185, 129, 0.9); color: #04131a; }
+
+    .demo-info h2 { font-size: 20px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .demo-sub { font-size: 12.5px; color: var(--muted); margin: 3px 0 8px; }
+    .demo-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+    .meta-tag {
+      font-size: 11.5px; padding: 3px 9px; border-radius: 7px;
+      background: var(--bg); border: 1px solid var(--border); color: #cbd5e1;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .meta-tag b { color: var(--text); }
+    .swatch-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .swatch {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #cbd5e1;
+      padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    }
+    .swatch i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.4); }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 108px); gap: 8px; }
+    .stat-tile {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+      padding: 9px 10px; text-align: center;
+    }
+    .stat-tile .num { font-size: 18px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+    .stat-tile.sky .num { color: var(--accent-2); }
+    .stat-tile.purple .num { color: var(--accent-3); }
+    .stat-tile.warn .num { color: var(--warn); }
+    .stat-tile .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+    /* Location & Future Travel Bar */
+    .travel-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .travel-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .travel-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; }
+    .trip-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 10px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; transition: 0.15s; text-align: left;
+    }
+    .trip-pill:hover { border-color: var(--accent-2); background: var(--surface-2); }
+    .trip-pill.active {
+      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(56,189,248,0.14));
+      border-color: var(--accent-2);
+    }
+    .trip-pill .t-title { font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .trip-pill .t-sub { font-size: 10.5px; color: var(--muted); }
+    .trip-del {
+      margin-left: 4px; font-size: 11px; color: var(--muted); padding: 1px 5px;
+      border-radius: 5px; background: transparent; border: none; cursor: pointer;
+    }
+    .trip-del:hover { color: var(--danger); background: rgba(244,63,94,0.15); }
+    .travel-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .weather-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12px; color: #cbd5e1; padding: 8px 12px; border-radius: 10px;
+      background: rgba(11,15,23,0.7); border: 1px solid rgba(38,50,73,0.85);
+    }
+    .weather-strip .cue { color: var(--muted); font-size: 11.5px; }
+    .explain-box {
+      margin-top: 6px; padding: 10px 12px; border-radius: 10px;
+      background: #070a10; border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11px; color: #a7f3d0; white-space: pre-wrap; overflow-x: auto;
+      display: none;
+    }
+    .explain-box.open { display: block; }
+
+    /* Sub-Navigation Tabs */
+    .view-tabs {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .vtab {
+      padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+      color: var(--muted); background: transparent; border: none;
+      border-bottom: 2.5px solid transparent; transition: 0.15s;
+    }
+    .vtab:hover { color: var(--text); }
+    .vtab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;
+    }
+    .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .fchip {
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer; transition: 0.14s;
+    }
+    .fchip:hover { color: var(--text); border-color: var(--border-hi); }
+    .fchip.active { background: rgba(16,185,129,0.18); border-color: var(--accent); color: #6ee7b7; }
+    .fchip.sky.active { background: rgba(56,189,248,0.18); border-color: var(--accent-2); color: #7dd3fc; }
+    .fchip.purple.active { background: rgba(167,139,250,0.18); border-color: var(--accent-3); color: #ddd6fe; }
+    .finput, .fselect {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 9px; padding: 7px 10px; font-size: 12px; outline: none; font-family: inherit;
+    }
+    .finput:focus, .fselect:focus { border-color: var(--accent-2); }
+    .finput.search { min-width: 210px; flex: 1; max-width: 320px; }
+
+    /* Lookbook Photo Grid */
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 16px;
+    }
+    .lcard {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      border-top: 3px solid var(--accent);
+    }
+    .lcard.flagged { border-top-color: var(--warn); }
+    .lcard:hover { transform: translateY(-3px); border-color: var(--border-hi); box-shadow: var(--shadow); }
+
+    .photo-wrap {
+      position: relative; width: 100%; aspect-ratio: 3 / 3.55;
+      background: #0d1320; overflow: hidden; cursor: pointer;
+    }
+    .photo-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .photo-wrap:hover img { transform: scale(1.04); }
+    .photo-top {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; pointer-events: none;
+    }
+    .rank-tag {
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+      background: rgba(11,15,23,0.84); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.2); color: #fff;
+    }
+    .match-tag {
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+      background: rgba(16,185,129,0.92); color: #04131a;
+    }
+    .cached-tag {
+      position: absolute; top: 40px; right: 10px;
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.92); color: #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.4); pointer-events: none;
+    }
+    .photo-cta {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 28px 12px 10px;
+      background: linear-gradient(transparent, rgba(7,10,17,0.92));
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .tryon-hint {
+      font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: rgba(16,185,129,0.92); color: #04131a;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: transform 0.15s;
+    }
+    .photo-wrap:hover .tryon-hint { transform: scale(1.04); background: #34d399; }
+    .price-pill {
+      font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 8px;
+      background: rgba(11,15,23,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .card-body { padding: 12px 13px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .card-kicker { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); gap: 6px; }
+    .card-title { font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.28; cursor: pointer; }
+    .card-title:hover { color: var(--accent-2); }
+    .card-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mbadge {
+      font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+      background: var(--bg); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .mbadge.geo { color: #7dd3fc; border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.08); }
+    .mbadge.ice { color: #93c5fd; border-color: rgba(59,130,246,0.4); background: rgba(30,58,138,0.22); }
+    .mbadge.ok { color: #6ee7b7; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.09); }
+    .mbadge.flag { color: #fcd34d; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.1); }
+    .mbadge.offcity { color: #94a3b8; border-style: dashed; }
+    .card-rationale { font-size: 11.5px; color: #b5c4db; line-height: 1.38; }
+
+    /* Online Purchase Links on Card */
+    .shop-box {
+      margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .shop-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .shop-links { display: flex; flex-wrap: wrap; gap: 5px; }
+    .slink {
+      font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 7px;
+      background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0;
+      display: inline-flex; align-items: center; gap: 4px; transition: 0.13s;
+    }
+    .slink:hover { border-color: var(--accent-2); color: #fff; text-decoration: none; background: var(--surface-3); }
+    .slink.primary {
+      background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.5); color: #bae6fd; font-weight: 700;
+    }
+    .slink.primary:hover { background: rgba(56,189,248,0.28); }
+
+    .card-foot {
+      padding: 8px 13px 11px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .fb-btns { display: flex; gap: 5px; }
+    .fb-btn {
+      font-size: 11.5px; padding: 4px 8px; border-radius: 7px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .fb-btn:hover { color: var(--text); border-color: var(--border-hi); }
+    .fb-btn.active { background: rgba(16,185,129,0.2); border-color: var(--accent); color: #6ee7b7; }
+    .fb-btn.dismiss.active { background: rgba(244,63,94,0.18); border-color: var(--danger); color: #fda4af; }
+
+    /* Ranked Table View (All 100) */
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      text-align: left; padding: 10px 12px; font-size: 10.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+      background: var(--surface-2); border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 9px 12px; border-bottom: 1px solid rgba(38,50,73,0.65); vertical-align: middle; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .thumb-sm { width: 42px; height: 54px; border-radius: 7px; object-fit: cover; cursor: pointer; border: 1px solid var(--border); }
+
+    /* Try-On Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .gcard {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .gcard img { width: 100%; aspect-ratio: 3 / 3.8; object-fit: cover; object-position: top; cursor: pointer; display: block; }
+    .gcard-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; }
+
+    /* Audit Dashboard */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 13px 15px;
+    }
+    .kpi-card .kv { font-size: 24px; font-weight: 800; color: var(--accent); }
+    .kpi-card .kl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .sec-h { font-size: 14px; font-weight: 700; margin: 18px 0 9px; display: flex; align-items: center; gap: 8px; }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(4, 7, 13, 0.82); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px; overflow-y: auto;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border-hi); border-radius: 20px;
+      width: 100%; max-width: 1120px; max-height: 92vh; overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.65); display: flex; flex-direction: column;
+    }
+    .modal.narrow { max-width: 640px; }
+    .modal-head {
+      padding: 14px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; background: var(--surface); z-index: 5;
+    }
+    .modal-head h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .close-x {
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 16px; cursor: pointer;
+    }
+    .close-x:hover { border-color: var(--danger); color: var(--danger); }
+    .modal-body { padding: 18px 20px; }
+
+    /* Try-On Studio Layout */
+    .tryon-layout { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 880px) { .tryon-layout { grid-template-columns: 1fr; } }
+    .tryon-stage {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .tryon-frames { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 10px; }
+    .tryon-frames.single { grid-template-columns: 1fr; }
+    .tryon-frames.single .before-col { display: none; }
+    .tframe {
+      position: relative; border-radius: 12px; overflow: hidden; background: #0d1320;
+      border: 1px solid var(--border); aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center;
+    }
+    .tframe.after { border: 2px solid var(--accent); }
+    .tframe img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .tframe .flbl {
+      position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px; background: rgba(7,10,17,0.82); color: #e2e8f0;
+    }
+    .garment-pip {
+      position: absolute; bottom: 8px; right: 8px; width: 64px; height: 82px;
+      border-radius: 9px; overflow: hidden; border: 2px solid rgba(255,255,255,0.6);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .garment-pip img { width: 100%; height: 100%; object-fit: cover; }
+    .tryon-loader {
+      position: absolute; inset: 0; background: rgba(9,13,22,0.86);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 24px; text-align: center;
+    }
+    .tryon-loader.show { display: flex; }
+    .spinner {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 3px solid rgba(16,185,129,0.2); border-top-color: var(--accent);
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .tryon-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .retailer-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 11px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      transition: 0.14s; margin-bottom: 8px;
+    }
+    .retailer-card:hover { border-color: var(--accent-2); background: var(--surface-2); text-decoration: none; transform: translateX(2px); }
+    .retailer-card.primary { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.08); }
+    .rc-left { display: flex; align-items: center; gap: 10px; }
+    .rc-icon { font-size: 20px; }
+    .rc-name { font-size: 13px; font-weight: 700; }
+    .rc-badge { font-size: 11px; color: var(--muted); }
+    .rc-right { text-align: right; }
+    .rc-price { font-size: 13px; font-weight: 800; color: #6ee7b7; }
+    .rc-go { font-size: 11px; color: var(--accent-2); font-weight: 600; }
+
+    .quick-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; margin-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .qitem {
+      flex: 0 0 72px; cursor: pointer; text-align: center; opacity: 0.72; transition: 0.14s;
+    }
+    .qitem:hover, .qitem.active { opacity: 1; }
+    .qitem img {
+      width: 72px; height: 90px; border-radius: 9px; object-fit: cover;
+      border: 2px solid var(--border); display: block;
+    }
+    .qitem.active img { border-color: var(--accent); box-shadow: 0 0 10px rgba(16,185,129,0.4); }
+    .qitem span { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Form inside Modals */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
+    .fg { display: flex; flex-direction: column; gap: 5px; }
+    .fg.full { grid-column: 1 / -1; }
+    .fg label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .fg input, .fg select, .fg textarea {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 9px; padding: 9px 11px; font-size: 13px; font-family: inherit; outline: none;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--accent-2); }
+    .mode-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .mcard {
+      padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--bg); cursor: pointer;
+    }
+    .mcard.active { border-color: var(--accent); background: rgba(16,185,129,0.12); }
+    .mcard b { font-size: 12.5px; display: block; }
+    .mcard span { font-size: 11px; color: var(--muted); }
+
+    .load-more-row { text-align: center; margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 120;
+      padding: 11px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 600;
+      background: #0d2e24; border: 1px solid var(--accent); color: #d1fae5;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5); display: none; max-width: 440px;
+    }
+    #toast.show { display: block; }
+    #toast.err { background: #3b0d18; border-color: var(--danger); color: #ffe4e6; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div>
+        <h1>AuraRec Lookbook <span class="pill-badge">Precomputed Top 100</span> <span class="pill-badge purple">Virtual Try-On</span></h1>
+        <p>Stored AlloyDB Express Demographics · Instant Sub-50ms Recommendations · Travel-Aware Batching · Shoppable Links</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="speed-pill" id="speedPill"><span class="dot"></span><span id="speedText">Loading Top 100 from AlloyDB…</span></div>
+      <a class="btn btn-purple" href="/for-you">✨ For You (Minimal)</a>
+      <a class="btn" href="/">⚡ Real-Time Studio</a>
+      <a class="btn" href="/docs" target="_blank">OpenAPI ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Stored Demographic User Profiles Bar -->
+    <section class="hero-card">
+      <div class="profile-switcher">
+        <span class="switcher-label">Stored AlloyDB Profiles:</span>
+        <div id="profileChips" style="display:flex;gap:8px;flex-wrap:wrap;flex:1;"></div>
+        <button class="btn btn-sm" onclick="openProfileModal(true)">✏️ Edit Profile</button>
+        <button class="btn btn-sm btn-primary" onclick="openProfileModal(false)">+ New Profile</button>
+      </div>
+
+      <div class="hero-body">
+        <div class="avatar-box" onclick="document.getElementById('avatarUploadInput').click()" title="Click to upload your own portrait photo for Virtual Try-On">
+          <img id="heroAvatar" src="" alt="User portrait" />
+          <div class="upload-overlay">📷 Upload Photo</div>
+        </div>
+        <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)" />
+
+        <div class="demo-info">
+          <h2>
+            <span id="heroName">Loading…</span>
+            <span class="pill-badge" id="heroSeason">—</span>
+            <span class="pill-badge sky" id="heroFit">—</span>
+          </h2>
+          <div class="demo-sub" id="heroTagline"></div>
+          <div class="demo-grid" id="heroDemoTags"></div>
+          <div class="swatch-row" id="heroSwatches"></div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-tile"><div class="num" id="stStored">—</div><div class="lbl">Top-K Stored</div></div>
+          <div class="stat-tile sky"><div class="num" id="stReadMs">—</div><div class="lbl">DB Read Time</div></div>
+          <div class="stat-tile purple"><div class="num" id="stTryons">0</div><div class="lbl">Try-Ons Ready</div></div>
+          <div class="stat-tile warn"><div class="num" id="stClicks">0</div><div class="lbl">Shop Clicks</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Location & Future Travel Switcher -->
+    <section class="travel-card">
+      <div class="travel-top">
+        <div class="travel-pills" id="travelPills"></div>
+        <div class="travel-actions">
+          <button class="btn btn-primary" onclick="openTravelModal(false)">✈️ + Plan Future Travel</button>
+          <button class="btn" onclick="openTravelModal(true)">📍 Change Home Location</button>
+          <button class="btn" id="btnRefreshFast" onclick="recomputeActive(false)" title="Re-score & store Top 100 using ScaNN + BM25 + PostGIS + 50K Iceberg + latest feedback">🔄 Refresh Top 100</button>
+          <button class="btn btn-purple" id="btnRefreshBatch" onclick="recomputeActive(true)" title="Run AlloyDB Smart Batching AIFunctionApply ai.if() across all 100 items (~21s offline batch)">⚡ Smart-Batch AI (100)</button>
+        </div>
+      </div>
+      <div class="weather-strip" id="weatherStrip">
+        <span>Loading destination weather &amp; batch status…</span>
+      </div>
+      <pre class="explain-box" id="batchExplainBox"></pre>
+    </section>
+
+    <!-- 3. Sub-Navigation Tabs -->
+    <div class="view-tabs">
+      <div class="tab-group">
+        <button class="vtab active" data-view="lookbook" onclick="switchView('lookbook')">👗 Top 100 Lookbook (<span id="tabCntAll">100</span>)</button>
+        <button class="vtab" data-view="gallery" onclick="switchView('gallery')">🪞 My Try-On Gallery (<span id="tabCntTryon">0</span>)</button>
+        <button class="vtab" data-view="activity" onclick="switchView('activity')">📋 Recorded Activity &amp; Batch Jobs (<span id="tabCntJobs">0</span>)</button>
+      </div>
+      <div style="display:flex;gap:6px;padding-bottom:6px;">
+        <button class="btn btn-sm" id="btnGridMode" onclick="setLayout('grid')" style="border-color:var(--accent);color:#6ee7b7;">▦ Photo Grid</button>
+        <button class="btn btn-sm" id="btnTableMode" onclick="setLayout('table')">☰ Ranked List (#1–100)</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: TOP 100 LOOKBOOK -->
+    <section class="view-panel active" id="view-lookbook">
+      <div class="filter-bar">
+        <div class="filter-row">
+          <button class="fchip active" data-dom="" onclick="setDomain('')">All (<span id="fcAll">100</span>)</button>
+          <button class="fchip" data-dom="dress" onclick="setDomain('dress')">👗 Outfits &amp; Dress (<span id="fcDress">0</span>)</button>
+          <button class="fchip" data-dom="food" onclick="setDomain('food')">🍽️ Food &amp; Dining (<span id="fcFood">0</span>)</button>
+          <button class="fchip" data-dom="activity" onclick="setDomain('activity')">🎟️ Experiences (<span id="fcAct">0</span>)</button>
+          <span style="width:1px;height:20px;background:var(--border);margin:0 4px;"></span>
+          <button class="fchip sky" id="tgLocal" onclick="toggleFlag('local_only','tgLocal')">📍 Local Only</button>
+          <button class="fchip" id="tgPalette" onclick="toggleTag('palette-match','tgPalette')">🎨 Palette Match</button>
+          <button class="fchip" id="tgWeather" onclick="toggleTag('weather-fit','tgWeather')">🌤️ Weather Fit</button>
+          <button class="fchip sky" id="tgIceberg" onclick="toggleFlag('iceberg_surging_only','tgIceberg')">🧊 Iceberg Surging</button>
+          <button class="fchip purple" id="tgAi" onclick="toggleFlag('ai_passed_only','tgAi')">✓ AI Verified</button>
+          <button class="fchip" id="tgFit" onclick="toggleFlag('style_fit_only','tgFit')">👤 My Style Fit</button>
+        </div>
+        <div class="filter-row">
+          <input class="finput search" id="searchBox" type="text" placeholder="Instant filter by item, color, cuisine, city…" oninput="debouncedLoad()" />
+          <select class="fselect" id="selPrice" onchange="loadRecs()">
+            <option value="">Any Budget</option>
+            <option value="budget">Budget</option>
+            <option value="moderate">Moderate</option>
+            <option value="upscale">Upscale</option>
+            <option value="luxury">Luxury</option>
+          </select>
+          <select class="fselect" id="selOccasion" onchange="loadRecs()">
+            <option value="">Any Occasion</option>
+            <option value="smart-casual dinner">Smart-Casual Dinner</option>
+            <option value="beach &amp; resort">Beach &amp; Resort</option>
+            <option value="cocktail evening">Cocktail Evening</option>
+            <option value="conference">Conference / Business</option>
+            <option value="wedding">Wedding / Festive</option>
+            <option value="date night">Date Night</option>
+            <option value="weekend brunch">Weekend Brunch</option>
+            <option value="gallery walk">Gallery Walk</option>
+            <option value="live music">Live Music</option>
+            <option value="travel">Travel / Flight</option>
+            <option value="casual">Casual</option>
+          </select>
+          <select class="fselect" id="selSort" onchange="loadRecs()">
+            <option value="rank">Sort: Precomputed Rank (#1–100)</option>
+            <option value="trend">Sort: Iceberg Trend Lift (%)</option>
+            <option value="distance">Sort: Nearest Venue (km)</option>
+            <option value="price_asc">Sort: Price Low → High</option>
+            <option value="price_desc">Sort: Price High → Low</option>
+            <option value="ai_rank">Sort: AI Match Score</option>
+          </select>
+          <button class="btn btn-sm" onclick="resetFilters()">Reset</button>
+          <span id="matchSummary" style="margin-left:auto;font-size:11.5px;color:var(--muted);"></span>
+        </div>
+      </div>
+
+      <div id="recGrid" class="rec-grid"></div>
+      <div id="recTableWrap" class="table-wrap" style="display:none;"></div>
+      <div class="load-more-row" id="loadMoreRow"></div>
+    </section>
+
+    <!-- VIEW 2: VIRTUAL TRY-ON GALLERY -->
+    <section class="view-panel" id="view-gallery">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <div>
+          <h3 style="font-size:15px;">Saved &amp; Cached Virtual Try-On Looks (AlloyDB + GCS)</h3>
+          <p style="font-size:12px;color:var(--muted);">Every time you click a recommendation photo, the generated Vertex AI <code>gemini-3.1-flash-lite-image</code> / <code>gemini-nano-banana-3</code> try-on is recorded here and served from AlloyDB + GCS cache on repeat views.</p>
+        </div>
+        <button class="btn btn-sm" onclick="loadActivity()">🔄 Refresh Gallery</button>
+      </div>
+      <div id="tryonGallery" class="gallery-grid"></div>
+    </section>
+
+    <!-- VIEW 3: RECORDED ACTIVITY & BATCH JOBS -->
+    <section class="view-panel" id="view-activity">
+      <div class="kpi-grid" id="auditKpis"></div>
+
+      <div class="sec-h">⚙️ Recorded Top-100 Precomputation Batch Jobs <span class="pill-badge">recommendation_batch_jobs</span></div>
+      <div class="table-wrap" id="jobsTableWrap"></div>
+
+      <div class="sec-h">🛍️ Recorded Shopping Link Clicks &amp; User Activity <span class="pill-badge sky">user_activity_events</span></div>
+      <div class="table-wrap" id="eventsTableWrap"></div>
+
+      <div class="sec-h">👍 Recorded Feedback &amp; In-DB <code>ai.analyze_sentiment()</code> <span class="pill-badge purple">user_feedback</span></div>
+      <div class="table-wrap" id="feedbackTableWrap"></div>
+    </section>
+  </main>
+
+  <!-- MODAL: VIRTUAL TRY-ON & SHOP THIS LOOK -->
+  <div class="modal-bg" id="tryonModal" onclick="if(event.target===this) closeModal('tryonModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>
+          <span>🪞 Virtual Try-On &amp; Shop This Look</span>
+          <span class="pill-badge" id="tmStatusBadge">Ready</span>
+          <span class="pill-badge purple" id="tmModelBadge">gemini-3.1-flash-lite-image</span>
+        </h3>
+        <button class="close-x" onclick="closeModal('tryonModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tryon-layout">
+          <div class="tryon-stage">
+            <div class="tryon-controls">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="btnCompare" onclick="setTryonView('compare')" style="border-color:var(--accent);color:#6ee7b7;">◫ Before / After</button>
+                <button class="btn btn-sm" id="btnFullLook" onclick="setTryonView('single')">▢ Full Look</button>
+                <select class="fselect" id="tmBackdrop" onchange="triggerTryon(state.modalItem.item_id, true)" style="padding:4px 8px;font-size:11px;">
+                  <option value="destination">🌆 Destination Backdrop</option>
+                  <option value="studio">📸 Clean Studio Backdrop</option>
+                </select>
+                <select class="fselect" id="tmImageModel" onchange="triggerTryon(state.modalItem.item_id, true)" style="padding:4px 8px;font-size:11px;" title="Choose Vertex AI Try-On image generation model">
+                  <option value="gemini-3.1-flash-lite-image">⚡ 3.1 Flash-Lite Image (~3.7s)</option>
+                  <option value="gemini-3.1-flash-image">✨ 3.1 Flash Image HD (~8s)</option>
+                  <option value="gemini-nano-banana-3">🍌 Nano Banana 3 (~15s)</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" onclick="document.getElementById('tryonCustomPhoto').click()">📷 Use Another Photo</button>
+                <button class="btn btn-sm btn-purple" onclick="triggerTryon(state.modalItem.item_id, true)">🔄 Regenerate</button>
+                <input type="file" id="tryonCustomPhoto" accept="image/*" style="display:none;" onchange="handleTryonCustomPhoto(event)" />
+              </div>
+            </div>
+
+            <div class="tryon-frames" id="tryonFrames">
+              <div class="tframe before-col">
+                <span class="flbl">STORED PHOTO</span>
+                <img id="tmBeforeImg" src="" alt="Your stored portrait" />
+                <div class="garment-pip" title="Selected recommendation">
+                  <img id="tmGarmentPip" src="" alt="Selected item" />
+                </div>
+              </div>
+              <div class="tframe after">
+                <span class="flbl" id="tmAfterLbl">AI TRY-ON PREVIEW</span>
+                <img id="tmAfterImg" src="" alt="Virtual try-on result" />
+                <div class="tryon-loader" id="tmLoader">
+                  <div class="spinner"></div>
+                  <div style="font-weight:700;font-size:14px;" id="tmLoaderTitle">Generating your Virtual Try-On…</div>
+                  <div style="font-size:12px;color:var(--muted);max-width:300px;">Vertex AI <code id="tmLoaderModel">gemini-3.1-flash-lite-image</code> is styling your portrait with this item (~3.7s, then cached in AlloyDB + GCS!).</div>
+                </div>
+              </div>
+            </div>
+            <div id="tmStyleNote" style="font-size:12px;color:#cbd5e1;padding:6px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--border);"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div style="font-size:11.5px;color:var(--muted);" id="tmKicker"></div>
+              <h2 style="font-size:19px;margin:2px 0 4px;" id="tmTitle"></h2>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;" id="tmBadges"></div>
+              <p style="font-size:12.5px;color:#cbd5e1;line-height:1.48;" id="tmDesc"></p>
+              <div id="tmRationale" style="margin-top:8px;padding:9px 11px;border-radius:10px;background:rgba(16,185,129,0.09);border:1px solid rgba(16,185,129,0.35);font-size:12px;color:#d1fae5;"></div>
+            </div>
+
+            <div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:8px;" id="tmShopHeading">
+                🛍️ Where to Purchase Online (Clicks Recorded in AlloyDB)
+              </div>
+              <div id="tmRetailers"></div>
+            </div>
+
+            <div style="display:flex;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+              <button class="btn" style="flex:1;justify-content:center;" onclick="sendFeedback(state.modalItem.item_id,'like')">👍 Like Look</button>
+              <button class="btn" style="flex:1;justify-content:center;" onclick="sendFeedback(state.modalItem.item_id,'save')">🔖 Save</button>
+              <button class="btn" onclick="sendFeedback(state.modalItem.item_id,'dismiss')">✕ Pass</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">
+          Quick-Switch Dressing Room — Click Any Photo to Try On:
+        </div>
+        <div class="quick-strip" id="tmQuickStrip"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PLAN FUTURE TRAVEL / UPDATE LOCATION -->
+  <div class="modal-bg" id="travelModal" onclick="if(event.target===this) closeModal('travelModal')">
+    <div class="modal narrow">
+      <div class="modal-head">
+        <h3 id="trModalTitle">✈️ Plan Future Travel &amp; Precompute Top 100</h3>
+        <button class="close-x" onclick="closeModal('travelModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="fg full">
+            <label>Destination City (Select or Type Custom)</label>
+            <select id="trCityPreset" onchange="onCityPresetChange()"></select>
+          </div>
+          <div class="fg">
+            <label>Custom City Label</label>
+            <input type="text" id="trCity" placeholder="e.g. Tokyo, Japan" />
+          </div>
+          <div class="fg">
+            <label>Trip / Context Label (Optional)</label>
+            <input type="text" id="trLabel" placeholder="e.g. Trip · Tokyo (Spring)" />
+          </div>
+          <div class="fg">
+            <label>Latitude</label>
+            <input type="number" step="0.0001" id="trLat" />
+          </div>
+          <div class="fg">
+            <label>Longitude <a href="#" onclick="useBrowserGps();return false;" style="float:right;font-size:10px;text-transform:none;">📍 My GPS</a></label>
+            <input type="number" step="0.0001" id="trLon" />
+          </div>
+          <div class="fg" id="trStartWrap">
+            <label>Travel Start Date (Auto-Detects Season &amp; Climate)</label>
+            <input type="date" id="trStart" />
+          </div>
+          <div class="fg" id="trEndWrap">
+            <label>Travel End Date</label>
+            <input type="date" id="trEnd" />
+          </div>
+          <div class="fg">
+            <label>Primary Occasion</label>
+            <select id="trOccasion">
+              <option value="smart-casual dinner">Smart-Casual Dinner</option>
+              <option value="beach &amp; resort">Beach &amp; Resort</option>
+              <option value="conference">Conference / Business</option>
+              <option value="cocktail evening">Cocktail Evening</option>
+              <option value="wedding">Wedding / Festive</option>
+              <option value="gallery walk">Gallery &amp; Culture</option>
+              <option value="weekend brunch">Weekend Explorer / Brunch</option>
+              <option value="travel">General Travel</option>
+              <option value="casual">Casual</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Budget Preference</label>
+            <select id="trBudget">
+              <option value="">Any Budget</option>
+              <option value="budget">Budget</option>
+              <option value="moderate">Moderate</option>
+              <option value="upscale">Upscale</option>
+              <option value="luxury">Luxury</option>
+            </select>
+          </div>
+          <div class="fg full">
+            <label>Trip Notes / Packing Goals</label>
+            <textarea id="trNotes" rows="2" placeholder="e.g. Rooftop welcome dinner, lots of walking, breezy resort dresses, local spicy seafood…"></textarea>
+          </div>
+          <div class="fg full">
+            <label>Precomputation Engine Mode</label>
+            <div class="mode-cards">
+              <div class="mcard active" id="mcFast" onclick="setTrBatch(false)">
+                <b>⚡ Fast HTAP Precompute (~1s)</b>
+                <span>ScaNN + BM25 + PostGIS + 50K Direct Iceberg join → stores Top 100 immediately.</span>
+              </div>
+              <div class="mcard" id="mcSmart" onclick="setTrBatch(true)">
+                <b>🧠 Smart-Batch AI (~21s)</b>
+                <span>Adds 100-row AlloyDB <code>AIFunctionApply</code> <code>ai.if()</code> verification &amp; saves EXPLAIN plan.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:9px;margin-top:16px;">
+          <button class="btn" onclick="closeModal('travelModal')">Cancel</button>
+          <button class="btn btn-primary" id="btnSubmitTravel" onclick="submitTravelPlan()">🚀 Compute &amp; Store Top 100</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT STORED PROFILE -->
+  <div class="modal-bg" id="profileModal" onclick="if(event.target===this) closeModal('profileModal')">
+    <div class="modal narrow">
+      <div class="modal-head">
+        <h3 id="prModalTitle">👤 Stored Demographic Profile (AlloyDB)</h3>
+        <button class="close-x" onclick="closeModal('profileModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="fg">
+            <label>Full Name</label>
+            <input type="text" id="prName" placeholder="e.g. Ram Gopisetty" />
+          </div>
+          <div class="fg">
+            <label>Home City</label>
+            <select id="prCity"></select>
+          </div>
+          <div class="fg">
+            <label>Age</label>
+            <input type="number" id="prAge" value="32" min="13" max="100" />
+          </div>
+          <div class="fg">
+            <label>Height (cm) / Weight (kg)</label>
+            <div style="display:flex;gap:8px;">
+              <input type="number" id="prHeight" value="175" placeholder="cm" style="width:50%;" />
+              <input type="number" id="prWeight" value="72" placeholder="kg" style="width:50%;" />
+            </div>
+          </div>
+          <div class="fg">
+            <label>Complexion / Undertone</label>
+            <select id="prComplexion">
+              <option value="warm-olive">Warm-Olive (Deep Autumn)</option>
+              <option value="warm-bronze">Warm-Bronze / Tan (Warm Autumn)</option>
+              <option value="deep">Deep (Deep Winter)</option>
+              <option value="golden">Warm-Golden (Warm Spring)</option>
+              <option value="cool">Cool (Cool Summer)</option>
+              <option value="fair">Fair Neutral-Cool (Bright Winter)</option>
+              <option value="medium">Medium Neutral-Warm (Soft Autumn)</option>
+              <option value="neutral">Balanced Neutral</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Style Fit &amp; Cut</label>
+            <div style="display:flex;gap:8px;">
+              <select id="prStyleFit" style="width:55%;">
+                <option value="menswear">Menswear</option>
+                <option value="womenswear">Womenswear</option>
+                <option value="unisex">Unisex</option>
+                <option value="all">All</option>
+              </select>
+              <select id="prFitPref" style="width:45%;">
+                <option value="tailored">Tailored</option>
+                <option value="relaxed">Relaxed</option>
+                <option value="regular">Regular</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg full">
+            <label>Favorite Cuisines (comma-separated)</label>
+            <input type="text" id="prCuisines" placeholder="Indian, Thai, Mediterranean, Japanese" />
+          </div>
+          <div class="fg full">
+            <label>Interests &amp; Hobbies (comma-separated)</label>
+            <input type="text" id="prInterests" placeholder="architecture, photography, coffee, live music, hiking" />
+          </div>
+          <div class="fg full">
+            <label>Dietary Restrictions (comma-separated)</label>
+            <input type="text" id="prDietary" placeholder="nut-free, vegetarian, gluten-free" />
+          </div>
+          <div class="fg full">
+            <label>Personal Style Note</label>
+            <textarea id="prNote" rows="2" placeholder="Breathable fabrics, warm tones, Indo-Western for festive events…"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:9px;margin-top:16px;">
+          <button class="btn" onclick="closeModal('profileModal')">Cancel</button>
+          <button class="btn btn-primary" id="btnSubmitProfile" onclick="submitProfile()">💾 Save to AlloyDB &amp; Precompute Top 100</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const COLOR_HEX = {
+      emerald:'#059669','forest green':'#065f46',terracotta:'#c2410c',rust:'#9a3412',
+      camel:'#b45309',espresso:'#451a03','warm ivory':'#f5f0e6',ivory:'#f8f5ee',
+      cream:'#f3ead8',olive:'#4d7c0f',navy:'#1e3a8a',burgundy:'#881337',
+      'warm gold':'#d97706',cobalt:'#1d4ed8',sapphire:'#1e40af','slate blue':'#475569',
+      charcoal:'#374151',coral:'#ea580c','crisp white':'#f8fafc',sage:'#5f7d65',
+      teal:'#0d9488',turquoise:'#06b6d4',plum:'#6b21a8',crimson:'#be123c',
+      ruby:'#9f1239',pewter:'#64748b',mustard:'#ca8a04',amber:'#d97706',
+    };
+
+    const state = {
+      profiles: [],
+      destinations: [],
+      userId: 'aarav-sharma',
+      contextKey: 'home',
+      activeProfile: null,
+      activePlan: null,
+      latestJob: null,
+      items: [],
+      visibleLimit: 24,
+      layout: 'grid',
+      view: 'lookbook',
+      filters: {
+        domain: '',
+        selection_tag: '',
+        local_only: false,
+        iceberg_surging_only: false,
+        ai_passed_only: false,
+        style_fit_only: false,
+      },
+      modalItem: null,
+      trIsHome: false,
+      trSmartBatch: false,
+      prEditMode: false,
+      searchTimer: null,
+    };
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    let toastTimer = null;
+    function toast(msg, isErr = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'show' + (isErr ? ' err' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = ''; }, 4200);
+    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    async function api(url, opts = {}) {
+      const r = await fetch(url, opts);
+      if (!r.ok) {
+        let detail = r.statusText;
+        try { const j = await r.json(); detail = j.detail || detail; } catch {}
+        throw new Error(detail);
+      }
+      return r.json();
+    }
+
+    async function init() {
+      try {
+        const data = await api('/api/v1/lookbook/profiles');
+        state.profiles = data.profiles || [];
+        state.destinations = data.destinations || [];
+        populateDestinationSelects();
+        if (!state.profiles.length) {
+          toast('No precomputed profiles found yet. Run scripts/init_lookbook.py.', true);
+          return;
+        }
+        const found = state.profiles.find(p => p.user_id === state.userId) || state.profiles[0];
+        state.userId = found.user_id;
+        state.contextKey = found.active_context_key || 'home';
+        renderProfileChips();
+        await loadRecs();
+      } catch (e) {
+        toast('Failed to load Lookbook: ' + e.message, true);
+      }
+    }
+
+    function populateDestinationSelects() {
+      const trSel = document.getElementById('trCityPreset');
+      const prSel = document.getElementById('prCity');
+      trSel.innerHTML = state.destinations.map(d => `<option value="${esc(d.city)}">${esc(d.city)}</option>`).join('')
+        + '<option value="__custom__">Custom city / GPS coordinates…</option>';
+      prSel.innerHTML = state.destinations.map(d => `<option value="${esc(d.city)}">${esc(d.city)}</option>`).join('');
+    }
+
+    function renderProfileChips() {
+      const wrap = document.getElementById('profileChips');
+      wrap.innerHTML = state.profiles.map(p => `
+        <button class="profile-chip ${p.user_id === state.userId ? 'active' : ''}" onclick="selectProfile('${esc(p.user_id)}')">
+          <img src="${esc(p.avatar_url)}" alt="${esc(p.display_name)}" />
+          <div style="text-align:left;line-height:1.18;">
+            <div class="pname">${esc(p.display_name)}</div>
+            <div class="pcity">${esc(p.home_city)} · ${(p.travel_plans||[]).length} locs</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    async function selectProfile(uid) {
+      state.userId = uid;
+      const p = state.profiles.find(x => x.user_id === uid);
+      state.contextKey = (p && p.active_context_key) || 'home';
+      state.visibleLimit = 24;
+      renderProfileChips();
+      await loadRecs();
+      if (state.view !== 'lookbook') loadActivity();
+    }
+
+    function renderHero(profile, counts, dbMs) {
+      state.activeProfile = profile;
+      const cachedSummary = state.profiles.find(p => p.user_id === profile.user_id);
+      const stats = (cachedSummary && cachedSummary.stats) || {};
+
+      document.getElementById('heroAvatar').src = profile.avatar_url;
+      document.getElementById('heroName').textContent = profile.display_name;
+      document.getElementById('heroSeason').textContent = `🎨 ${profile.color_season}`;
+      document.getElementById('heroFit').textContent = `${profile.fit_preference} · ${profile.style_fit}`;
+      document.getElementById('heroTagline').textContent = profile.tagline || '';
+
+      const tags = [];
+      if (profile.age) tags.push(`Age <b>${profile.age}</b> (${profile.age_band})`);
+      if (profile.height_cm && profile.weight_kg) tags.push(`<b>${Math.round(profile.height_cm)} cm</b> · <b>${Math.round(profile.weight_kg)} kg</b>`);
+      if (profile.complexion) tags.push(`Tone: <b>${esc(profile.complexion)}</b>`);
+      if ((profile.favorite_cuisines||[]).length) tags.push(`🍽️ <b>${esc(profile.favorite_cuisines.join(', '))}</b>`);
+      if ((profile.dietary_tags||[]).length) tags.push(`🛡️ <b>${esc(profile.dietary_tags.join(', '))}</b>`);
+      if ((profile.interests||[]).length) tags.push(`✨ ${esc(profile.interests.slice(0,4).join(', '))}`);
+      document.getElementById('heroDemoTags').innerHTML = tags.map(t => `<span class="meta-tag">${t}</span>`).join('');
+
+      document.getElementById('heroSwatches').innerHTML =
+        '<span style="font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Palette:</span>' +
+        (profile.recommended_colors || []).map(c =>
+          `<span class="swatch"><i style="background:${COLOR_HEX[c.toLowerCase()] || '#10b981'}"></i>${esc(c)}</span>`
+        ).join('');
+
+      document.getElementById('stStored').textContent = counts.total_stored;
+      document.getElementById('stReadMs').textContent = `${Math.round(dbMs)} ms`;
+      document.getElementById('stTryons').textContent = counts.tryon_ready;
+      document.getElementById('stClicks').textContent = stats.link_clicks ?? 0;
+      document.getElementById('tabCntAll').textContent = counts.total_stored;
+      document.getElementById('tabCntTryon').textContent = counts.tryon_ready;
+      document.getElementById('tabCntJobs').textContent = stats.batch_jobs ?? '•';
+      document.getElementById('fcAll').textContent = counts.total_stored;
+      document.getElementById('fcDress').textContent = counts.dress;
+      document.getElementById('fcFood').textContent = counts.food;
+      document.getElementById('fcAct').textContent = counts.activity;
+    }
+
+    function renderTravelBar(plans, activePlan, job) {
+      state.activePlan = activePlan;
+      state.latestJob = job;
+      const wrap = document.getElementById('travelPills');
+      wrap.innerHTML = (plans || []).map(pl => {
+        const icon = pl.is_home ? '🏠' : '✈️';
+        const dates = pl.travel_start_date ? ` · ${pl.travel_start_date.slice(5)}${pl.travel_end_date ? '→' + pl.travel_end_date.slice(5) : ''}` : ' · Current';
+        const temp = pl.temperature_f != null ? `${Math.round(pl.temperature_f)}°F ${pl.climate_band}` : pl.climate_band;
+        const delBtn = pl.is_home ? '' : `<button class="trip-del" title="Remove trip" onclick="event.stopPropagation();deleteTrip('${esc(pl.context_key)}')">✕</button>`;
+        return `
+          <div class="trip-pill ${activePlan && pl.context_key === activePlan.context_key ? 'active' : ''}" onclick="switchTrip('${esc(pl.context_key)}')">
+            <div style="font-size:18px;">${icon}</div>
+            <div>
+              <div class="t-title">${esc(pl.city)} ${pl.is_home ? '<span class="pill-badge" style="font-size:9.5px;padding:1px 6px;">HOME</span>' : '<span class="pill-badge sky" style="font-size:9.5px;padding:1px 6px;">TRIP</span>'}</div>
+              <div class="t-sub">${esc(temp)}${esc(dates)} · <b>${pl.top_k_count}</b> stored</div>
+            </div>
+            ${delBtn}
+          </div>
+        `;
+      }).join('');
+
+      const ws = document.getElementById('weatherStrip');
+      const expBox = document.getElementById('batchExplainBox');
+      expBox.classList.remove('open');
+      if (activePlan) {
+        const w = activePlan.weather || {};
+        const srcLbl = w.source === 'open_meteo_live' ? 'Live Open-Meteo'
+          : (w.source === 'open_meteo_forecast' ? '14-Day Forecast' : 'Seasonal Projection');
+        const when = activePlan.last_computed_at ? new Date(activePlan.last_computed_at).toLocaleString() : '—';
+        const sbBadge = job && job.used_smart_batching
+          ? `<span class="pill-badge purple" style="cursor:pointer;" onclick="toggleExplain()">⚡ AIFunctionApply 100-row EXPLAIN ▾</span>`
+          : `<span class="pill-badge sky">🧊 Iceberg HTAP (${job ? job.iceberg_events_matched : 0} cohort events)</span>`;
+        ws.innerHTML = `
+          <div>
+            <b>${activePlan.is_home ? '📍' : '✈️'} ${esc(activePlan.city)}</b> ·
+            <b>${activePlan.temperature_f != null ? Math.round(activePlan.temperature_f) + '°F' : ''}</b>
+            ${esc(w.condition || activePlan.climate_band)} · <b>${esc(activePlan.season)} (${esc(activePlan.climate_band)})</b> ·
+            Occasion: <b>${esc(activePlan.occasion)}</b>
+            <span style="color:var(--muted);">(${srcLbl})</span>
+            <div class="cue">${esc(w.styling_cue || activePlan.trip_notes || '')}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            ${sbBadge}
+            <span style="font-size:11px;color:var(--muted);">Precomputed: ${esc(when)}${job ? ` (${(job.elapsed_ms/1000).toFixed(1)}s batch → instant reads)` : ''}</span>
+          </div>
+        `;
+        expBox.textContent = (job && job.explain_summary) || '';
+      }
+    }
+
+    function toggleExplain() {
+      document.getElementById('batchExplainBox').classList.toggle('open');
+    }
+
+    async function switchTrip(ctx) {
+      if (ctx === state.contextKey) return;
+      state.contextKey = ctx;
+      state.visibleLimit = 24;
+      await loadRecs();
+      api(`/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/contexts/${encodeURIComponent(ctx)}/activate`, { method: 'POST' }).catch(()=>{});
+    }
+
+    async function deleteTrip(ctx) {
+      if (!confirm('Remove this future travel plan and its stored Top-100 snapshot?')) return;
+      try {
+        await api(`/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/travel-plans/${encodeURIComponent(ctx)}`, { method: 'DELETE' });
+        state.contextKey = 'home';
+        await refreshProfilesQuiet();
+        await loadRecs();
+        toast('Travel plan removed.');
+      } catch (e) { toast(e.message, true); }
+    }
+
+    async function refreshProfilesQuiet() {
+      try {
+        const d = await api('/api/v1/lookbook/profiles');
+        state.profiles = d.profiles || [];
+        renderProfileChips();
+      } catch {}
+    }
+
+    function debouncedLoad() {
+      clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(loadRecs, 180);
+    }
+
+    async function loadRecs() {
+      const f = state.filters;
+      const p = new URLSearchParams();
+      if (state.contextKey) p.set('context_key', state.contextKey);
+      if (f.domain) p.set('domain', f.domain);
+      if (f.selection_tag) p.set('selection_tag', f.selection_tag);
+      if (f.local_only) p.set('local_only', 'true');
+      if (f.iceberg_surging_only) p.set('iceberg_surging_only', 'true');
+      if (f.ai_passed_only) p.set('ai_passed_only', 'true');
+      if (f.style_fit_only) p.set('style_fit_only', 'true');
+      const price = document.getElementById('selPrice').value;
+      const occ = document.getElementById('selOccasion').value;
+      const sort = document.getElementById('selSort').value;
+      const q = document.getElementById('searchBox').value.trim();
+      if (price) p.set('price_tier', price);
+      if (occ) p.set('occasion', occ);
+      if (sort) p.set('sort_by', sort);
+      if (q) p.set('q', q);
+      p.set('limit', '100');
+
+      const tClient = performance.now();
+      try {
+        const data = await api(`/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/recommendations?${p.toString()}`);
+        const clientMs = Math.round(performance.now() - tClient);
+        state.items = data.items || [];
+        state.contextKey = (data.active_plan && data.active_plan.context_key) || state.contextKey;
+        document.getElementById('speedText').textContent =
+          `⚡ Instant: ${data.counts.total_stored} stored recs in ${Math.round(data.db_query_ms)} ms DB (${clientMs} ms e2e)`;
+        renderHero(data.profile, data.counts, data.db_query_ms);
+        renderTravelBar(data.profile.travel_plans, data.active_plan, data.latest_batch_job);
+        document.getElementById('matchSummary').textContent =
+          `Showing ${Math.min(state.visibleLimit, state.items.length)} of ${data.counts.total_matched} matched (${data.counts.total_stored} stored in AlloyDB)`;
+        renderItems();
+      } catch (e) {
+        toast('Error loading recommendations: ' + e.message, true);
+      }
+    }
+
+    function setDomain(dom) {
+      state.filters.domain = dom;
+      state.visibleLimit = 24;
+      document.querySelectorAll('[data-dom]').forEach(b => b.classList.toggle('active', b.dataset.dom === dom));
+      loadRecs();
+    }
+    function toggleFlag(key, btnId) {
+      state.filters[key] = !state.filters[key];
+      document.getElementById(btnId).classList.toggle('active', state.filters[key]);
+      loadRecs();
+    }
+    function toggleTag(tag, btnId) {
+      state.filters.selection_tag = (state.filters.selection_tag === tag) ? '' : tag;
+      ['tgPalette','tgWeather'].forEach(id => document.getElementById(id).classList.remove('active'));
+      if (state.filters.selection_tag) document.getElementById(btnId).classList.add('active');
+      loadRecs();
+    }
+    function resetFilters() {
+      state.filters = { domain:'', selection_tag:'', local_only:false, iceberg_surging_only:false, ai_passed_only:false, style_fit_only:false };
+      document.querySelectorAll('[data-dom]').forEach(b => b.classList.toggle('active', b.dataset.dom === ''));
+      ['tgLocal','tgPalette','tgWeather','tgIceberg','tgAi','tgFit'].forEach(id => document.getElementById(id).classList.remove('active'));
+      document.getElementById('searchBox').value = '';
+      document.getElementById('selPrice').value = '';
+      document.getElementById('selOccasion').value = '';
+      document.getElementById('selSort').value = 'rank';
+      state.visibleLimit = 24;
+      loadRecs();
+    }
+    function setLayout(mode) {
+      state.layout = mode;
+      document.getElementById('btnGridMode').style.borderColor = mode === 'grid' ? 'var(--accent)' : 'var(--border)';
+      document.getElementById('btnGridMode').style.color = mode === 'grid' ? '#6ee7b7' : 'var(--text)';
+      document.getElementById('btnTableMode').style.borderColor = mode === 'table' ? 'var(--accent)' : 'var(--border)';
+      document.getElementById('btnTableMode').style.color = mode === 'table' ? '#6ee7b7' : 'var(--text)';
+      if (mode === 'table') state.visibleLimit = 100;
+      renderItems();
+    }
+    function switchView(v) {
+      state.view = v;
+      document.querySelectorAll('.vtab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === 'view-' + v));
+      if (v === 'gallery' || v === 'activity') loadActivity();
+    }
+
+    function domIcon(d) { return d === 'dress' ? '👗' : (d === 'food' ? '🍽️' : '🎟️'); }
+
+    function renderItems() {
+      const grid = document.getElementById('recGrid');
+      const tw = document.getElementById('recTableWrap');
+      const lm = document.getElementById('loadMoreRow');
+      const slice = state.items.slice(0, state.visibleLimit);
+
+      if (!state.items.length) {
+        grid.style.display = 'block';
+        tw.style.display = 'none';
+        grid.innerHTML = '<div style="text-align:center;padding:48px;color:var(--muted);background:var(--surface);border-radius:14px;border:1px solid var(--border);">No recommendations match those selection filters. <button class="btn btn-sm" style="margin-left:8px;" onclick="resetFilters()">Reset Filters</button></div>';
+        lm.innerHTML = '';
+        return;
+      }
+
+      if (state.layout === 'grid') {
+        grid.style.display = 'grid';
+        tw.style.display = 'none';
+        grid.innerHTML = slice.map((it, cardIdx) => {
+          const price = it.price_usd != null ? `$${Math.round(it.price_usd)}` : it.price_tier;
+          const cta = it.domain === 'dress'
+            ? (it.has_cached_tryon ? '⚡ See Try-On (Instant)' : '👗 Click to Try On')
+            : (it.has_cached_tryon ? '⚡ See Preview' : '✨ Preview & Book');
+          const badges = [];
+          if (it.domain !== 'dress') {
+            if (it.is_local_venue && it.distance_km != null && it.distance_km < 120) {
+              badges.push(`<span class="mbadge geo">📍 ${it.distance_km.toFixed(1)} km · ${esc(it.neighborhood || it.item_city)}</span>`);
+            } else if (it.item_city) {
+              badges.push(`<span class="mbadge offcity">✈️ ${esc(it.item_city)} inspo</span>`);
+            }
+          } else if (it.style_fit && it.style_fit !== 'all') {
+            badges.push(`<span class="mbadge">${esc(it.style_fit)}</span>`);
+          }
+          if (it.selection_tags.includes('ai-verified')) {
+            badges.push(`<span class="mbadge ok">ai.if() ✓</span>`);
+          } else if (!it.ai_if_passed) {
+            badges.push(`<span class="mbadge flag">layer/check</span>`);
+          } else {
+            badges.push(`<span class="mbadge ok">fit ✓</span>`);
+          }
+          if (it.iceberg_trend_lift_pct != null) {
+            const sign = it.iceberg_trend_lift_pct >= 0 ? '+' : '';
+            badges.push(`<span class="mbadge ice">🧊 ${sign}${it.iceberg_trend_lift_pct.toFixed(0)}%${it.iceberg_cohort_ctr != null ? ' · ' + Math.round(it.iceberg_cohort_ctr*100) + '% CTR' : ''}</span>`);
+          }
+
+          const shopLbl = it.domain === 'dress' ? 'Where to Buy Online' : (it.domain === 'food' ? 'Reserve / Order / Maps' : 'Book & Explore');
+          const linksHtml = (it.purchase_links || []).slice(0, 4).map((lk, idx) => `
+            <a class="slink ${idx === 0 ? 'primary' : ''}" href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer"
+               onclick="trackLink('${esc(it.item_id)}','${esc(it.domain)}','${esc(lk.retailer)}','${esc(lk.url)}')">
+              ${lk.icon || '🔗'} ${esc(idx === 0 ? lk.label : lk.retailer)} ↗
+            </a>
+          `).join('');
+
+          const dots = (it.colors || []).slice(0, 4).map(c =>
+            `<span title="${esc(c)}" style="width:9px;height:9px;border-radius:50%;display:inline-block;background:${COLOR_HEX[c.toLowerCase()]||it.image_accent};border:1px solid rgba(255,255,255,0.45);"></span>`
+          ).join('');
+
+          return `
+          <article class="lcard ${it.ai_if_passed ? '' : 'flagged'}">
+            <div class="photo-wrap" onclick="openTryonModal('${esc(it.item_id)}')">
+              <img src="${esc(it.image_url)}" alt="${esc(it.title)}" ${cardIdx >= 8 ? 'loading="lazy"' : ''} />
+              <div class="photo-top">
+                <span class="rank-tag">#${it.rank_position} · ${domIcon(it.domain)} ${esc(it.category)}</span>
+                <span class="match-tag">${it.score_pct}%</span>
+              </div>
+              ${it.has_cached_tryon ? '<span class="cached-tag">✨ Try-On Saved</span>' : ''}
+              <div class="photo-cta">
+                <span class="tryon-hint">${cta}</span>
+                <span class="price-pill">${esc(price)}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-kicker">
+                <span>${esc(it.brand)} ${dots ? '· ' + dots : ''}</span>
+                <span>★ ${it.rating.toFixed(1)}</span>
+              </div>
+              <div class="card-title" onclick="openTryonModal('${esc(it.item_id)}')">${esc(it.title)}</div>
+              <div class="card-badges">${badges.join('')}</div>
+              <div class="card-rationale">${esc(it.ai_rationale)}</div>
+              <div class="shop-box">
+                <div class="shop-lbl">${shopLbl}</div>
+                <div class="shop-links">${linksHtml}</div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <button class="btn btn-sm btn-purple" onclick="openTryonModal('${esc(it.item_id)}')">🪞 ${it.domain==='dress'?'See On Me':'Preview'}</button>
+              <div class="fb-btns">
+                <button class="fb-btn ${it.last_feedback==='like'?'active':''}" onclick="sendFeedback('${esc(it.item_id)}','like',this)" title="Like (saved to AlloyDB w/ ai.analyze_sentiment)">👍</button>
+                <button class="fb-btn ${it.last_feedback==='save'?'active':''}" onclick="sendFeedback('${esc(it.item_id)}','save',this)" title="Save">🔖</button>
+                <button class="fb-btn dismiss ${it.last_feedback==='dismiss'?'active':''}" onclick="sendFeedback('${esc(it.item_id)}','dismiss',this)" title="Pass">✕</button>
+              </div>
+            </div>
+          </article>`;
+        }).join('');
+      } else {
+        grid.style.display = 'none';
+        tw.style.display = 'block';
+        tw.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th><th>Photo</th><th>Item &amp; Brand</th><th>Domain</th>
+                <th>Location / Dist</th><th>Price</th><th>ScaNN</th><th>BM25</th>
+                <th>Iceberg Lift</th><th>Match</th><th>Online Links</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${slice.map(it => {
+                const l0 = (it.purchase_links || [])[0];
+                const l1 = (it.purchase_links || [])[1];
+                const dist = it.domain === 'dress' ? it.style_fit : (it.distance_km != null && it.is_local_venue ? `${it.distance_km.toFixed(1)} km` : (it.item_city || '—'));
+                return `<tr>
+                  <td><b>#${it.rank_position}</b></td>
+                  <td><img class="thumb-sm" src="${esc(it.image_url)}" onclick="openTryonModal('${esc(it.item_id)}')" loading="lazy" /></td>
+                  <td><a href="#" onclick="openTryonModal('${esc(it.item_id)}');return false;" style="color:var(--text);font-weight:700;">${esc(it.title)}</a><br><span style="color:var(--muted);font-size:11px;">${esc(it.brand)} · ${esc(it.category)}</span></td>
+                  <td>${domIcon(it.domain)} ${esc(it.domain)}</td>
+                  <td style="white-space:nowrap;">${esc(dist)}</td>
+                  <td><b>${it.price_usd != null ? '$' + Math.round(it.price_usd) : '—'}</b></td>
+                  <td style="font-family:var(--mono);">${Math.round(it.scann_similarity*100)}%</td>
+                  <td style="font-family:var(--mono);">${it.bm25_score.toFixed(1)}</td>
+                  <td style="color:#93c5fd;">${it.iceberg_trend_lift_pct != null ? '+' + it.iceberg_trend_lift_pct.toFixed(0) + '%' : '—'}</td>
+                  <td><span class="pill-badge">${it.score_pct}%</span></td>
+                  <td style="white-space:nowrap;">
+                    ${l0 ? `<a class="slink primary" href="${esc(l0.url)}" target="_blank" rel="noopener" onclick="trackLink('${esc(it.item_id)}','${esc(it.domain)}','${esc(l0.retailer)}','${esc(l0.url)}')">${esc(l0.retailer)} ↗</a> ` : ''}
+                    ${l1 ? `<a class="slink" href="${esc(l1.url)}" target="_blank" rel="noopener" onclick="trackLink('${esc(it.item_id)}','${esc(it.domain)}','${esc(l1.retailer)}','${esc(l1.url)}')">${esc(l1.retailer)} ↗</a>` : ''}
+                  </td>
+                  <td><button class="btn btn-sm btn-purple" onclick="openTryonModal('${esc(it.item_id)}')">${it.has_cached_tryon ? '⚡ View' : '🪞 Try On'}</button></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>`;
+      }
+
+      if (state.items.length > state.visibleLimit) {
+        lm.innerHTML = `
+          <button class="btn" onclick="state.visibleLimit += 24; renderItems();">Show 24 More (${state.items.length - state.visibleLimit} remaining)</button>
+          <button class="btn btn-primary" onclick="state.visibleLimit = 100; renderItems();">Show All ${state.items.length} Stored Recommendations</button>
+        `;
+      } else {
+        lm.innerHTML = `<span style="font-size:12px;color:var(--muted);">✓ Showing all ${state.items.length} precomputed recommendations from AlloyDB Express</span>`;
+      }
+      document.getElementById('matchSummary').textContent =
+        `Showing ${slice.length} of ${state.items.length} matched (Top ${document.getElementById('stStored').textContent} stored)`;
+    }
+
+    // Track outbound purchase / booking link clicks in AlloyDB
+    function trackLink(itemId, domain, retailer, url) {
+      const evType = domain === 'dress' ? 'purchase_link_click' : 'booking_link_click';
+      fetch('/api/v1/lookbook/events', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          user_id: state.userId,
+          context_key: state.contextKey,
+          item_id: itemId,
+          event_type: evType,
+          retailer_name: retailer,
+          outbound_url: url,
+          metadata: { domain, city: state.activePlan?.city },
+        }),
+        keepalive: true,
+      }).catch(()=>{});
+      const el = document.getElementById('stClicks');
+      el.textContent = String((parseInt(el.textContent, 10) || 0) + 1);
+      toast(`🛍️ Opening ${retailer} · Click recorded in AlloyDB (user_activity_events)`);
+    }
+
+    async function sendFeedback(itemId, eventType, btnEl = null) {
+      try {
+        const res = await api('/api/v1/feedback', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            user_id: state.userId,
+            item_id: itemId,
+            event_type: eventType,
+            comment: eventType === 'like' ? 'Loved this look in Instant Lookbook!'
+              : (eventType === 'save' ? 'Saved for my trip wardrobe.' : 'Not my style for this trip.'),
+          }),
+        });
+        const it = state.items.find(x => x.item_id === itemId);
+        if (it) it.last_feedback = eventType;
+        if (btnEl) {
+          btnEl.parentElement.querySelectorAll('.fb-btn').forEach(b => b.classList.remove('active'));
+          btnEl.classList.add('active');
+        }
+        toast(`Saved "${eventType}" · ai.analyze_sentiment() = "${res.ai_sentiment || 'recorded'}" (click Refresh Top 100 to re-rank)`);
+      } catch (e) { toast('Feedback failed: ' + e.message, true); }
+    }
+
+    // Virtual Try-On Modal
+    function setTryonView(mode) {
+      const f = document.getElementById('tryonFrames');
+      f.classList.toggle('single', mode === 'single');
+      document.getElementById('btnCompare').style.borderColor = mode === 'compare' ? 'var(--accent)' : 'var(--border)';
+      document.getElementById('btnFullLook').style.borderColor = mode === 'single' ? 'var(--accent)' : 'var(--border)';
+    }
+
+    async function openTryonModal(itemId) {
+      const it = state.items.find(x => x.item_id === itemId);
+      if (!it) return;
+      state.modalItem = it;
+
+      // Record photo_click in AlloyDB
+      fetch('/api/v1/lookbook/events', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ user_id: state.userId, context_key: state.contextKey, item_id: itemId, event_type: 'photo_click', metadata: { rank: it.rank_position, domain: it.domain } }),
+      }).catch(()=>{});
+
+      document.getElementById('tmBeforeImg').src = state.activeProfile.avatar_url;
+      document.getElementById('tmGarmentPip').src = it.image_url;
+      document.getElementById('tmAfterImg').src = it.cached_tryon_url || it.image_url;
+      document.getElementById('tmAfterLbl').textContent = it.has_cached_tryon
+        ? '⚡ CACHED TRY-ON (ALLOYDB + GCS)'
+        : 'AI TRY-ON PREVIEW';
+      document.getElementById('tmStyleNote').innerHTML =
+        `<b>Stylist Preview (${esc(state.activePlan?.city || '')}):</b> ${esc(it.ai_rationale)}`;
+      document.getElementById('tmBackdrop').value = 'destination';
+      document.getElementById('tmKicker').textContent = `Rank #${it.rank_position} · ${it.brand} · ${it.category} · ${it.style_archetype}`;
+      document.getElementById('tmTitle').textContent = it.title;
+      document.getElementById('tmDesc').textContent = it.description;
+      document.getElementById('tmRationale').innerHTML = `<b>Why AuraRec picked this for ${esc(state.activeProfile.display_name)}:</b> ${esc(it.ai_rationale)}`;
+      document.getElementById('tmShopHeading').textContent = it.domain === 'dress'
+        ? '🛍️ Where to Purchase Online (Clicks Recorded in AlloyDB)'
+        : (it.domain === 'food' ? '🍽️ Reserve, Order or Get Directions (Recorded)' : '🎟️ Book Tickets & Explore (Recorded)');
+
+      const price = it.price_usd != null ? `$${Math.round(it.price_usd)}` : it.price_tier;
+      document.getElementById('tmBadges').innerHTML = `
+        <span class="pill-badge">${it.score_pct}% Match</span>
+        <span class="pill-badge sky">${esc(price)}</span>
+        <span class="pill-badge">★ ${it.rating.toFixed(1)}</span>
+        ${it.iceberg_trend_lift_pct != null ? `<span class="pill-badge sky">🧊 +${it.iceberg_trend_lift_pct.toFixed(1)}% Iceberg Lift</span>` : ''}
+        ${it.distance_km != null && it.is_local_venue ? `<span class="pill-badge">📍 ${it.distance_km.toFixed(1)} km away</span>` : ''}
+      `;
+
+      document.getElementById('tmRetailers').innerHTML = (it.purchase_links || []).map((lk, idx) => `
+        <a class="retailer-card ${idx===0?'primary':''}" href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer"
+           onclick="trackLink('${esc(it.item_id)}','${esc(it.domain)}','${esc(lk.retailer)}','${esc(lk.url)}')">
+          <div class="rc-left">
+            <span class="rc-icon">${lk.icon || '🛍️'}</span>
+            <div>
+              <div class="rc-name">${esc(lk.retailer)}</div>
+              <div class="rc-badge">${esc(lk.badge || lk.label)}</div>
+            </div>
+          </div>
+          <div class="rc-right">
+            ${lk.est_price_usd != null ? `<div class="rc-price">~$${Math.round(lk.est_price_usd)}</div>` : ''}
+            <div class="rc-go">${esc(lk.label)} ↗</div>
+          </div>
+        </a>
+      `).join('');
+
+      // Quick-switch dressing room strip (top 14 dresses or current domain items)
+      const peers = state.items.filter(x => x.domain === it.domain).slice(0, 14);
+      document.getElementById('tmQuickStrip').innerHTML = peers.map(p => `
+        <div class="qitem ${p.item_id===it.item_id?'active':''}" onclick="openTryonModal('${esc(p.item_id)}')">
+          <img src="${esc(p.image_url)}" alt="${esc(p.title)}" />
+          <span>#${p.rank_position} ${esc(p.title.split(' ').slice(0,2).join(' '))}</span>
+        </div>
+      `).join('');
+
+      openModal('tryonModal');
+      await triggerTryon(itemId, false);
+    }
+
+    async function triggerTryon(itemId, forceRegen = false) {
+      const loader = document.getElementById('tmLoader');
+      const statusBadge = document.getElementById('tmStatusBadge');
+      const backdrop = document.getElementById('tmBackdrop').value;
+      const imageModel = document.getElementById('tmImageModel').value;
+      const it = state.items.find(x => x.item_id === itemId);
+      const willWait = forceRegen || !(it && it.has_cached_tryon);
+
+      if (willWait) {
+        document.getElementById('tmLoaderTitle').textContent =
+          `Styling ${state.activeProfile.display_name} for ${state.activePlan?.city || 'your trip'}…`;
+        const lm = document.getElementById('tmLoaderModel');
+        if (lm) lm.textContent = imageModel;
+        loader.classList.add('show');
+        statusBadge.textContent = 'Generating…';
+      } else {
+        statusBadge.textContent = 'Loading cached…';
+      }
+
+      try {
+        const res = await api('/api/v1/lookbook/try-on', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            user_id: state.userId,
+            item_id: itemId,
+            context_key: state.contextKey,
+            backdrop,
+            image_model: imageModel,
+            force_regenerate: forceRegen,
+          }),
+        });
+        if (!state.modalItem || state.modalItem.item_id !== itemId) return;
+        const afterEl = document.getElementById('tmAfterImg');
+        if (!res.cached || forceRegen || !afterEl.getAttribute('src')?.startsWith(res.image_url)) {
+          afterEl.src = res.image_url + (forceRegen || !res.cached ? ('?t=' + Date.now()) : '');
+        }
+        document.getElementById('tmAfterLbl').textContent = res.cached
+          ? `⚡ CACHED TRY-ON (${Math.round(res.elapsed_ms)} ms)`
+          : `✨ GENERATED LIVE (${(res.elapsed_ms/1000).toFixed(1)}s)`;
+        statusBadge.textContent = res.cached
+          ? `⚡ Instant Cache Hit · ${Math.round(res.elapsed_ms)} ms`
+          : `✓ Generated & Saved · ${(res.elapsed_ms/1000).toFixed(1)}s`;
+        document.getElementById('tmModelBadge').textContent = res.model_used;
+        document.getElementById('tmStyleNote').innerHTML =
+          `<b>Stylist Note (${esc(res.city)}):</b> ${esc(res.style_note)} ${res.gcs_uri ? `<span style="color:var(--muted);font-size:10.5px;">· Stored in AlloyDB + GCS</span>` : ''}`;
+
+        if (it && !it.has_cached_tryon) {
+          it.has_cached_tryon = true;
+          it.cached_tryon_url = res.image_url;
+          const cnt = parseInt(document.getElementById('stTryons').textContent, 10) || 0;
+          document.getElementById('stTryons').textContent = cnt + 1;
+          document.getElementById('tabCntTryon').textContent = cnt + 1;
+          renderItems();
+        }
+      } catch (e) {
+        statusBadge.textContent = 'Error';
+        toast('Virtual Try-On error: ' + e.message, true);
+      } finally {
+        loader.classList.remove('show');
+      }
+    }
+
+    async function handleAvatarUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('photo', file);
+      try {
+        const res = await api(`/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/avatar`, { method: 'POST', body: fd });
+        document.getElementById('heroAvatar').src = res.avatar_url;
+        if (state.activeProfile) state.activeProfile.avatar_url = res.avatar_url;
+        toast('📷 Custom portrait saved to AlloyDB! Click any outfit photo to see yourself wearing it.');
+        refreshProfilesQuiet();
+      } catch (e) { toast('Avatar upload failed: ' + e.message, true); }
+      ev.target.value = '';
+    }
+
+    async function handleTryonCustomPhoto(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file || !state.modalItem) return;
+      const loader = document.getElementById('tmLoader');
+      document.getElementById('tmBeforeImg').src = URL.createObjectURL(file);
+      document.getElementById('tmLoaderTitle').textContent = 'Generating Try-On with your uploaded photo…';
+      loader.classList.add('show');
+      const fd = new FormData();
+      fd.append('user_id', state.userId);
+      fd.append('item_id', state.modalItem.item_id);
+      fd.append('context_key', state.contextKey);
+      fd.append('backdrop', document.getElementById('tmBackdrop').value);
+      fd.append('image_model', document.getElementById('tmImageModel').value);
+      fd.append('save_as_avatar', 'true');
+      fd.append('photo', file);
+      try {
+        const res = await api('/api/v1/lookbook/try-on/upload', { method: 'POST', body: fd });
+        document.getElementById('tmAfterImg').src = res.image_url + '?t=' + Date.now();
+        document.getElementById('tmStatusBadge').textContent = `✓ New Photo Try-On · ${(res.elapsed_ms/1000).toFixed(1)}s`;
+        document.getElementById('tmModelBadge').textContent = res.model_used;
+        document.getElementById('tmStyleNote').textContent = res.style_note;
+        const newAv = `/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/avatar?v=${Date.now()}`;
+        document.getElementById('heroAvatar').src = newAv;
+        if (state.activeProfile) state.activeProfile.avatar_url = newAv;
+        toast('✨ Custom try-on generated & cached in AlloyDB!');
+      } catch (e) { toast('Upload try-on failed: ' + e.message, true); }
+      finally { loader.classList.remove('show'); ev.target.value = ''; }
+    }
+
+    // Recompute active Top 100
+    async function recomputeActive(useSmartBatch) {
+      const b1 = document.getElementById('btnRefreshFast');
+      const b2 = document.getElementById('btnRefreshBatch');
+      b1.disabled = b2.disabled = true;
+      toast(useSmartBatch
+        ? '⚡ Running 100-row AlloyDB Smart Batching (AIFunctionApply ai.if())… ~21s'
+        : '🔄 Refreshing Top 100 with live ScaNN + BM25 + 50K Iceberg + latest feedback…');
+      try {
+        const res = await api(
+          `/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/contexts/${encodeURIComponent(state.contextKey)}/recompute`,
+          {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({
+              trigger_reason: useSmartBatch ? 'smart_batch_ai_refresh' : 'manual_refresh',
+              use_ai_smart_batching: useSmartBatch,
+              use_iceberg: true,
+            }),
+          }
+        );
+        await refreshProfilesQuiet();
+        await loadRecs();
+        if (res.explain_summary) document.getElementById('batchExplainBox').classList.add('open');
+        toast(`✓ Stored fresh Top ${res.top_k_stored} in ${(res.elapsed_ms/1000).toFixed(1)}s${res.used_smart_batching ? ' (AIFunctionApply verified!)' : ''}`);
+      } catch (e) { toast('Recompute failed: ' + e.message, true); }
+      finally { b1.disabled = b2.disabled = false; }
+    }
+
+    // Future Travel / Change Home Location Modal
+    function openTravelModal(isHome) {
+      state.trIsHome = isHome;
+      document.getElementById('trModalTitle').textContent = isHome
+        ? '📍 Update Current Home Location & Refresh Top 100'
+        : '✈️ Plan Future Travel & Precompute Destination Top 100';
+      document.getElementById('trStartWrap').style.display = isHome ? 'none' : 'flex';
+      document.getElementById('trEndWrap').style.display = isHome ? 'none' : 'flex';
+      const sel = document.getElementById('trCityPreset');
+      sel.value = isHome ? (state.activeProfile?.home_city || 'Austin, TX') : 'Tokyo, Japan';
+      if (!sel.value) sel.selectedIndex = 0;
+      onCityPresetChange();
+      document.getElementById('trStart').value = '2027-05-14';
+      document.getElementById('trEnd').value = '2027-05-19';
+      document.getElementById('trLabel').value = '';
+      document.getElementById('trNotes').value = '';
+      setTrBatch(false);
+      openModal('travelModal');
+    }
+    function onCityPresetChange() {
+      const v = document.getElementById('trCityPreset').value;
+      const d = state.destinations.find(x => x.city === v);
+      if (d) {
+        document.getElementById('trCity').value = d.city;
+        document.getElementById('trLat').value = d.latitude;
+        document.getElementById('trLon').value = d.longitude;
+      }
+    }
+    function setTrBatch(v) {
+      state.trSmartBatch = v;
+      document.getElementById('mcFast').classList.toggle('active', !v);
+      document.getElementById('mcSmart').classList.toggle('active', v);
+    }
+    function useBrowserGps() {
+      if (!navigator.geolocation) return toast('Geolocation not supported in this browser.', true);
+      navigator.geolocation.getCurrentPosition(pos => {
+        document.getElementById('trLat').value = pos.coords.latitude.toFixed(4);
+        document.getElementById('trLon').value = pos.coords.longitude.toFixed(4);
+        document.getElementById('trCityPreset').value = '__custom__';
+        toast('📍 Captured current GPS coordinates!');
+      }, err => toast('GPS denied: ' + err.message, true));
+    }
+    async function submitTravelPlan() {
+      const city = document.getElementById('trCity').value.trim();
+      if (!city) return toast('Please enter a destination city.', true);
+      const btn = document.getElementById('btnSubmitTravel');
+      btn.disabled = true;
+      btn.textContent = state.trSmartBatch ? '⏳ Running 100-row AI Batch (~21s)…' : '⏳ Precomputing Top 100…';
+      try {
+        const res = await api(`/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/travel-plans`, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            city,
+            latitude: parseFloat(document.getElementById('trLat').value) || null,
+            longitude: parseFloat(document.getElementById('trLon').value) || null,
+            travel_start_date: state.trIsHome ? null : (document.getElementById('trStart').value || null),
+            travel_end_date: state.trIsHome ? null : (document.getElementById('trEnd').value || null),
+            occasion: document.getElementById('trOccasion').value,
+            budget_tier: document.getElementById('trBudget').value || null,
+            trip_notes: document.getElementById('trNotes').value.trim(),
+            label: document.getElementById('trLabel').value.trim() || null,
+            is_home: state.trIsHome,
+            activate: true,
+            use_ai_smart_batching: state.trSmartBatch,
+          }),
+        });
+        state.contextKey = res.context_key;
+        closeModal('travelModal');
+        await refreshProfilesQuiet();
+        await loadRecs();
+        toast(`✈️ Ready! Computed & stored Top ${res.batch_job.top_k_stored} for ${city} (${res.batch_job.season} · ${res.batch_job.climate_band}) in ${(res.batch_job.elapsed_ms/1000).toFixed(1)}s`);
+      } catch (e) { toast('Failed: ' + e.message, true); }
+      finally { btn.disabled = false; btn.textContent = '🚀 Compute & Store Top 100'; }
+    }
+
+    // Create / Edit Profile Modal
+    function openProfileModal(editMode) {
+      state.prEditMode = editMode;
+      const p = editMode ? state.activeProfile : null;
+      document.getElementById('prModalTitle').textContent = editMode
+        ? `✏️ Edit Stored Profile: ${p.display_name}`
+        : '➕ Create New Stored Profile & Precompute Top 100';
+      document.getElementById('prName').value = p ? p.display_name : '';
+      document.getElementById('prCity').value = p ? p.home_city : 'Austin, TX';
+      document.getElementById('prAge').value = p?.age || 32;
+      document.getElementById('prHeight').value = p?.height_cm || 175;
+      document.getElementById('prWeight').value = p?.weight_kg || 72;
+      document.getElementById('prComplexion').value = p?.complexion || 'warm-bronze';
+      document.getElementById('prStyleFit').value = p?.style_fit || 'menswear';
+      document.getElementById('prFitPref').value = p?.fit_preference || 'tailored';
+      document.getElementById('prCuisines').value = p ? (p.favorite_cuisines||[]).join(', ') : 'Indian, Mediterranean, Thai';
+      document.getElementById('prInterests').value = p ? (p.interests||[]).join(', ') : 'architecture, photography, coffee, live music';
+      document.getElementById('prDietary').value = p ? (p.dietary_tags||[]).join(', ') : 'nut-free';
+      document.getElementById('prNote').value = p ? (p.free_text_note||'') : '';
+      openModal('profileModal');
+    }
+    async function submitProfile() {
+      const name = document.getElementById('prName').value.trim();
+      if (!name) return toast('Enter a display name.', true);
+      const splitCsv = (v) => v.split(',').map(s => s.trim()).filter(Boolean);
+      const btn = document.getElementById('btnSubmitProfile');
+      btn.disabled = true; btn.textContent = '⏳ Saving & Computing Top 100…';
+      try {
+        const res = await api('/api/v1/lookbook/profiles', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            user_id: state.prEditMode ? state.userId : null,
+            display_name: name,
+            home_city: document.getElementById('prCity').value,
+            age: parseInt(document.getElementById('prAge').value, 10) || 30,
+            height_cm: parseFloat(document.getElementById('prHeight').value) || 172,
+            weight_kg: parseFloat(document.getElementById('prWeight').value) || 70,
+            complexion: document.getElementById('prComplexion').value,
+            style_fit: document.getElementById('prStyleFit').value,
+            fit_preference: document.getElementById('prFitPref').value,
+            favorite_cuisines: splitCsv(document.getElementById('prCuisines').value),
+            interests: splitCsv(document.getElementById('prInterests').value),
+            dietary_tags: splitCsv(document.getElementById('prDietary').value),
+            free_text_note: document.getElementById('prNote').value.trim(),
+          }),
+        });
+        state.userId = res.user_id;
+        state.contextKey = 'home';
+        closeModal('profileModal');
+        await refreshProfilesQuiet();
+        await loadRecs();
+        toast(`✓ Profile "${name}" saved (${res.color_season}) & Top 100 precomputed!`);
+      } catch (e) { toast('Profile save failed: ' + e.message, true); }
+      finally { btn.disabled = false; btn.textContent = '💾 Save to AlloyDB & Precompute Top 100'; }
+    }
+
+    // Try-On Gallery + Recorded Activity Dashboard
+    async function loadActivity() {
+      try {
+        const d = await api(`/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/activity`);
+        const s = d.summary || {};
+        document.getElementById('tabCntTryon').textContent = (d.tryons || []).length;
+        document.getElementById('tabCntJobs').textContent = s.batch_jobs ?? 0;
+
+        // Gallery
+        const gal = document.getElementById('tryonGallery');
+        if (!(d.tryons || []).length) {
+          gal.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);background:var(--surface);border-radius:14px;border:1px solid var(--border);grid-column:1/-1;">No try-on photos generated for this profile yet. Click any outfit photo in the Top 100 Lookbook!</div>';
+        } else {
+          gal.innerHTML = d.tryons.map(t => `
+            <div class="gcard">
+              <img src="${esc(t.image_url)}" alt="${esc(t.title)}" onclick="switchView('lookbook');openTryonModal('${esc(t.item_id)}')" />
+              <div class="gcard-body">
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+                  <span>${esc(t.city || '')} · <code>${esc(t.model_used)}</code></span>
+                  <span>${t.cache_hits} cache hits</span>
+                </div>
+                <div style="font-weight:700;font-size:14px;">${esc(t.title)}</div>
+                <div style="font-size:11.5px;color:#b5c4db;">${esc(t.style_note)}</div>
+                <div class="shop-links" style="margin-top:4px;">
+                  ${(t.purchase_links || []).slice(0,3).map((lk,i) => `
+                    <a class="slink ${i===0?'primary':''}" href="${esc(lk.url)}" target="_blank" rel="noopener"
+                       onclick="trackLink('${esc(t.item_id)}','${esc(t.domain)}','${esc(lk.retailer)}','${esc(lk.url)}')">
+                      ${lk.icon||'🛍️'} ${esc(lk.retailer)} ↗
+                    </a>`).join('')}
+                </div>
+              </div>
+            </div>`).join('');
+        }
+
+        // KPIs
+        document.getElementById('auditKpis').innerHTML = `
+          <div class="kpi-card"><div class="kv">${s.stored_recs}</div><div class="kl">Stored Rec Rows (AlloyDB)</div></div>
+          <div class="kpi-card"><div class="kv" style="color:var(--accent-2);">${s.travel_plans}</div><div class="kl">Home + Future Trips</div></div>
+          <div class="kpi-card"><div class="kv" style="color:var(--accent-3);">${s.batch_jobs}</div><div class="kl">Recorded Batch Jobs</div></div>
+          <div class="kpi-card"><div class="kv">${s.tryons}</div><div class="kl">Cached Virtual Try-Ons</div></div>
+          <div class="kpi-card"><div class="kv" style="color:var(--warn);">${s.link_clicks}</div><div class="kl">Shopping Link Clicks</div></div>
+          <div class="kpi-card"><div class="kv" style="color:var(--accent-2);">${Math.round(d.db_query_ms)} ms</div><div class="kl">Audit Query Latency</div></div>
+        `;
+
+        // Batch Jobs Table
+        document.getElementById('jobsTableWrap').innerHTML = `
+          <table>
+            <thead><tr><th>Job ID</th><th>Trigger</th><th>Destination &amp; Climate</th><th>Stored</th><th>Smart Batching</th><th>Iceberg Events</th><th>Batch Time</th><th>Completed</th></tr></thead>
+            <tbody>
+              ${(d.batch_jobs || []).map(j => `
+                <tr>
+                  <td style="font-family:var(--mono);font-size:11px;">${esc(j.job_id)}</td>
+                  <td><span class="pill-badge sky">${esc(j.trigger_reason)}</span></td>
+                  <td><b>${esc(j.city)}</b> · ${esc(j.season)} (${esc(j.climate_band)}) · ${esc(j.occasion)}</td>
+                  <td><b>${j.top_k_stored}</b> / ${j.items_evaluated}</td>
+                  <td>${j.used_smart_batching ? '<span class="pill-badge purple">✓ AIFunctionApply</span>' : '<span style="color:var(--muted);">Fast HTAP</span>'}</td>
+                  <td>${j.iceberg_events_matched}</td>
+                  <td style="font-family:var(--mono);">${(j.elapsed_ms/1000).toFixed(2)}s</td>
+                  <td style="font-size:11px;color:var(--muted);">${j.completed_at ? new Date(j.completed_at).toLocaleString() : '—'}</td>
+                </tr>
+                ${j.explain_summary ? `<tr><td colspan="8" style="background:#070a10;font-family:var(--mono);font-size:10.5px;color:#a7f3d0;white-space:pre-wrap;">${esc(j.explain_summary)}</td></tr>` : ''}
+              `).join('') || '<tr><td colspan="8" style="color:var(--muted);">No batch jobs recorded yet.</td></tr>'}
+            </tbody>
+          </table>`;
+
+        // Activity & Link Clicks Table
+        document.getElementById('eventsTableWrap').innerHTML = `
+          <table>
+            <thead><tr><th>Time</th><th>Event</th><th>Context</th><th>Item</th><th>Retailer / Details</th></tr></thead>
+            <tbody>
+              ${(d.events || []).slice(0, 40).map(e => `
+                <tr>
+                  <td style="font-size:11px;color:var(--muted);white-space:nowrap;">${e.created_at ? new Date(e.created_at).toLocaleString() : '—'}</td>
+                  <td><span class="pill-badge ${e.event_type.includes('link_click')?'warn':(e.event_type.includes('tryon')?'purple':'sky')}">${esc(e.event_type)}</span></td>
+                  <td style="font-size:11px;">${esc(e.context_key || '—')}</td>
+                  <td>${esc(e.item_title || e.item_id || '—')}</td>
+                  <td style="font-size:11.5px;">${e.retailer_name ? `<a href="${esc(e.outbound_url)}" target="_blank" rel="noopener"><b>${esc(e.retailer_name)}</b> ↗</a>` : esc(JSON.stringify(e.metadata || {}).slice(0, 90))}</td>
+                </tr>
+              `).join('') || '<tr><td colspan="5" style="color:var(--muted);">No activity events recorded yet.</td></tr>'}
+            </tbody>
+          </table>`;
+
+        // Feedback Table
+        document.getElementById('feedbackTableWrap').innerHTML = `
+          <table>
+            <thead><tr><th>Time</th><th>Item</th><th>Action</th><th>ai.analyze_sentiment()</th><th>Comment</th></tr></thead>
+            <tbody>
+              ${(d.feedback || []).map(f => `
+                <tr>
+                  <td style="font-size:11px;color:var(--muted);white-space:nowrap;">${f.created_at ? new Date(f.created_at).toLocaleString() : '—'}</td>
+                  <td><b>${esc(f.item_title)}</b></td>
+                  <td><span class="pill-badge">${esc(f.event_type)}</span></td>
+                  <td><span class="pill-badge purple">${esc(f.ai_sentiment || '—')}</span></td>
+                  <td style="color:var(--muted);">${esc(f.comment || '')}</td>
+                </tr>
+              `).join('') || '<tr><td colspan="5" style="color:var(--muted);">No feedback recorded for this user yet. Click 👍 / 🔖 / ✕ on any look!</td></tr>'}
+            </tbody>
+          </table>`;
+      } catch (e) { toast('Failed to load activity: ' + e.message, true); }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') ['tryonModal','travelModal','profileModal'].forEach(closeModal);
+    });
+
+    init();
+  </script>
+</body>
+</html>

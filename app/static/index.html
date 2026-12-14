@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraRec — Multimodal Recommendation API on AlloyDB Express</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310b981'/><text x='16' y='23' text-anchor='middle' font-size='20' font-weight='800' fill='white' font-family='sans-serif'>A</text></svg>" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --border: #263249;
+      --text: #eef2f8;
+      --muted: #93a2bd;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --accent-3: #a78bfa;
+      --warn: #f59e0b;
+      --danger: #f43f5e;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 500px at 10% -5%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(700px 450px at 90% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.48;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 15, 23, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9, #8b5cf6);
+      display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #fff;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+    }
+    .brand h1 { font-size: 18px; letter-spacing: -0.02em; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; padding: 6px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .dot.ok { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .dot.err { background: var(--danger); }
+    .btn-ghost {
+      font-size: 12px; font-weight: 600; padding: 7px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--accent-2); background: var(--surface-2); text-decoration: none; }
+
+    /* Tabs */
+    .tabs {
+      max-width: 1440px; margin: 18px auto 0; padding: 0 24px;
+      display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer;
+      color: var(--muted); background: transparent; border: none;
+      border-bottom: 2px solid transparent; transition: 0.15s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    main { max-width: 1440px; margin: 20px auto 60px; padding: 0 24px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Recommend layout */
+    .studio-grid { display: grid; grid-template-columns: 410px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 1020px) { .studio-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 16px; }
+    .card-title {
+      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent-2); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* Presets */
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .preset-btn {
+      font-size: 11.5px; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      transition: 0.15s;
+    }
+    .preset-btn:hover, .preset-btn.active { border-color: var(--accent); background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+
+    /* Photo Dropzone */
+    .dropzone {
+      border: 1.5px dashed #364766; border-radius: 12px; padding: 14px;
+      text-align: center; cursor: pointer; background: rgba(24, 33, 51, 0.55);
+      transition: 0.15s; margin-bottom: 12px; position: relative;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: rgba(16, 185, 129, 0.08); }
+    .dropzone img { max-height: 130px; max-width: 100%; border-radius: 8px; margin-bottom: 6px; object-fit: cover; }
+    .dropzone small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+
+    /* Form controls */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .field-row.three { grid-template-columns: 1fr 1fr 1fr; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: #0d1320; color: var(--text);
+      font-size: 13px; font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--accent);
+    }
+    .field textarea { min-height: 68px; resize: vertical; }
+    .section-sep {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin: 14px 0 8px; padding-top: 10px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0 14px; }
+    .toggle {
+      display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text);
+      background: var(--surface-2); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .toggle input { accent-color: var(--accent); width: auto; }
+
+    .btn-primary {
+      width: 100%; padding: 12px 18px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: #04131a; font-weight: 800; font-size: 14px; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); transition: 0.15s;
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; transform: none; }
+    .btn-sm {
+      padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    }
+    .btn-sm:hover { border-color: var(--accent); }
+    .btn-sm.liked { background: rgba(16, 185, 129, 0.2); border-color: var(--accent); color: #6ee7b7; }
+
+    /* Context & Persona strip */
+    .context-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 760px) { .context-grid { grid-template-columns: 1fr; } }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    }
+    .chip.green { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.12); color: #6ee7b7; }
+    .chip.blue { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.12); color: #7dd3fc; }
+    .chip.purple { border-color: rgba(167,139,250,0.5); background: rgba(167,139,250,0.12); color: #ddd6fe; }
+    .chip.amber { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.12); color: #fcd34d; }
+    .chip.red { border-color: rgba(244,63,94,0.5); background: rgba(244,63,94,0.12); color: #fda4af; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); }
+
+    .day-plan {
+      background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(56,189,248,0.10), rgba(167,139,250,0.10));
+      border: 1px solid rgba(16,185,129,0.38);
+      border-radius: var(--radius); padding: 16px 18px; margin-bottom: 18px;
+    }
+    .day-plan h3 { font-size: 13px; color: #6ee7b7; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .day-plan p { font-size: 14.5px; color: var(--text); }
+
+    /* Recommendation cards */
+    .domain-heading {
+      font-size: 16px; font-weight: 800; margin: 20px 0 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .rec-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; overflow: hidden; display: flex; flex-direction: column;
+      transition: 0.15s;
+    }
+    .rec-card:hover { border-color: #3f557b; transform: translateY(-2px); }
+    .rec-accent { height: 6px; width: 100%; }
+    .rec-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .rec-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); gap: 6px; flex-wrap: wrap; }
+    .rec-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .rec-sub { font-size: 12.5px; color: var(--muted); }
+    .rec-why {
+      font-size: 12.5px; color: #d7f5ea; background: rgba(16, 185, 129, 0.08);
+      border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 0 8px 8px 0;
+    }
+    .rec-iceberg {
+      font-size: 11.5px; color: #bae6fd; background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.35); padding: 5px 9px; border-radius: 8px;
+    }
+    .scores {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
+      font-size: 11px; font-family: var(--mono); color: var(--muted);
+    }
+    .score-box { background: #0d1320; padding: 5px 7px; border-radius: 6px; text-align: center; }
+    .score-box b { display: block; color: var(--text); font-size: 12px; }
+    .rec-actions { display: flex; gap: 6px; padding-top: 6px; }
+
+    /* SQL Trace & Code */
+    details {
+      background: #0d1320; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; margin-bottom: 8px;
+    }
+    summary { cursor: pointer; font-size: 12.5px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    pre {
+      font-family: var(--mono); font-size: 11.5px; line-height: 1.45;
+      color: #cbd5e1; overflow-x: auto; margin-top: 10px;
+      background: #080c14; padding: 12px; border-radius: 8px; border: 1px solid #1e293b;
+      white-space: pre-wrap; word-break: break-word;
+    }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+    .metric-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .metric { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .metric .label { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+    .metric .val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--accent); }
+    .metric .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .empty-state {
+      text-align: center; padding: 64px 24px; color: var(--muted);
+      border: 1px dashed var(--border); border-radius: var(--radius); background: rgba(18, 24, 38, 0.45);
+    }
+    .empty-state h2 { color: var(--text); font-size: 20px; margin-bottom: 8px; }
+    .spinner {
+      display: inline-block; width: 18px; height: 18px; border: 2.5px solid rgba(16,185,129,0.25);
+      border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite;
+      vertical-align: middle; margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 99;
+      background: #0f172a; border: 1px solid var(--accent); color: var(--text);
+      padding: 10px 16px; border-radius: 10px; font-size: 12.5px; box-shadow: var(--shadow);
+      display: none; max-width: 380px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div>
+        <h1>AuraRec AI <span style="font-size:11px;font-weight:600;color:#6ee7b7;background:rgba(16,185,129,0.15);padding:2px 8px;border-radius:999px;margin-left:6px;">AlloyDB Express Hackathon</span></h1>
+        <p>Multimodal Personal Style, Cuisine &amp; Lifestyle Recommendation API · Best Combo (AI Search + AI Functions + Direct Iceberg)</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-pill" id="healthPill"><span class="dot" id="healthDot"></span><span id="healthText">Connecting to AlloyDB Express…</span></div>
+      <a class="btn-ghost" href="/for-you" style="border-color:var(--accent-3);background:rgba(167,139,250,0.14);color:#ddd6fe;">✨ For You (Persona)</a>
+      <a class="btn-ghost" href="/lookbook" style="border-color:var(--accent);background:rgba(16,185,129,0.14);color:#6ee7b7;">👗 Instant Lookbook &amp; Try-On ↗</a>
+      <a class="btn-ghost" href="/docs" target="_blank">OpenAPI / Swagger ↗</a>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="studio">✨ Recommend Studio</button>
+    <button class="tab" data-tab="search">🔍 Hybrid AI Search (ScaNN + BM25)</button>
+    <button class="tab" data-tab="batching">⚡ Smart Batching &amp; AI Enrichment</button>
+    <button class="tab" data-tab="iceberg">🧊 Direct Iceberg HTAP &amp; System</button>
+  </nav>
+
+  <main>
+    <!-- ================================================================ TAB 1: STUDIO -->
+    <section id="tab-studio" class="panel active">
+      <div class="studio-grid">
+        <!-- Input Form -->
+        <div class="card">
+          <div class="card-title">
+            <span>User Profile &amp; Context</span>
+            <span style="font-size:11px;color:var(--muted);text-transform:none;font-weight:500;">90 catalog items · 6 cities</span>
+          </div>
+
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600;">QUICK PERSONA PRESETS</div>
+          <div class="presets" id="presetBar"></div>
+
+          <!-- Photo Upload -->
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden />
+            <div id="photoPreviewWrap">
+              <div style="font-size:22px;">📸</div>
+              <div style="font-size:12.5px;font-weight:600;">Upload a photo or outfit inspiration (optional)</div>
+              <small>Analyzed ephemerally by Gemini Vision + in-DB <code>ai.image_embedding('gemini-embedding-2')</code>. Not stored by default.</small>
+            </div>
+          </div>
+
+          <div class="section-sep"><span>Demographics (Optional · Style &amp; Fit)</span></div>
+          <div class="field-row three">
+            <div class="field"><label>Age</label><input type="number" id="age" value="31" min="13" max="120" /></div>
+            <div class="field"><label>Height (cm)</label><input type="number" id="height_cm" value="168" min="100" max="240" /></div>
+            <div class="field"><label>Weight (kg)</label><input type="number" id="weight_kg" value="62" min="30" max="250" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Complexion / Undertone</label><input type="text" id="complexion" value="warm olive" placeholder="e.g. warm olive, cool, deep" /></div>
+            <div class="field">
+              <label>Style Fit</label>
+              <select id="style_fit">
+                <option value="all">All / Any</option>
+                <option value="womenswear" selected>Womenswear</option>
+                <option value="menswear">Menswear</option>
+                <option value="unisex">Unisex</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-sep">
+            <span>Location (PostGIS + Live Weather)</span>
+            <button type="button" class="btn-sm" style="padding:2px 8px;font-size:10.5px;" onclick="useMyLocation()">📍 My GPS</button>
+          </div>
+          <div class="field-row three">
+            <div class="field"><label>Latitude</label><input type="number" step="0.0001" id="latitude" value="30.2672" /></div>
+            <div class="field"><label>Longitude</label><input type="number" step="0.0001" id="longitude" value="-97.7431" /></div>
+            <div class="field"><label>Radius (km)</label><input type="number" id="radius_km" value="25" min="1" max="500" /></div>
+          </div>
+          <div class="field"><label>City Label</label><input type="text" id="city_hint" value="Austin, TX" /></div>
+
+          <div class="section-sep"><span>Preferences &amp; Lifestyle</span></div>
+          <div class="field-row">
+            <div class="field">
+              <label>Occasion</label>
+              <select id="occasion">
+                <option value="smart-casual dinner" selected>Smart-Casual Dinner</option>
+                <option value="date night">Date Night</option>
+                <option value="weekend brunch">Weekend Brunch</option>
+                <option value="cocktail evening">Cocktail Evening</option>
+                <option value="conference">Tech Conference</option>
+                <option value="live music">Live Music Night</option>
+                <option value="gallery walk">Gallery Walk</option>
+                <option value="outdoor hike">Outdoor Hike</option>
+                <option value="resort">Resort / Vacation</option>
+                <option value="casual">Casual Day Out</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Budget Tier</label>
+              <select id="budget_tier">
+                <option value="any" selected>Any Budget</option>
+                <option value="budget">Budget ($)</option>
+                <option value="moderate">Moderate ($$)</option>
+                <option value="upscale">Upscale ($$$)</option>
+                <option value="luxury">Luxury ($$$$)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>Interests (comma-separated)</label><input type="text" id="interests" value="architecture, live music, coffee culture" /></div>
+          <div class="field"><label>Hobbies (comma-separated)</label><input type="text" id="hobbies" value="photography, hiking, cooking" /></div>
+          <div class="field"><label>Favorite Cuisines</label><input type="text" id="favorite_cuisines" value="Thai, Indian, Mediterranean" /></div>
+          <div class="field"><label>Dietary Restrictions</label><input type="text" id="dietary_restrictions" value="gluten-free" placeholder="e.g. vegan, gluten-free, halal" /></div>
+          <div class="field">
+            <label>Free-Text Notes <span style="color:var(--accent);font-weight:500;">(parsed inside SQL by ai.extract())</span></label>
+            <textarea id="free_text_notes">Want breathable jewel-tone outfits that work from an afternoon gallery walk to a lively rooftop dinner. I love bold spicy flavors but strictly avoid peanuts!</textarea>
+          </div>
+
+          <div class="section-sep"><span>AlloyDB Express Pipeline Toggles</span></div>
+          <div class="toggles">
+            <label class="toggle"><input type="checkbox" id="opt_ai" checked /> AI Functions (5×)</label>
+            <label class="toggle"><input type="checkbox" id="opt_batch" checked /> Smart Batching</label>
+            <label class="toggle"><input type="checkbox" id="opt_iceberg" checked /> Iceberg HTAP</label>
+            <label class="toggle"><input type="checkbox" id="opt_explain" /> Capture EXPLAIN</label>
+          </div>
+
+          <button class="btn-primary" id="runRecBtn" onclick="runRecommendations()">✨ Generate Personalized Recommendations</button>
+        </div>
+
+        <!-- Output Column -->
+        <div id="recOutput">
+          <div class="empty-state">
+            <h2>Ready to query AlloyDB Express live</h2>
+            <p style="max-width:560px;margin:0 auto 18px;">
+              Pick a persona preset or upload a photo on the left, then click <b>Generate Personalized Recommendations</b>.
+              AuraRec will execute <b>Gemini Vision</b>, <b>in-DB <code>ai.extract()</code> + <code>ai.classify()</code></b>,
+              <b>ScaNN + BM25 RRF Hybrid Search</b>, <b>PostGIS</b>, <b>Direct Iceberg HTAP joins</b>,
+              <b>Smart-Batched <code>ai.if()</code> + <code>ai.rank()</code></b>, and <b><code>ai.generate()</code></b> — and show every live SQL statement.
+            </p>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <span class="chip green">ScaNN + BM25 RRF</span>
+              <span class="chip purple">ai.extract / classify / if / rank / generate</span>
+              <span class="chip blue">Direct Iceberg Access (50K rows)</span>
+              <span class="chip amber">PostGIS 3.6 + Live Weather</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ TAB 2: HYBRID SEARCH -->
+    <section id="tab-search" class="panel">
+      <div class="card">
+        <div class="card-title"><span>Direct Hybrid AI Search Bench (ScaNN Vector + pg_textsearch BM25 + RRF + PostGIS)</span></div>
+        <div class="field-row" style="grid-template-columns: 2.5fr 1fr 1fr 1fr;">
+          <div class="field"><label>Search Query</label><input type="text" id="hs_query" value="breathable emerald linen outfit for rooftop dinner" /></div>
+          <div class="field">
+            <label>Domain</label>
+            <select id="hs_domain">
+              <option value="">All Domains</option>
+              <option value="dress">Dress / Outfits</option>
+              <option value="food">Food / Restaurants</option>
+              <option value="activity">Activities</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Budget</label>
+            <select id="hs_budget">
+              <option value="">Any</option>
+              <option value="budget">Budget</option>
+              <option value="moderate">Moderate</option>
+              <option value="upscale">Upscale</option>
+              <option value="luxury">Luxury</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex;flex-direction:column;justify-content:flex-end;">
+            <label class="toggle" style="margin:0;"><input type="checkbox" id="hs_rerank" /> Rerank w/ <code>ai.rank()</code></label>
+          </div>
+        </div>
+        <button class="btn-primary" style="max-width:280px;" id="hsBtn" onclick="runHybridSearch()">🔍 Run Hybrid Search</button>
+      </div>
+      <div id="hsOutput" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- ================================================================ TAB 3: SMART BATCHING -->
+    <section id="tab-batching" class="panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title"><span>⚡ Smart Batching Benchmark (ai.if() Acceleration ON vs OFF)</span></div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+            Compares PostgreSQL <code>EXPLAIN</code> plans and real execution latency with
+            <code>google_ml_integration.enable_ai_function_acceleration = on</code> vs <code>off</code> directly on AlloyDB Express PG 18.
+          </p>
+          <div class="field">
+            <label>Natural Language Semantic Filter (<code>ai.if()</code>)</label>
+            <input type="text" id="sb_criteria" value="Is this suitable for a smart-casual rooftop evening in warm or mild weather?" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Domain</label>
+              <select id="sb_domain">
+                <option value="all" selected>All Catalog (up to 90 items)</option>
+                <option value="dress">Dress (36 items)</option>
+                <option value="food">Food (36 items)</option>
+                <option value="activity">Activity (18 items)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Rows to Filter</label>
+              <input type="number" id="sb_size" value="50" min="6" max="90" />
+            </div>
+          </div>
+          <button class="btn-primary" id="sbBtn" onclick="runSmartBatching()">⚡ Run Live Smart Batching Benchmark</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>🏷️ In-DB Catalog Enricher (ai.classify + ai.extract + ai.summarize)</span></div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+            Demonstrates three PG 18 preview AI functions in a single declarative SQL query: auto-classifying style archetypes,
+            extracting structured JSON attributes (fabric, vibe, time of day), and generating crisp 12-word editorial taglines.
+          </p>
+          <div class="field-row">
+            <div class="field"><label>Catalog Rows</label><input type="number" id="en_limit" value="4" min="1" max="10" /></div>
+            <div class="field" style="display:flex;flex-direction:column;justify-content:flex-end;">
+              <label class="toggle" style="margin:0;"><input type="checkbox" id="en_save" /> Persist to <code>ai_enriched_meta</code> JSONB</label>
+            </div>
+          </div>
+          <button class="btn-primary" style="background:linear-gradient(135deg,#a78bfa,#38bdf8);" id="enBtn" onclick="runCatalogEnrich()">🏷️ Run In-DB AI Enrichment</button>
+        </div>
+      </div>
+      <div id="sbOutput" style="margin-top:16px;"></div>
+      <div id="enOutput" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- ================================================================ TAB 4: ICEBERG & SYSTEM -->
+    <section id="tab-iceberg" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>🧊 Direct Apache Iceberg Access — Live HTAP Trends (50,000 GCS Parquet Events + OLTP)</span>
+          <button class="btn-sm" onclick="loadIcebergAndSystem()">↻ Refresh Live</button>
+        </div>
+        <div class="field-row" style="grid-template-columns:1fr 1fr 1fr auto;">
+          <div class="field">
+            <label>City</label>
+            <select id="ic_city">
+              <option value="">All 6 Hub Cities</option>
+              <option value="Austin, TX" selected>Austin, TX</option>
+              <option value="San Francisco, CA">San Francisco, CA</option>
+              <option value="New York, NY">New York, NY</option>
+              <option value="Miami, FL">Miami, FL</option>
+              <option value="Seattle, WA">Seattle, WA</option>
+              <option value="Chicago, IL">Chicago, IL</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Season</label>
+            <select id="ic_season">
+              <option value="">All Seasons</option>
+              <option value="winter" selected>Winter</option>
+              <option value="spring">Spring</option>
+              <option value="summer">Summer</option>
+              <option value="fall">Fall</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Domain</label>
+            <select id="ic_domain">
+              <option value="">All Domains</option>
+              <option value="dress">Dress</option>
+              <option value="food">Food</option>
+              <option value="activity">Activity</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button class="btn-primary" style="padding:9px 18px;" onclick="loadIcebergTrends()">Query Iceberg</button>
+          </div>
+        </div>
+        <div id="icebergOutput"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>⚙️ Live AlloyDB Express Introspection (Extensions, Flags &amp; Indexes)</span></div>
+        <div id="systemOutput"><span class="spinner"></span> Loading live PostgreSQL 18 metadata…</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRESETS = [
+      {
+        label: "🌉 Aarav · SF",
+        age: 34, height_cm: 179, weight_kg: 77, complexion: "warm-bronze", style_fit: "menswear",
+        latitude: 37.7749, longitude: -122.4194, city_hint: "San Francisco, CA", occasion: "smart-casual dinner", budget_tier: "any",
+        interests: "architecture, tech conferences, live music, design", hobbies: "photography, hiking, espresso",
+        favorite_cuisines: "Indian, Mediterranean, Japanese", dietary_restrictions: "gluten-free",
+        free_text_notes: "Want smart tailored Warm Autumn layers that work from a design gallery walk to a rooftop dinner. I love bold spicy flavors but strictly avoid peanuts!"
+      },
+      {
+        label: "🌲 Liam · Seattle",
+        age: 29, height_cm: 183, weight_kg: 80, complexion: "cool fair", style_fit: "menswear",
+        latitude: 47.6062, longitude: -122.3321, city_hint: "Seattle, WA", occasion: "outdoor hike", budget_tier: "upscale",
+        interests: "coffee culture, sustainability, tech", hobbies: "hiking, photography, reading",
+        favorite_cuisines: "Japanese, Vietnamese, Seafood", dietary_restrictions: "dairy-free",
+        free_text_notes: "Need rain-proof layers for a drizzly forest hike followed by specialty pour-over coffee and steaming hot comfort noodles."
+      },
+      {
+        label: "🎷 Priya · NYC",
+        age: 35, height_cm: 160, weight_kg: 56, complexion: "deep warm-bronze", style_fit: "womenswear",
+        latitude: 40.7128, longitude: -74.0060, city_hint: "New York, NY", occasion: "cocktail evening", budget_tier: "luxury",
+        interests: "jazz, contemporary art, wine, fashion", hobbies: "theater, vinyl collecting, travel",
+        favorite_cuisines: "Italian, French, Indian", dietary_restrictions: "vegetarian",
+        free_text_notes: "Petite-friendly dramatic winter layers with rich jewel tones for a candlelit dinner and late-night West Village jazz club."
+      },
+      {
+        label: "🌴 Mateo · Miami",
+        age: 27, height_cm: 178, weight_kg: 74, complexion: "warm golden tan", style_fit: "menswear",
+        latitude: 25.7617, longitude: -80.1918, city_hint: "Miami, FL", occasion: "resort", budget_tier: "upscale",
+        interests: "salsa dancing, coastal design, street art", hobbies: "kayaking, fitness, beach photography",
+        favorite_cuisines: "Peruvian, Caribbean, Mediterranean", dietary_restrictions: "gluten-free",
+        free_text_notes: "Hot humid evening — looking for breezy coastal linen, vibrant citrusy ceviche, and live Latin music under the stars."
+      },
+      {
+        label: "🌉 Elena · SF",
+        age: 33, height_cm: 172, weight_kg: 65, complexion: "neutral soft medium", style_fit: "unisex",
+        latitude: 37.7749, longitude: -122.4194, city_hint: "San Francisco, CA", occasion: "gallery walk", budget_tier: "moderate",
+        interests: "minimalist design, matcha, fermentation, architecture", hobbies: "cooking, coastal walks, ceramics",
+        favorite_cuisines: "Korean, Ethiopian, Mediterranean", dietary_restrictions: "vegan",
+        free_text_notes: "Effortless layered outfit for cool foggy weather, modern museum wandering, and bold vegan fermented flavors."
+      },
+      {
+        label: "🏙️ Marcus · Chicago",
+        age: 41, height_cm: 185, weight_kg: 88, complexion: "deep neutral-cool", style_fit: "menswear",
+        latitude: 41.8781, longitude: -87.6298, city_hint: "Chicago, IL", occasion: "date night", budget_tier: "upscale",
+        interests: "skyscraper architecture, jazz, bourbon", hobbies: "cooking, history, live music",
+        favorite_cuisines: "Modern American, Korean, Indian", dietary_restrictions: "nut-free",
+        free_text_notes: "Sub-freezing windy night — want sharp insulated tailoring, roaring hearth dinner, and a cozy heritage jazz lounge."
+      }
+    ];
+
+    const COLOR_CSS = {
+      "emerald": "#047857", "forest green": "#166534", "terracotta": "#c2410c", "rust": "#b45309",
+      "camel": "#c19a6b", "espresso": "#3b2214", "warm ivory": "#f5f0e1", "ivory": "#f8f4e6",
+      "cream": "#f5ebd6", "olive": "#556b2f", "navy": "#1e3a8a", "burgundy": "#800020",
+      "warm gold": "#d4af37", "cobalt": "#1d4ed8", "sapphire": "#0f52ba", "slate blue": "#475569",
+      "charcoal": "#334155", "coral": "#f97316", "warm sand": "#d6c3a5", "crisp white": "#f8fafc",
+      "soft white": "#f1f5f9", "sage": "#6b8e78", "warm teal": "#0f766e", "teal": "#0d9488",
+      "pewter": "#8b939c", "dusty rose": "#c08081", "blush": "#f4b6c2", "saffron": "#f4c430",
+      "amber": "#d97706", "plum": "#6b21a8", "crimson": "#dc2626", "ruby": "#9b111e",
+      "turquoise": "#06b6d4", "lavender": "#a78bfa", "mustard": "#ca8a04", "chocolate": "#4e2a14"
+    };
+
+    let selectedPhotoFile = null;
+    let lastRequestId = null;
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => { t.style.display = "none"; }, 3500);
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "iceberg") loadIcebergAndSystem();
+      });
+    });
+
+    // Presets
+    const presetBar = document.getElementById("presetBar");
+    PRESETS.forEach((p, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "preset-btn" + (idx === 0 ? " active" : "");
+      b.textContent = p.label;
+      b.onclick = () => {
+        document.querySelectorAll(".preset-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        ["age","height_cm","weight_kg","complexion","style_fit","latitude","longitude","city_hint",
+         "occasion","budget_tier","interests","hobbies","favorite_cuisines","dietary_restrictions","free_text_notes"]
+          .forEach(k => { document.getElementById(k).value = p[k]; });
+      };
+      presetBar.appendChild(b);
+    });
+
+    // Dropzone
+    const dz = document.getElementById("dropzone");
+    const pi = document.getElementById("photoInput");
+    dz.addEventListener("click", () => pi.click());
+    dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+    dz.addEventListener("drop", e => {
+      e.preventDefault(); dz.classList.remove("drag");
+      if (e.dataTransfer.files[0]) setPhoto(e.dataTransfer.files[0]);
+    });
+    pi.addEventListener("change", () => { if (pi.files[0]) setPhoto(pi.files[0]); });
+
+    function setPhoto(file) {
+      selectedPhotoFile = file;
+      const url = URL.createObjectURL(file);
+      document.getElementById("photoPreviewWrap").innerHTML = `
+        <img src="${url}" alt="Uploaded preview" />
+        <div style="font-size:12px;font-weight:600;color:#6ee7b7;">${esc(file.name)} (${Math.round(file.size/1024)} KB)</div>
+        <button type="button" class="btn-sm" style="margin-top:6px;" onclick="event.stopPropagation(); clearPhoto()">✕ Remove photo</button>
+      `;
+    }
+    function clearPhoto() {
+      selectedPhotoFile = null; pi.value = "";
+      document.getElementById("photoPreviewWrap").innerHTML = `
+        <div style="font-size:22px;">📸</div>
+        <div style="font-size:12.5px;font-weight:600;">Upload a photo or outfit inspiration (optional)</div>
+        <small>Analyzed ephemerally by Gemini Vision + in-DB <code>ai.image_embedding('gemini-embedding-2')</code>. Not stored by default.</small>
+      `;
+    }
+    function useMyLocation() {
+      if (!navigator.geolocation) return showToast("Geolocation not supported in this browser.");
+      navigator.geolocation.getCurrentPosition(pos => {
+        document.getElementById("latitude").value = pos.coords.latitude.toFixed(4);
+        document.getElementById("longitude").value = pos.coords.longitude.toFixed(4);
+        document.getElementById("city_hint").value = "";
+        showToast("Updated latitude & longitude from browser GPS!");
+      }, err => showToast("GPS error: " + err.message));
+    }
+
+    function splitCsv(id) {
+      return document.getElementById(id).value.split(",").map(s => s.trim()).filter(Boolean);
+    }
+
+    // Health check
+    async function loadHealth() {
+      try {
+        const res = await fetch("/api/v1/health");
+        const d = await res.json();
+        const dot = document.getElementById("healthDot");
+        const txt = document.getElementById("healthText");
+        if (d.status === "healthy") {
+          dot.className = "dot ok";
+          const ice = d.capabilities?.iceberg_ready ? "Iceberg LIVE" : "Iceberg ready (pending GCS)";
+          const total = (d.catalog_counts || []).reduce((a, b) => a + b.cnt, 0);
+          txt.textContent = `${d.alloydb_express.pg_version} · ${d.alloydb_express.cluster} (${d.alloydb_express.region}) · ${total} items · ${ice}`;
+        } else {
+          dot.className = "dot err";
+          txt.textContent = "Degraded: " + (d.error || "check server");
+        }
+      } catch (e) {
+        document.getElementById("healthDot").className = "dot err";
+        document.getElementById("healthText").textContent = "API unreachable";
+      }
+    }
+
+    // Run Recommendations
+    async function runRecommendations() {
+      const btn = document.getElementById("runRecBtn");
+      const out = document.getElementById("recOutput");
+      btn.disabled = true;
+      const aiOn = document.getElementById("opt_ai").checked;
+      out.innerHTML = `
+        <div class="empty-state">
+          <h2><span class="spinner"></span> Running live AlloyDB Express pipeline…</h2>
+          <p>${selectedPhotoFile ? "Analyzing photo via Gemini Vision + <code>ai.image_embedding</code>, " : ""}fetching live weather, running ScaNN + BM25 RRF + PostGIS${document.getElementById("opt_iceberg").checked ? " + Iceberg HTAP" : ""}${aiOn ? " + live SQL AI Functions (<code>ai.extract</code>, <code>ai.classify</code>, <code>ai.if</code>, <code>ai.rank</code>, <code>ai.generate</code>)" : ""}…</p>
+        </div>`;
+
+      const payload = {
+        location: {
+          latitude: parseFloat(document.getElementById("latitude").value),
+          longitude: parseFloat(document.getElementById("longitude").value),
+          city_hint: document.getElementById("city_hint").value.trim() || null,
+          radius_km: parseFloat(document.getElementById("radius_km").value) || 25
+        },
+        demographics: {
+          age: parseInt(document.getElementById("age").value) || null,
+          height_cm: parseFloat(document.getElementById("height_cm").value) || null,
+          weight_kg: parseFloat(document.getElementById("weight_kg").value) || null,
+          complexion: document.getElementById("complexion").value.trim() || null,
+          style_fit: document.getElementById("style_fit").value
+        },
+        preferences: {
+          interests: splitCsv("interests"),
+          hobbies: splitCsv("hobbies"),
+          favorite_cuisines: splitCsv("favorite_cuisines"),
+          dietary_restrictions: splitCsv("dietary_restrictions"),
+          occasion: document.getElementById("occasion").value,
+          budget_tier: document.getElementById("budget_tier").value,
+          free_text_notes: document.getElementById("free_text_notes").value.trim() || null
+        },
+        options: {
+          top_k_per_domain: 3,
+          domains: ["dress", "food", "activity"],
+          use_ai_functions: aiOn,
+          use_smart_batching: document.getElementById("opt_batch").checked,
+          use_iceberg_trends: document.getElementById("opt_iceberg").checked,
+          include_sql_trace: true,
+          include_explain: document.getElementById("opt_explain").checked,
+          user_id: "demo-studio-user"
+        }
+      };
+
+      try {
+        let res;
+        if (selectedPhotoFile) {
+          const fd = new FormData();
+          fd.append("photo", selectedPhotoFile);
+          fd.append("payload", JSON.stringify(payload));
+          res = await fetch("/api/v1/recommend/upload", { method: "POST", body: fd });
+        } else {
+          res = await fetch("/api/v1/recommend", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+        lastRequestId = data.request_id;
+        renderRecommendations(data);
+      } catch (e) {
+        out.innerHTML = `<div class="card" style="border-color:var(--danger);"><h3 style="color:var(--danger);">Request failed</h3><pre>${esc(e.message)}</pre></div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderRecommendations(d) {
+      const p = d.persona, ph = d.photo_analysis, w = d.weather;
+      const swatches = (ph.recommended_colors || []).map(c => {
+        const hex = COLOR_CSS[c.toLowerCase()] || "#64748b";
+        return `<span class="chip"><span class="swatch" style="background:${hex}"></span>${esc(c)}</span>`;
+      }).join("");
+
+      const extractedPills = Object.entries(p.extracted_notes || {}).map(([k, v]) => {
+        const val = Array.isArray(v) ? v.join(", ") : String(v);
+        if (!val) return "";
+        return `<span class="chip purple"><b>${esc(k)}:</b> ${esc(val)}</span>`;
+      }).join("");
+
+      const featureBadges = (d.alloydb_features_used || []).map(f => `<span class="chip blue">${esc(f)}</span>`).join("");
+
+      const iceBadge = d.iceberg_status === "direct_iceberg_gcs"
+        ? `<span class="chip green">🧊 Direct Iceberg GCS: LIVE</span>`
+        : d.iceberg_status === "disabled"
+          ? `<span class="chip">Iceberg: toggled off</span>`
+          : `<span class="chip amber">🧊 Iceberg: ready (attach GCS bucket)</span>`;
+
+      const domainLabels = {
+        dress: "👗 Recommended Outfits & Dresses",
+        food: "🍜 Recommended Food & Local Restaurants",
+        activity: "🧭 Recommended Local Experiences"
+      };
+
+      let domainsHtml = "";
+      for (const dom of ["dress", "food", "activity"]) {
+        const items = d.recommendations[dom] || [];
+        if (!items.length) continue;
+        domainsHtml += `<div class="domain-heading">${domainLabels[dom]} <span class="chip">${items.length} top matches</span></div><div class="rec-grid">`;
+        for (const it of items) {
+          const price = it.price_usd ? `$${Math.round(it.price_usd)}` : "Free";
+          const dist = it.distance_km != null ? `<span class="chip blue">📍 ${it.distance_km} km · ${esc(it.neighborhood || it.city)}</span>` : "";
+          const aiIf = it.ai_if_passed === true
+            ? `<span class="chip green">ai.if() ✓</span>`
+            : it.ai_if_passed === false
+              ? `<span class="chip red">ai.if() flagged</span>`
+              : "";
+          const aiRank = it.ai_rank_score != null ? `<span class="chip purple">ai.rank ${it.ai_rank_score}/10</span>` : "";
+          const colorChips = (it.colors || []).slice(0, 3).map(c =>
+            `<span class="chip"><span class="swatch" style="background:${COLOR_CSS[c.toLowerCase()] || '#64748b'}"></span>${esc(c)}</span>`
+          ).join("");
+          const dietChips = (it.dietary_tags || []).slice(0, 4).map(t =>
+            `<span class="chip ${t.includes('contains') ? 'red' : ''}">${esc(t)}</span>`
+          ).join("");
+          const iceHtml = it.iceberg_insight ? `<div class="rec-iceberg">🧊 ${esc(it.iceberg_insight)}</div>` : "";
+
+          domainsHtml += `
+            <div class="rec-card">
+              <div class="rec-accent" style="background:${esc(it.image_accent || '#10b981')}"></div>
+              <div class="rec-body">
+                <div class="rec-meta">
+                  <span>${esc(it.category)} · ${esc(it.style_archetype || "")} · ${esc(it.price_tier)} (${price})</span>
+                  <span>★ ${it.rating.toFixed(1)}</span>
+                </div>
+                <div class="rec-title">${esc(it.title)}</div>
+                <div class="rec-sub">${esc(it.subtitle)}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;">${dist}${aiIf}${aiRank}</div>
+                <div class="rec-why">${esc(it.why_recommended)}</div>
+                ${iceHtml}
+                <div style="display:flex;flex-wrap:wrap;gap:4px;">${colorChips}${dietChips}</div>
+                <div class="scores">
+                  <div class="score-box"><b>${(it.vector_similarity * 100).toFixed(1)}%</b>ScaNN cos</div>
+                  <div class="score-box"><b>${it.bm25_score.toFixed(2)}</b>BM25</div>
+                  <div class="score-box"><b>${(it.final_score * 100).toFixed(0)}</b>Final</div>
+                </div>
+                <div class="rec-actions">
+                  <button class="btn-sm" onclick="sendFeedback(this,'${esc(it.item_id)}','like',5)">👍 Like</button>
+                  <button class="btn-sm" onclick="sendFeedback(this,'${esc(it.item_id)}','save',5)">🔖 Save</button>
+                  <button class="btn-sm" onclick="sendFeedback(this,'${esc(it.item_id)}','dismiss',2)">✕ Pass</button>
+                </div>
+              </div>
+            </div>`;
+        }
+        domainsHtml += `</div>`;
+      }
+
+      const traceHtml = (d.sql_trace || []).map(tr => `
+        <details>
+          <summary>
+            <span><span class="chip green" style="margin-right:6px;">${esc(tr.stage)}</span> ${esc(tr.feature)}</span>
+            <span style="font-family:var(--mono);color:var(--muted);">${tr.elapsed_ms} ms · ${tr.rows_returned} rows</span>
+          </summary>
+          ${tr.note ? `<div style="font-size:11.5px;color:#7dd3fc;margin-top:6px;">ℹ ${esc(tr.note)}</div>` : ""}
+          <pre>${esc(tr.sql)}</pre>
+        </details>
+      `).join("");
+
+      const explainHtml = Object.entries(d.explain_plans || {}).map(([k, v]) => `
+        <details open>
+          <summary><span>📊 PostgreSQL EXPLAIN: <code>${esc(k)}</code></span></summary>
+          <pre>${esc(v)}</pre>
+        </details>
+      `).join("");
+
+      document.getElementById("recOutput").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="chip green">⚡ ${(d.total_elapsed_ms / 1000).toFixed(2)}s end-to-end</span>
+            ${iceBadge}
+            <span class="chip">${ph.source === "gemini_vision" ? "📸 Gemini Vision: " + esc(ph.model_used) : "🎨 Color-Theory Inference"}</span>
+          </div>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">${esc(d.request_id)}</span>
+        </div>
+
+        <div class="context-grid">
+          <div class="card" style="padding:14px;">
+            <div class="card-title" style="margin-bottom:6px;"><span>🌤️ Location &amp; Weather</span><span style="font-size:10.5px;color:var(--muted);">${w.source === 'open_meteo_live' ? 'LIVE' : 'EST'}</span></div>
+            <div style="font-size:20px;font-weight:800;">${esc(w.nearest_hub_city)} · ${w.temperature_f}°F <span style="font-size:13px;font-weight:500;color:var(--muted);">(${w.temperature_c}°C)</span></div>
+            <div style="font-size:12.5px;color:var(--accent-2);margin:2px 0 6px;">${esc(w.condition)} · ${esc(w.season)} (${esc(w.climate_band)})</div>
+            <div style="font-size:12px;color:var(--muted);">${esc(w.styling_cue)}</div>
+          </div>
+
+          <div class="card" style="padding:14px;">
+            <div class="card-title" style="margin-bottom:6px;"><span>🎨 Color Season &amp; AI Persona</span><span class="chip">Age ${esc(p.age_band)}</span></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <strong style="font-size:16px;">${esc(ph.color_season)}</strong>
+              <span class="chip">${esc(ph.undertone)} undertone</span>
+              <span class="chip green">Style: ${esc(p.classified_style_archetype)}</span>
+              <span class="chip amber">Cuisine: ${esc(p.classified_cuisine_vibe)}</span>
+            </div>
+            <div class="swatch-row">${swatches}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:8px;"><b>Fit guidance:</b> ${esc(ph.silhouette_guidance)}</div>
+            ${extractedPills ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;"><span style="font-size:11px;color:var(--muted);align-self:center;">ai.extract():</span>${extractedPills}</div>` : ""}
+          </div>
+        </div>
+
+        <div class="day-plan">
+          <h3>✨ Personalized Day Plan (generated in-SQL via <code>ai.generate()</code>)</h3>
+          <p>${esc(d.curated_day_plan)}</p>
+        </div>
+
+        ${domainsHtml}
+
+        <div class="card" style="margin-top:24px;">
+          <div class="card-title"><span>🔎 Live AlloyDB Express SQL Trace (${(d.sql_trace || []).length} stages)</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;">${featureBadges}</div>
+          ${explainHtml}
+          ${traceHtml}
+        </div>
+      `;
+    }
+
+    async function sendFeedback(btn, itemId, eventType, rating) {
+      try {
+        const comment = eventType === "like" ? "Great recommendation, matches my style and taste!" : (eventType === "dismiss" ? "Not quite my vibe for today." : null);
+        const res = await fetch("/api/v1/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: "demo-studio-user", request_id: lastRequestId, item_id: itemId, event_type: eventType, rating, comment })
+        });
+        const d = await res.json();
+        btn.classList.add("liked");
+        const sent = d.feedback?.ai_sentiment ? ` · ai.analyze_sentiment() = "${d.feedback.ai_sentiment}"` : "";
+        showToast(`Saved "${eventType}" on ${d.item_title}${sent}`);
+      } catch (e) {
+        showToast("Feedback error: " + e.message);
+      }
+    }
+
+    // Tab 2: Hybrid Search
+    async function runHybridSearch() {
+      const btn = document.getElementById("hsBtn");
+      const out = document.getElementById("hsOutput");
+      btn.disabled = true;
+      out.innerHTML = `<div class="card"><span class="spinner"></span> Running in-DB gemini-embedding-2 + ScaNN + BM25 RRF…</div>`;
+      try {
+        const res = await fetch("/api/v1/catalog/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            query: document.getElementById("hs_query").value,
+            domain: document.getElementById("hs_domain").value || null,
+            budget_tier: document.getElementById("hs_budget").value || null,
+            use_ai_rerank: document.getElementById("hs_rerank").checked,
+            limit: 10
+          })
+        });
+        const d = await res.json();
+        const rows = (d.results || []).map((r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><span class="chip">${esc(r.domain)}</span></td>
+            <td><b>${esc(r.title)}</b><br><small style="color:var(--muted);">${esc(r.subtitle)}</small></td>
+            <td>${esc(r.category)} · ${esc(r.city || "Global")}</td>
+            <td style="font-family:var(--mono);">${(r.vector_similarity * 100).toFixed(1)}%</td>
+            <td style="font-family:var(--mono);">${r.bm25_score.toFixed(3)}</td>
+            <td style="font-family:var(--mono);color:var(--accent);">${r.rrf_score.toFixed(5)}</td>
+            ${d.results.some(x => x.ai_rank_score != null) ? `<td style="font-family:var(--mono);color:#ddd6fe;">${r.ai_rank_score ?? "—"}</td>` : ""}
+          </tr>
+        `).join("");
+        out.innerHTML = `
+          <div class="card">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center;">
+              <span class="chip green">⚡ ${d.elapsed_ms} ms</span>
+              ${(d.features || []).map(f => `<span class="chip blue">${esc(f)}</span>`).join("")}
+              <span style="font-size:11.5px;color:var(--muted);">BM25 tokens: <code>${esc(d.bm25_tokens)}</code></span>
+            </div>
+            <table>
+              <thead><tr><th>#</th><th>Domain</th><th>Item</th><th>Category / City</th><th>ScaNN Cos</th><th>BM25</th><th>RRF Score</th>${d.results.some(x => x.ai_rank_score != null) ? "<th>ai.rank</th>" : ""}</tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="card" style="color:var(--danger);">${esc(e.message)}</div>`;
+      } finally { btn.disabled = false; }
+    }
+
+    // Tab 3: Smart Batching
+    async function runSmartBatching() {
+      const btn = document.getElementById("sbBtn");
+      const out = document.getElementById("sbOutput");
+      btn.disabled = true;
+      out.innerHTML = `<div class="card"><span class="spinner"></span> Executing live <code>ai.if()</code> benchmark (Smart Batching ON vs OFF) + capturing <code>EXPLAIN</code> plans…</div>`;
+      try {
+        const qs = new URLSearchParams({
+          criteria: document.getElementById("sb_criteria").value,
+          domain: document.getElementById("sb_domain").value,
+          sample_size: document.getElementById("sb_size").value,
+          run_comparison: "true"
+        });
+        const res = await fetch("/api/v1/analytics/smart-batching-demo?" + qs);
+        const d = await res.json();
+        const on = d.smart_batching_on, off = d.smart_batching_off;
+        out.innerHTML = `
+          <div class="card">
+            <div class="card-title"><span>⚡ Live Smart Batching Results (${d.sample_size} ${esc(d.domain)} rows)</span></div>
+            <div class="metric-strip">
+              <div class="metric"><div class="label">Smart Batching ON</div><div class="val">${(on.elapsed_ms/1000).toFixed(2)}s</div><div class="sub">${on.ms_per_row} ms/row · ${on.matched_count} matched</div></div>
+              <div class="metric"><div class="label">Row-by-Row OFF (${off.rows_timed} rows)</div><div class="val" style="color:var(--warn);">${off.elapsed_ms ? (off.elapsed_ms/1000).toFixed(2)+'s' : '—'}</div><div class="sub">${off.ms_per_row ?? '—'} ms/row (est. ${off.extrapolated_for_sample_ms ? (off.extrapolated_for_sample_ms/1000).toFixed(2)+'s' : '—'} for ${d.sample_size})</div></div>
+              <div class="metric"><div class="label">Measured Speedup</div><div class="val" style="color:var(--accent-2);">${d.speedup_factor ? d.speedup_factor + '×' : '—'}</div><div class="sub">${on.has_accelerated_plan_node ? '✓ AIFunctionApply Active' : 'Check EXPLAIN below'}</div></div>
+            </div>
+            ${d.insight ? `<div style="font-size:12px;color:#bae6fd;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.3);padding:8px 12px;border-radius:8px;margin-bottom:12px;">💡 ${esc(d.insight)}</div>` : ""}
+            <div class="two-col">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#6ee7b7;margin-bottom:4px;">EXPLAIN (enable_ai_function_acceleration = ON)</div>
+                <pre>${esc(on.explain)}</pre>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#fcd34d;margin-bottom:4px;">EXPLAIN (enable_ai_function_acceleration = OFF)</div>
+                <pre>${esc(off.explain)}</pre>
+              </div>
+            </div>
+            <div style="margin-top:12px;font-size:12px;font-weight:700;">Matched Items (${on.matched_count}):</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              ${(on.matched_items || []).map(x => `<span class="chip green">✓ ${esc(x.title)} ($${Math.round(x.price_usd||0)})</span>`).join("")}
+            </div>
+          </div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="card" style="color:var(--danger);">${esc(e.message)}</div>`;
+      } finally { btn.disabled = false; }
+    }
+
+    async function runCatalogEnrich() {
+      const btn = document.getElementById("enBtn");
+      const out = document.getElementById("enOutput");
+      btn.disabled = true;
+      out.innerHTML = `<div class="card"><span class="spinner"></span> Running <code>ai.classify()</code> + <code>ai.extract()</code> + <code>ai.summarize()</code> in one SQL query…</div>`;
+      try {
+        const res = await fetch("/api/v1/catalog/enrich", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            limit: parseInt(document.getElementById("en_limit").value) || 4,
+            dry_run: !document.getElementById("en_save").checked
+          })
+        });
+        const d = await res.json();
+        const rows = (d.items || []).map(it => `
+          <tr>
+            <td><b>${esc(it.title)}</b><br><small style="color:var(--muted);">${esc(it.item_id)}</small></td>
+            <td><span class="chip">${esc(it.curated_archetype)}</span> → <span class="chip green">${esc(it.ai_classified_archetype)}</span></td>
+            <td style="font-family:var(--mono);font-size:11px;">${esc(JSON.stringify(it.ai_extracted_attributes))}</td>
+            <td style="font-style:italic;color:#d7f5ea;">"${esc(it.ai_tagline)}"</td>
+          </tr>
+        `).join("");
+        out.innerHTML = `
+          <div class="card">
+            <div class="card-title"><span>🏷️ Enrichment Output (${d.elapsed_ms} ms · ${d.dry_run ? 'Dry Run' : 'Saved to JSONB'})</span></div>
+            <table>
+              <thead><tr><th>Item</th><th>ai.classify()</th><th>ai.extract() JSON</th><th>ai.summarize() Tagline</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+            <details style="margin-top:12px;"><summary>View executed SQL</summary><pre>${esc(d.sql)}</pre></details>
+          </div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="card" style="color:var(--danger);">${esc(e.message)}</div>`;
+      } finally { btn.disabled = false; }
+    }
+
+    // Tab 4: Iceberg & System
+    async function loadIcebergTrends() {
+      const out = document.getElementById("icebergOutput");
+      out.innerHTML = `<div style="padding:12px;"><span class="spinner"></span> Querying AlloyDB Express…</div>`;
+      const qs = new URLSearchParams();
+      ["city","season","domain"].forEach(k => {
+        const v = document.getElementById("ic_" + k).value;
+        if (v) qs.set(k, v);
+      });
+      try {
+        const res = await fetch("/api/v1/analytics/trends?" + qs);
+        const d = await res.json();
+        if (d.iceberg_status !== "direct_iceberg_gcs") {
+          const oltp = (d.live_oltp_summary || []).map(r => `
+            <tr><td>${esc(r.domain)}</td><td>${esc(r.region)}</td><td>${r.catalog_items}</td><td>${r.live_feedback_events}</td></tr>
+          `).join("");
+          out.innerHTML = `
+            <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.45);border-radius:10px;padding:14px;margin-top:8px;">
+              <b style="color:#fcd34d;">Direct Iceberg Access Engine Enabled — Awaiting GCS Bucket Attachment</b>
+              <p style="font-size:12.5px;margin-top:6px;color:var(--text);">${esc(d.message)}</p>
+              <pre>CREATE TABLE iceberg_user_interactions (...) USING iceberg WITH (uri = '${esc(d.expected_uris?.iceberg_user_interactions)}');
+CREATE TABLE iceberg_regional_trends (...)   USING iceberg WITH (uri = '${esc(d.expected_uris?.iceberg_regional_trends)}');
+SELECT google_columnar_engine_add('iceberg_user_interactions');</pre>
+            </div>
+            <div style="margin-top:14px;font-size:12px;font-weight:700;color:var(--muted);">LIVE OLTP CATALOG &amp; FEEDBACK SUMMARY (Ready for HTAP Join)</div>
+            <table><thead><tr><th>Domain</th><th>Region</th><th>Catalog Items</th><th>Live Feedback Events</th></tr></thead><tbody>${oltp}</tbody></table>`;
+          return;
+        }
+        const trows = (d.trends || []).map(t => `
+          <tr>
+            <td>${esc(t.city)} · ${esc(t.season)}</td>
+            <td><span class="chip">${esc(t.domain)}</span> ${esc(t.category)}</td>
+            <td>${esc(t.style_archetype)}</td>
+            <td><span class="chip ${t.trend_lift_pct >= 25 ? 'green' : 'blue'}">${t.trend_lift_pct >= 0 ? '+' : ''}${t.trend_lift_pct}% · ${esc(t.trend_badge)}</span></td>
+            <td>${t.demand_index}</td>
+            <td>${t.historical_sessions.toLocaleString()}</td>
+          </tr>
+        `).join("");
+        const hrows = (d.top_cohort_items || []).map(h => `
+          <tr>
+            <td><b>${esc(h.title)}</b></td>
+            <td>${esc(h.domain)} / ${esc(h.category)}</td>
+            <td style="font-family:var(--mono);">${h.iceberg_events.toLocaleString()}</td>
+            <td style="font-family:var(--mono);color:var(--accent);">${h.engagement_ctr_pct}%</td>
+            <td style="font-family:var(--mono);">$${Number(h.iceberg_hist_revenue_usd || 0).toLocaleString()}</td>
+            <td style="font-family:var(--mono);color:#7dd3fc;">${h.live_oltp_feedback}</td>
+          </tr>
+        `).join("");
+        out.innerHTML = `
+          <div class="metric-strip" style="margin-top:10px;">
+            <div class="metric"><div class="label">Iceberg Rows (GCS)</div><div class="val">${d.total_iceberg_interaction_rows.toLocaleString()}</div><div class="sub">Zero-ETL Parquet via USING iceberg</div></div>
+            <div class="metric"><div class="label">HTAP Query Latency</div><div class="val" style="color:var(--accent-2);">${d.elapsed_ms} ms</div><div class="sub">Iceberg + OLTP 3-way join</div></div>
+            <div class="metric"><div class="label">Columnar Engine</div><div class="val" style="color:var(--accent-3);">${d.columnar_engine_memory_mb} MB</div><div class="sub">Fixed AlloyDB Express cache</div></div>
+          </div>
+          <div class="two-col">
+            <div>
+              <h4 style="font-size:13px;margin-bottom:6px;color:#7dd3fc;">Top Seasonal Trends (<code>iceberg_regional_trends</code>)</h4>
+              <table><thead><tr><th>City / Season</th><th>Category</th><th>Style</th><th>Lift</th><th>Demand</th><th>Sessions</th></tr></thead><tbody>${trows}</tbody></table>
+            </div>
+            <div>
+              <h4 style="font-size:13px;margin-bottom:6px;color:#6ee7b7;">Live HTAP Join (Iceberg 50K + Live <code>catalog_items</code> + <code>user_feedback</code>)</h4>
+              <table><thead><tr><th>Item</th><th>Category</th><th>Iceberg Events</th><th>CTR</th><th>Hist Rev</th><th>Live FB</th></tr></thead><tbody>${hrows}</tbody></table>
+            </div>
+          </div>
+          <details style="margin-top:12px;"><summary>View HTAP Join SQL &amp; EXPLAIN Plan</summary><pre>${esc(d.htap_sql)}\n\n--- EXPLAIN ---\n${esc(d.htap_explain)}</pre></details>`;
+      } catch (e) {
+        out.innerHTML = `<div style="color:var(--danger);">${esc(e.message)}</div>`;
+      }
+    }
+
+    async function loadSystemFeatures() {
+      const out = document.getElementById("systemOutput");
+      try {
+        const res = await fetch("/api/v1/system/features");
+        const d = await res.json();
+        out.innerHTML = `
+          <div class="two-col">
+            <div>
+              <h4 style="font-size:12px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Installed Extensions</h4>
+              <table><thead><tr><th>Extension</th><th>Version</th></tr></thead><tbody>
+                ${(d.extensions||[]).map(e => `<tr><td><code>${esc(e.name)}</code></td><td>${esc(e.version)}</td></tr>`).join("")}
+              </tbody></table>
+              <h4 style="font-size:12px;color:var(--muted);text-transform:uppercase;margin:14px 0 6px;">Table Indexes</h4>
+              <table><thead><tr><th>Index</th><th>Table</th><th>AM</th><th>Size</th></tr></thead><tbody>
+                ${(d.indexes||[]).map(i => `<tr><td><code>${esc(i.index_name)}</code></td><td>${esc(i.table_name)}</td><td><span class="chip ${['scann','bm25','gist'].includes(i.access_method)?'green':''}">${esc(i.access_method)}</span></td><td>${esc(i.size)}</td></tr>`).join("")}
+              </tbody></table>
+            </div>
+            <div>
+              <h4 style="font-size:12px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Active Database Flags</h4>
+              <table><thead><tr><th>Flag</th><th>Value</th></tr></thead><tbody>
+                ${(d.flags||[]).map(f => `<tr><td><code style="font-size:11px;">${esc(f.name)}</code></td><td><span class="chip ${f.setting==='on'?'green':'blue'}">${esc(f.setting)}${f.unit?' '+esc(f.unit):''}</span></td></tr>`).join("")}
+              </tbody></table>
+              <h4 style="font-size:12px;color:var(--muted);text-transform:uppercase;margin:14px 0 6px;">Columnar Engine Cache</h4>
+              ${(d.columnar_relations||[]).length
+                ? `<table><thead><tr><th>Relation</th><th>Status</th><th>Size</th></tr></thead><tbody>${d.columnar_relations.map(c=>`<tr><td><code>${esc(c.relation_name)}</code></td><td>${esc(c.status)}</td><td>${esc(c.size)}</td></tr>`).join("")}</tbody></table>`
+                : `<div style="font-size:12px;color:var(--muted);">No relations populated yet.</div>`}
+            </div>
+          </div>`;
+      } catch (e) {
+        out.innerHTML = `<div style="color:var(--danger);">${esc(e.message)}</div>`;
+      }
+    }
+
+    function loadIcebergAndSystem() { loadIcebergTrends(); loadSystemFeatures(); }
+    loadHealth();
+  </script>
+</body>
+</html>

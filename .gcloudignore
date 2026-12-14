@@ -1,0 +1,18 @@
+# Never upload secrets, local virtualenvs, or local staging data to Cloud Build
+.env
+.env.*
+.venv/
+data/
+docs/
+tests/
+scripts/
+db/
+infra/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.DS_Store
+*.log
+*.md
+!README.md

@@ -1,0 +1,417 @@
+{
+  "master": {
+    "filename": "00_cat4_best_combo_full_silent.mp4",
+    "duration_s": 248.0,
+    "duration": "04:08",
+    "size_mb": 9.25,
+    "chapters": [
+      {
+        "filename": "01_user_persona_demo_silent.mp4",
+        "title": "Demo 1 \u2014 Everyday User Persona Experience: Aarav (/for-you)",
+        "start": "00:00",
+        "end": "00:48",
+        "duration": "00:48"
+      },
+      {
+        "filename": "02_admin_lookbook_tryon_silent.mp4",
+        "title": "Demo 2 \u2014 Admin Lookbook, Top-100 & Virtual Try-On: Aarav (/lookbook)",
+        "start": "00:48",
+        "end": "01:46",
+        "duration": "00:58"
+      },
+      {
+        "filename": "03_admin_travel_and_audit_silent.mp4",
+        "title": "Demo 3 \u2014 Location Switch, Future Travel & Audit Log: Aarav (/lookbook)",
+        "start": "01:46",
+        "end": "02:24",
+        "duration": "00:38"
+      },
+      {
+        "filename": "04_live_realtime_studio_silent.mp4",
+        "title": "Demo 4 \u2014 Online Live Real-Time Studio & Hybrid Search (/)",
+        "start": "02:24",
+        "end": "03:18",
+        "duration": "00:54"
+      },
+      {
+        "filename": "05_live_smart_batch_and_iceberg_silent.mp4",
+        "title": "Demo 5 \u2014 Smart Batching, 50K Direct Iceberg & OpenAPI (/, /docs)",
+        "start": "03:18",
+        "end": "04:08",
+        "duration": "00:50"
+      }
+    ]
+  },
+  "clips": [
+    {
+      "filename": "01_user_persona_demo_silent.mp4",
+      "title": "Demo 1 \u2014 Everyday User Persona Experience: Aarav (/for-you)",
+      "act": "Act 1 \u00b7 Small User-Level Demo",
+      "duration_s": 48.0,
+      "duration": "00:48",
+      "size_mb": 1.23,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Meet Aarav: Everyday Personal Styling",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 6",
+          "caption": "Morning greeting, local weather (47\u00b0F San Francisco) & Cognac Suede Jacket \u2014 89% for you",
+          "route": "/for-you",
+          "start_s": 3.5,
+          "end_s": 11.0,
+          "start": "00:04",
+          "end": "00:11",
+          "dur_s": 7.5
+        },
+        {
+          "tag": "STEP 2 / 6",
+          "caption": "Tap \"On Me\" \u2014 the flatlay flips right inside the card to show Aarav wearing the exact outfit!",
+          "route": "/for-you",
+          "start_s": 11.0,
+          "end_s": 20.0,
+          "start": "00:11",
+          "end": "00:20",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 3 / 6",
+          "caption": "Today's Plan: one complete San Francisco evening \u2014 What to Wear + Where to Eat + What to Do",
+          "route": "/for-you",
+          "start_s": 20.0,
+          "end_s": 28.0,
+          "start": "00:20",
+          "end": "00:28",
+          "dur_s": 8.0
+        },
+        {
+          "tag": "STEP 4 / 6",
+          "caption": "Browse All: clean visual photo wall with saved hearts & Try-On ready badges",
+          "route": "/for-you",
+          "start_s": 28.0,
+          "end_s": 34.0,
+          "start": "00:28",
+          "end": "00:34",
+          "dur_s": 6.0
+        },
+        {
+          "tag": "STEP 5 / 6",
+          "caption": "Saved Bag: collects Aarav's liked picks & calculates estimated wardrobe budget ($310)",
+          "route": "/for-you",
+          "start_s": 34.0,
+          "end_s": 40.0,
+          "start": "00:34",
+          "end": "00:40",
+          "dur_s": 6.0
+        },
+        {
+          "tag": "STEP 6 / 6",
+          "caption": "Going somewhere? 3-field trip sheet refreshes Aarav's picks for any new city & weather",
+          "route": "/for-you",
+          "start_s": 40.0,
+          "end_s": 48.0,
+          "start": "00:40",
+          "end": "00:48",
+          "dur_s": 8.0
+        }
+      ]
+    },
+    {
+      "filename": "02_admin_lookbook_tryon_silent.mp4",
+      "title": "Demo 2 \u2014 Admin Lookbook, Top-100 & Virtual Try-On: Aarav (/lookbook)",
+      "act": "Act 5A \u00b7 Full Admin Storefront Demo",
+      "duration_s": 58.0,
+      "duration": "00:58",
+      "size_mb": 2.21,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Precomputed Top-100 & Virtual Try-On",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 6",
+          "caption": "Aarav Sharma (Warm Autumn \u00b7 29 ms DB!) + 4 stored profiles + Smart-Batch AI (100) button",
+          "route": "/lookbook",
+          "start_s": 3.5,
+          "end_s": 12.5,
+          "start": "00:04",
+          "end": "00:12",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 2 / 6",
+          "caption": "Shoppable menswear cards: Try-On Saved, Iceberg trend lift & 4 direct online store links",
+          "route": "/lookbook",
+          "start_s": 12.5,
+          "end_s": 21.0,
+          "start": "00:12",
+          "end": "00:21",
+          "dur_s": 8.5
+        },
+        {
+          "tag": "STEP 3 / 6",
+          "caption": "Ranked List (#1\u2013#100): inspect all 100 stored SF picks with ScaNN/BM25/Iceberg in 45 ms DB",
+          "route": "/lookbook",
+          "start_s": 21.0,
+          "end_s": 29.0,
+          "start": "00:21",
+          "end": "00:29",
+          "dur_s": 8.0
+        },
+        {
+          "tag": "STEP 4 / 6",
+          "caption": "Cognac Suede Jacket Try-On: gemini-3.1-flash-lite-image + 3-model picker + 4 online stores",
+          "route": "/lookbook",
+          "start_s": 29.0,
+          "end_s": 41.0,
+          "start": "00:29",
+          "end": "00:41",
+          "dur_s": 12.0
+        },
+        {
+          "tag": "STEP 5 / 6",
+          "caption": "Aarav's 4-Look Try-On Gallery: every render cached in AlloyDB + Cloud Storage (29 ms DB)",
+          "route": "/lookbook",
+          "start_s": 41.0,
+          "end_s": 49.0,
+          "start": "00:41",
+          "end": "00:49",
+          "dur_s": 8.0
+        },
+        {
+          "tag": "STEP 6 / 6",
+          "caption": "Quick-switch to Olive Waxed Field Jacket (92% match \u00b7 +26.4% Iceberg lift \u00b7 4 store links)",
+          "route": "/lookbook",
+          "start_s": 49.0,
+          "end_s": 58.0,
+          "start": "00:49",
+          "end": "00:58",
+          "dur_s": 9.0
+        }
+      ]
+    },
+    {
+      "filename": "03_admin_travel_and_audit_silent.mp4",
+      "title": "Demo 3 \u2014 Location Switch, Future Travel & Audit Log: Aarav (/lookbook)",
+      "act": "Act 5B \u00b7 Travel Refresh & Full Audit",
+      "duration_s": 38.0,
+      "duration": "00:38",
+      "size_mb": 1.16,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Future Travel & Full Recorded Audit",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 4",
+          "caption": "Aarav at Home: San Francisco, CA (47\u00b0F cool winter) \u2014 warm jackets, coats & SF dining (29 ms)",
+          "route": "/lookbook",
+          "start_s": 3.5,
+          "end_s": 10.5,
+          "start": "00:04",
+          "end": "00:10",
+          "dur_s": 7.0
+        },
+        {
+          "tag": "STEP 2 / 4",
+          "caption": "1-click switch to Austin, TX Summit trip (66\u00b0F mild spring) \u2014 local Austin dining & conference picks!",
+          "route": "/lookbook",
+          "start_s": 10.5,
+          "end_s": 19.5,
+          "start": "00:10",
+          "end": "00:20",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 3 / 4",
+          "caption": "Plan Future Travel: pick Tokyo or My GPS -> Fast HTAP (~944 ms) or 100-row Smart-Batch AI",
+          "route": "/lookbook",
+          "start_s": 19.5,
+          "end_s": 28.5,
+          "start": "00:20",
+          "end": "00:28",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 4 / 4",
+          "caption": "Aarav's Audit Dashboard (20 ms DB): 300 stored rows, 3 trips (0.94s\u20131.30s) & 4 cached Try-Ons",
+          "route": "/lookbook",
+          "start_s": 28.5,
+          "end_s": 38.0,
+          "start": "00:28",
+          "end": "00:38",
+          "dur_s": 9.5
+        }
+      ]
+    },
+    {
+      "filename": "04_live_realtime_studio_silent.mp4",
+      "title": "Demo 4 \u2014 Online Live Real-Time Studio & Hybrid Search (/)",
+      "act": "Act 5C \u00b7 Live AI Pipeline & SQL Inspector",
+      "duration_s": 54.0,
+      "duration": "00:54",
+      "size_mb": 2.5,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Real-Time 16-Feature AI & SQL Studio",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 6",
+          "caption": "Developer Studio landing \u2014 live green pill confirms AlloyDB Express PG 18.4 + Iceberg LIVE",
+          "route": "/",
+          "start_s": 3.5,
+          "end_s": 10.0,
+          "start": "00:04",
+          "end": "00:10",
+          "dur_s": 6.5
+        },
+        {
+          "tag": "STEP 2 / 6",
+          "caption": "Upload fashion flatlay + GPS + free-text note ('love spicy Thai, strictly avoid peanuts!')",
+          "route": "/",
+          "start_s": 10.0,
+          "end_s": 16.5,
+          "start": "00:10",
+          "end": "00:16",
+          "dur_s": 6.5
+        },
+        {
+          "tag": "STEP 3 / 6",
+          "caption": "Live result (23.14s): Open-Meteo weather, color palette, ai.extract(), ai.classify() & Day Plan",
+          "route": "/",
+          "start_s": 16.5,
+          "end_s": 26.5,
+          "start": "00:16",
+          "end": "00:26",
+          "dur_s": 10.0
+        },
+        {
+          "tag": "STEP 4 / 6",
+          "caption": "Food cards: PostGIS km, ai.if() allergy gate, Iceberg +56.5% lift & Like -> ai.analyze_sentiment()",
+          "route": "/",
+          "start_s": 26.5,
+          "end_s": 35.5,
+          "start": "00:26",
+          "end": "00:36",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 5 / 6",
+          "caption": "Live SQL Trace & EXPLAIN: every executed query, timing & 3-way RRF + Iceberg join plan",
+          "route": "/",
+          "start_s": 35.5,
+          "end_s": 44.5,
+          "start": "00:36",
+          "end": "00:44",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 6 / 6",
+          "caption": "Hybrid AI Search (492 ms warm): ScaNN semantic vector + native BM25 exact keywords + RRF",
+          "route": "/ \u00b7 Hybrid Search",
+          "start_s": 44.5,
+          "end_s": 54.0,
+          "start": "00:44",
+          "end": "00:54",
+          "dur_s": 9.5
+        }
+      ]
+    },
+    {
+      "filename": "05_live_smart_batch_and_iceberg_silent.mp4",
+      "title": "Demo 5 \u2014 Smart Batching, 50K Direct Iceberg & OpenAPI (/, /docs)",
+      "act": "Act 5D \u00b7 Under-the-Hood Proof & APIs",
+      "duration_s": 50.0,
+      "duration": "00:50",
+      "size_mb": 2.15,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Smart Batching, 50K Iceberg & 24 APIs",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 5",
+          "caption": "Smart Batching ON vs OFF: AIFunctionApply (12.5x lower cost @ 50 rows \u00b7 25x @ 100 rows!)",
+          "route": "/ \u00b7 Smart Batch",
+          "start_s": 3.5,
+          "end_s": 14.5,
+          "start": "00:04",
+          "end": "00:14",
+          "dur_s": 11.0
+        },
+        {
+          "tag": "STEP 2 / 5",
+          "caption": "In-DB Enrichment: ai.classify() + ai.extract() + ai.summarize() in 1 SQL query (4.80s)",
+          "route": "/ \u00b7 AI Enrich",
+          "start_s": 14.5,
+          "end_s": 22.5,
+          "start": "00:14",
+          "end": "00:22",
+          "dur_s": 8.0
+        },
+        {
+          "tag": "STEP 3 / 5",
+          "caption": "Direct Apache Iceberg on GCS: 50,000 events \u00b7 301.5 ms agg \u00b7 583.7 ms 3-way live HTAP join",
+          "route": "/ \u00b7 Iceberg HTAP",
+          "start_s": 22.5,
+          "end_s": 33.5,
+          "start": "00:22",
+          "end": "00:34",
+          "dur_s": 11.0
+        },
+        {
+          "tag": "STEP 4 / 5",
+          "caption": "System Introspection: 8 PG 18 extensions (scann, bm25, postgis, iceberg, columnar) live",
+          "route": "/ \u00b7 System",
+          "start_s": 33.5,
+          "end_s": 41.5,
+          "start": "00:34",
+          "end": "00:42",
+          "dur_s": 8.0
+        },
+        {
+          "tag": "STEP 5 / 5",
+          "caption": "24 Documented OpenAPI 3.1 endpoints \u2014 ready for mobile apps, web storefronts & partners",
+          "route": "/docs \u00b7 OpenAPI",
+          "start_s": 41.5,
+          "end_s": 50.0,
+          "start": "00:42",
+          "end": "00:50",
+          "dur_s": 8.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraRec — For You</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f766e'/><text x='16' y='23' text-anchor='middle' font-size='20' font-weight='700' fill='white' font-family='Georgia,serif'>A</text></svg>" />
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --card: #ffffff;
+      --soft: #f1ede6;
+      --border: #e6e0d6;
+      --ink: #17191c;
+      --muted: #6b7280;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --love: #be123c;
+      --love-soft: #ffe4ea;
+      --save: #1d4ed8;
+      --save-soft: #e8f0fe;
+      --radius: 22px;
+      --shadow: 0 18px 48px rgba(23, 25, 28, 0.08);
+      --shadow-sm: 0 4px 16px rgba(23, 25, 28, 0.05);
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Minimal Top Bar */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(248, 246, 242, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+    }
+    @media (max-width: 760px) {
+      header { grid-template-columns: auto 1fr auto; padding: 10px 16px; }
+      .nav-subtle { display: none !important; }
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .wordmark {
+      font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: -0.02em;
+      display: inline-flex; align-items: center; gap: 8px; color: var(--ink);
+    }
+    .wordmark i {
+      width: 28px; height: 28px; border-radius: 9px; background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-style: normal; font-size: 15px;
+    }
+    .nav-subtle { display: flex; gap: 12px; font-size: 12.5px; color: var(--muted); }
+    .nav-subtle a { padding: 4px 2px; border-bottom: 1.5px solid transparent; transition: 0.15s; }
+    .nav-subtle a:hover { color: var(--ink); }
+    .nav-subtle a.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+
+    .loc-trigger {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 600; color: var(--ink);
+      box-shadow: var(--shadow-sm); transition: 0.15s;
+    }
+    .loc-trigger:hover { border-color: #c8bfb0; transform: translateY(-1px); }
+    .loc-trigger .temp { color: var(--muted); font-weight: 500; }
+
+    .hdr-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+    .bag-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 600; color: var(--ink); transition: 0.15s;
+    }
+    .bag-btn:hover { border-color: var(--love); color: var(--love); }
+    .bag-count {
+      min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+      background: var(--ink); color: #fff; font-size: 11px; font-weight: 700;
+      display: inline-grid; place-items: center;
+    }
+    .user-trigger {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 12px 4px 4px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 600; color: var(--ink);
+    }
+    .user-trigger img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: top; }
+
+    /* Popovers */
+    .pop-wrap { position: relative; }
+    .popover {
+      position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+      width: 290px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; box-shadow: var(--shadow); padding: 8px; display: none; z-index: 60;
+    }
+    .popover.right { left: auto; right: 0; transform: none; width: 250px; }
+    .popover.open { display: block; }
+    .pop-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 6px 10px 4px; }
+    .pop-item {
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border-radius: 12px; border: none; background: transparent;
+      text-align: left; color: var(--ink); transition: 0.12s;
+    }
+    .pop-item:hover { background: var(--soft); }
+    .pop-item.active { background: var(--accent-soft); color: var(--accent); }
+    .pop-item img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: top; }
+    .pop-item .pi-t { font-size: 13px; font-weight: 600; display: block; }
+    .pop-item .pi-s { font-size: 11px; color: var(--muted); display: block; }
+    .pop-div { height: 1px; background: var(--border); margin: 6px 4px; }
+
+    /* Main Layout */
+    main { max-width: 1040px; margin: 0 auto; padding: 26px 22px 72px; }
+
+    /* Minimal Persona Greeting Card */
+    .persona-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .persona-left { display: flex; align-items: center; gap: 16px; }
+    .persona-avatar {
+      position: relative; width: 66px; height: 66px; border-radius: 50%; overflow: hidden;
+      border: 2.5px solid #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.12); flex-shrink: 0; cursor: pointer;
+    }
+    .persona-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .persona-avatar:hover::after {
+      content: "📷"; position: absolute; inset: 0; background: rgba(0,0,0,0.45);
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .greeting h1 { font-family: var(--serif); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .greeting p { font-size: 14px; color: var(--muted); margin-top: 3px; }
+    .greeting p b { color: var(--ink); font-weight: 600; }
+
+    .persona-right { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+    @media (max-width: 720px) { .persona-right { align-items: flex-start; } }
+    .dots-palette { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .pdot {
+      width: 15px; height: 15px; border-radius: 50%;
+      border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+    }
+    .soft-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stag {
+      font-size: 11.5px; font-weight: 500; padding: 3px 10px; border-radius: 999px;
+      background: var(--soft); color: #3f4652;
+    }
+
+    /* Calm Mode Bar */
+    .mode-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .seg-tabs {
+      display: inline-flex; padding: 4px; border-radius: 999px;
+      background: var(--soft); gap: 2px;
+    }
+    .stab {
+      padding: 8px 17px; border-radius: 999px; border: none; background: transparent;
+      font-size: 13px; font-weight: 600; color: var(--muted); transition: 0.16s;
+    }
+    .stab:hover { color: var(--ink); }
+    .stab.active { background: var(--card); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+    .cat-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cpill {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); font-size: 12.5px; font-weight: 600; color: var(--muted); transition: 0.14s;
+    }
+    .cpill:hover { color: var(--ink); border-color: #c9c0b1; }
+    .cpill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* =====================================================
+       VIEW 1: ONE-BY-ONE MINIMAL REVIEW CARD
+       ===================================================== */
+    .progress-row {
+      max-width: 880px; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .pbar { flex: 1; height: 4px; border-radius: 99px; background: var(--border); overflow: hidden; max-width: 260px; }
+    .pbar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.3s ease; }
+    .link-btn {
+      background: none; border: none; font-size: 12.5px; font-weight: 600; color: var(--muted);
+      padding: 3px 8px; border-radius: 8px;
+    }
+    .link-btn:hover { color: var(--ink); background: var(--soft); }
+    .link-btn:disabled { opacity: 0.35; cursor: default; }
+
+    .review-card {
+      max-width: 880px; margin: 0 auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 26px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1.02fr 0.98fr; overflow: hidden;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      min-height: 530px;
+    }
+    .review-card.slide-left { transform: translateX(-38px) rotate(-1deg); opacity: 0; }
+    .review-card.slide-right { transform: translateX(38px) rotate(1deg); opacity: 0; }
+    @media (max-width: 780px) { .review-card { grid-template-columns: 1fr; min-height: auto; } }
+
+    .rc-photo {
+      position: relative; background: #ece7df; aspect-ratio: 3 / 3.85; overflow: hidden;
+    }
+    .rc-photo img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      display: block; transition: opacity 0.25s ease;
+    }
+    .rc-tag-top {
+      position: absolute; top: 16px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .glass-pill {
+      font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px);
+      color: var(--ink); box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .glass-pill.trend { background: rgba(15, 118, 110, 0.92); color: #fff; }
+
+    .rc-photo-bottom {
+      position: absolute; left: 16px; right: 16px; bottom: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .tryon-float {
+      padding: 10px 20px; border-radius: 999px; border: none;
+      background: rgba(23, 25, 28, 0.88); backdrop-filter: blur(10px);
+      color: #fff; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22); transition: 0.16s;
+    }
+    .tryon-float:hover { background: var(--accent); transform: translateY(-1px); }
+    .flip-seg {
+      display: inline-flex; padding: 3px; border-radius: 999px;
+      background: rgba(23, 25, 28, 0.82); backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+    .flip-seg button {
+      border: none; background: transparent; color: rgba(255,255,255,0.75);
+      font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+    }
+    .flip-seg button.on { background: #fff; color: var(--ink); }
+
+    .photo-loading {
+      position: absolute; inset: 0; background: rgba(248, 246, 242, 0.82); backdrop-filter: blur(6px);
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      text-align: center; padding: 24px;
+    }
+    .photo-loading.show { display: flex; }
+    .ring {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 3px solid var(--border); border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .rc-info {
+      padding: 32px 32px 26px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    @media (max-width: 780px) { .rc-info { padding: 22px 20px; } }
+    .rc-kicker {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--accent);
+    }
+    .rc-title {
+      font-family: var(--serif); font-size: 25px; font-weight: 700;
+      line-height: 1.22; letter-spacing: -0.015em; color: var(--ink);
+    }
+    .rc-price-row {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      font-size: 14px; color: var(--muted);
+    }
+    .rc-price { font-size: 21px; font-weight: 700; color: var(--ink); }
+    .rc-match {
+      font-size: 12px; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); padding: 3px 10px; border-radius: 999px;
+    }
+    .rc-why {
+      font-size: 15px; color: #374151; line-height: 1.56;
+      padding: 14px 16px; border-radius: 14px; background: var(--bg);
+    }
+    .rc-colors { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+    .rc-colors i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.16); }
+
+    /* Optional collapsed disclosure */
+    details.more-det { font-size: 13px; color: var(--muted); }
+    details.more-det summary { cursor: pointer; font-weight: 600; color: #4b5563; list-style: none; display: inline-flex; align-items: center; gap: 5px; }
+    details.more-det summary::-webkit-details-marker { display: none; }
+    details.more-det .det-body { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; line-height: 1.5; }
+    .mini-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-link {
+      font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      background: var(--soft); color: var(--ink); transition: 0.13s;
+    }
+    .mini-link:hover { background: var(--border); }
+
+    /* Primary Shop Row */
+    .shop-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+    .shop-primary {
+      flex: 1; text-align: center; padding: 11px 16px; border-radius: 12px;
+      background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.15s;
+    }
+    .shop-primary:hover { background: #2c3138; }
+    .shop-sec {
+      padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink); font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px; transition: 0.15s;
+    }
+    .shop-sec:hover { border-color: var(--ink); }
+
+    /* 3 Tactile Decision Buttons */
+    .decide-row {
+      display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 10px;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .dec-btn {
+      padding: 13px 12px; border-radius: 14px; border: 1.5px solid var(--border);
+      background: var(--card); font-size: 13.5px; font-weight: 700; color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.15s;
+    }
+    .dec-btn.skip:hover { background: #f3f4f6; border-color: #9ca3af; }
+    .dec-btn.save:hover, .dec-btn.save.active { background: var(--save-soft); border-color: var(--save); color: var(--save); }
+    .dec-btn.love { border-color: #f4b6c4; color: var(--love); background: #fff9fa; }
+    .dec-btn.love:hover, .dec-btn.love.active { background: var(--love); border-color: var(--love); color: #fff; }
+
+    /* Up-Next Minimal Ribbon */
+    .upnext-wrap { max-width: 880px; margin: 18px auto 0; }
+    .upnext-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .upnext-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .un-tile {
+      flex: 0 0 88px; cursor: pointer; opacity: 0.68; transition: 0.15s;
+    }
+    .un-tile:hover, .un-tile.active { opacity: 1; transform: translateY(-2px); }
+    .un-tile img {
+      width: 88px; height: 110px; object-fit: cover; border-radius: 13px;
+      border: 2px solid transparent; display: block; box-shadow: var(--shadow-sm);
+    }
+    .un-tile.active img { border-color: var(--accent); }
+    .un-tile span { display: block; font-size: 11px; color: var(--ink); font-weight: 600; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .un-tile small { display: block; font-size: 10.5px; color: var(--muted); }
+
+    /* =====================================================
+       VIEW 2: TODAY'S CURATED TRIO
+       ===================================================== */
+    .trio-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .trio-head h2 { font-family: var(--serif); font-size: 23px; }
+    .trio-head p { font-size: 13.5px; color: var(--muted); }
+    .trio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 820px) { .trio-grid { grid-template-columns: 1fr; } }
+    .tcard {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .tcard:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .tcard .tp { position: relative; aspect-ratio: 3 / 3.6; cursor: pointer; overflow: hidden; background: #ece7df; }
+    .tcard .tp img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .tcard .tb { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .tcard .tslot { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+    .tcard .ttitle { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.28; }
+    .tcard .tsub { font-size: 12.5px; color: var(--muted); }
+    .tcard .tact { margin-top: auto; padding-top: 12px; display: flex; gap: 8px; }
+
+    /* =====================================================
+       VIEW 3: MINIMAL BROWSE FEED
+       ===================================================== */
+    .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 18px; }
+    .fcard { cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+    .fcard .fp {
+      position: relative; aspect-ratio: 3 / 3.85; border-radius: 18px; overflow: hidden;
+      background: #ece7df; box-shadow: var(--shadow-sm);
+    }
+    .fcard .fp img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.3s; display: block; }
+    .fcard:hover .fp img { transform: scale(1.04); }
+    .heart-fab {
+      position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+      border: none; background: rgba(255,255,255,0.9); backdrop-filter: blur(6px);
+      font-size: 15px; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .heart-fab.on { background: var(--love); color: #fff; }
+    .fcard .ft { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+    .fcard .fm { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; }
+
+    /* =====================================================
+       VIEW 4: SAVED BAG / PACKING LIST
+       ===================================================== */
+    .bag-summary {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+    }
+    .bag-list { display: flex; flex-direction: column; gap: 10px; }
+    .bag-row {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .bag-row img { width: 64px; height: 80px; border-radius: 11px; object-fit: cover; object-position: top; cursor: pointer; }
+    .bag-row .br-info { flex: 1; min-width: 180px; }
+    .bag-row .br-info b { font-size: 14.5px; display: block; }
+    .bag-row .br-info span { font-size: 12.5px; color: var(--muted); }
+
+    /* Clean Simple Trip Sheet Modal */
+    .sheet-bg {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(23, 25, 28, 0.42); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .sheet-bg.open { display: flex; }
+    .sheet {
+      background: var(--card); border-radius: 24px; width: 100%; max-width: 460px;
+      padding: 26px; box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+      display: flex; flex-direction: column; gap: 15px;
+    }
+    .sheet h3 { font-family: var(--serif); font-size: 22px; }
+    .sheet p.sub { font-size: 13px; color: var(--muted); margin-top: -8px; }
+    .fld { display: flex; flex-direction: column; gap: 5px; }
+    .fld label { font-size: 12px; font-weight: 600; color: #374151; }
+    .fld select, .fld input {
+      padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 14px; font-family: inherit; color: var(--ink); outline: none;
+    }
+    .fld select:focus, .fld input:focus { border-color: var(--accent); background: #fff; }
+    .vibe-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .vchip {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 12.5px; font-weight: 600; color: #374151;
+    }
+    .vchip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Subtle Toast */
+    #toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 120;
+      padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--ink); color: #fff; box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+      display: none; white-space: nowrap;
+    }
+    #toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a class="wordmark" href="/for-you"><i>A</i> AuraRec</a>
+      <nav class="nav-subtle">
+        <a href="/for-you" class="active">For You</a>
+        <a href="/lookbook">Full Lookbook</a>
+        <a href="/">Dev Studio</a>
+      </nav>
+    </div>
+
+    <div class="pop-wrap">
+      <button class="loc-trigger" id="locBtn" onclick="togglePop('locPop')">
+        <span id="locIcon">📍</span>
+        <span id="locCity">Loading…</span>
+        <span class="temp" id="locTemp"></span>
+        <span style="font-size:10px;color:var(--muted);">▾</span>
+      </button>
+      <div class="popover" id="locPop">
+        <div class="pop-lbl">Your Places &amp; Trips</div>
+        <div id="locList"></div>
+        <div class="pop-div"></div>
+        <button class="pop-item" onclick="closePops();openTripSheet(false)">
+          <span style="font-size:18px;">✈️</span>
+          <span><span class="pi-t">Going somewhere?</span><span class="pi-s">Add a future trip to update picks</span></span>
+        </button>
+        <button class="pop-item" onclick="closePops();openTripSheet(true)">
+          <span style="font-size:18px;">📍</span>
+          <span><span class="pi-t">Change home city</span><span class="pi-s">Refresh everyday picks</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hdr-right">
+      <button class="bag-btn" onclick="setMode('saved')">
+        ❤️ Saved <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <div class="pop-wrap">
+        <button class="user-trigger" onclick="togglePop('userPop')">
+          <img id="hdrAvatar" src="" alt="" />
+          <span id="hdrName">…</span>
+          <span style="font-size:10px;color:var(--muted);">▾</span>
+        </button>
+        <div class="popover right" id="userPop">
+          <div class="pop-lbl">Switch Persona</div>
+          <div id="userList"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Minimal Persona Header -->
+    <section class="persona-strip">
+      <div class="persona-left">
+        <div class="persona-avatar" onclick="document.getElementById('avatarFile').click()" title="Tap to update your photo for Try-On">
+          <img id="pAvatar" src="" alt="Your photo" />
+        </div>
+        <input type="file" id="avatarFile" accept="image/*" style="display:none;" onchange="uploadMyPhoto(event)" />
+        <div class="greeting">
+          <h1 id="pGreeting">Welcome back</h1>
+          <p id="pSummary">Loading your curated picks…</p>
+        </div>
+      </div>
+      <div class="persona-right">
+        <div class="dots-palette" id="pPalette"></div>
+        <div class="soft-tags" id="pTags"></div>
+      </div>
+    </section>
+
+    <!-- Calm Mode & Category Controls -->
+    <div class="mode-bar">
+      <div class="seg-tabs">
+        <button class="stab active" data-mode="review" onclick="setMode('review')">Review Picks</button>
+        <button class="stab" data-mode="plan" onclick="setMode('plan')">Today's Plan</button>
+        <button class="stab" data-mode="browse" onclick="setMode('browse')">Browse All</button>
+        <button class="stab" data-mode="saved" onclick="setMode('saved')">Saved (<span id="stabSaved">0</span>)</button>
+      </div>
+      <div class="cat-pills" id="catPills">
+        <button class="cpill active" data-cat="" onclick="setCat('')">All</button>
+        <button class="cpill" data-cat="dress" onclick="setCat('dress')">Wear</button>
+        <button class="cpill" data-cat="food" onclick="setCat('food')">Eat</button>
+        <button class="cpill" data-cat="activity" onclick="setCat('activity')">Go</button>
+      </div>
+    </div>
+
+    <!-- MODE 1: ONE-BY-ONE MINIMAL REVIEW -->
+    <section class="panel active" id="panel-review">
+      <div class="progress-row">
+        <div style="display:flex;align-items:center;gap:10px;flex:1;">
+          <span id="progText">Pick 1 of 100</span>
+          <div class="pbar"><i id="progFill" style="width:2%;"></i></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="link-btn" id="btnUndo" onclick="undoReview()" disabled>↩ Undo</button>
+          <button class="link-btn" onclick="stepCard(-1)">‹ Prev</button>
+          <button class="link-btn" onclick="stepCard(1)">Next ›</button>
+        </div>
+      </div>
+
+      <div class="review-card" id="reviewCard">
+        <div class="rc-photo">
+          <img id="rcImg" src="" alt="" />
+          <div class="rc-tag-top">
+            <span class="glass-pill" id="rcDomPill">Wear</span>
+            <span class="glass-pill trend" id="rcTrendPill" style="display:none;">Trending locally</span>
+          </div>
+          <div class="rc-photo-bottom" id="rcPhotoBottom"></div>
+          <div class="photo-loading" id="rcPhotoLoading">
+            <div class="ring"></div>
+            <div style="font-weight:700;font-size:14px;">Trying this on you…</div>
+            <div style="font-size:12px;color:var(--muted);">Just a few seconds</div>
+          </div>
+        </div>
+
+        <div class="rc-info">
+          <div class="rc-kicker" id="rcKicker"></div>
+          <h2 class="rc-title" id="rcTitle"></h2>
+          <div class="rc-price-row">
+            <span class="rc-price" id="rcPrice"></span>
+            <span id="rcRating"></span>
+            <span class="rc-match" id="rcMatch"></span>
+          </div>
+          <div class="rc-why" id="rcWhy"></div>
+          <div class="rc-colors" id="rcColors"></div>
+
+          <details class="more-det" id="rcMore">
+            <summary>More details &amp; stores ▾</summary>
+            <div class="det-body">
+              <div id="rcDesc"></div>
+              <div class="mini-links" id="rcAllLinks"></div>
+              <div style="display:flex;gap:8px;padding-top:4px;">
+                <button class="link-btn" style="background:var(--soft);color:var(--ink);" onclick="tryOnCurrent('studio', true)">📸 Try in clean studio</button>
+                <button class="link-btn" style="background:var(--soft);color:var(--ink);" onclick="document.getElementById('avatarFile').click()">📷 Use another photo</button>
+              </div>
+            </div>
+          </details>
+
+          <div class="shop-row" id="rcShopRow"></div>
+
+          <div class="decide-row">
+            <button class="dec-btn skip" id="btnSkip" onclick="decide('dismiss')">✕ Skip</button>
+            <button class="dec-btn save" id="btnSave" onclick="decide('save')">🔖 Save</button>
+            <button class="dec-btn love" id="btnLove" onclick="decide('like')">❤️ Love</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="upnext-wrap">
+        <div class="upnext-head">
+          <span>Up next for you</span>
+          <span>Keys: ← Skip · → Love · S Save · Space Try On</span>
+        </div>
+        <div class="upnext-strip" id="upnextStrip"></div>
+      </div>
+    </section>
+
+    <!-- MODE 2: TODAY'S CURATED TRIO -->
+    <section class="panel" id="panel-plan">
+      <div class="trio-head">
+        <div>
+          <h2 id="trioTitle">Your curated plan</h2>
+          <p id="trioSub">One effortless outfit, dining spot, and local idea picked together.</p>
+        </div>
+        <button class="cpill" onclick="state.trioOffset++;renderTrio();">↻ Show another combo</button>
+      </div>
+      <div class="trio-grid" id="trioGrid"></div>
+    </section>
+
+    <!-- MODE 3: MINIMAL BROWSE ALL -->
+    <section class="panel" id="panel-browse">
+      <div class="feed-grid" id="feedGrid"></div>
+      <div style="text-align:center;margin-top:26px;" id="feedMore"></div>
+    </section>
+
+    <!-- MODE 4: SAVED BAG / PACKING LIST -->
+    <section class="panel" id="panel-saved">
+      <div class="bag-summary">
+        <div>
+          <h2 style="font-family:var(--serif);font-size:21px;" id="bagTitle">Your Saved Picks</h2>
+          <p style="font-size:13px;color:var(--muted);" id="bagSub">Items you loved or saved are kept here for easy shopping &amp; packing.</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:22px;font-weight:700;" id="bagTotal">$0</div>
+          <div style="font-size:11.5px;color:var(--muted);">Estimated wardrobe total</div>
+        </div>
+      </div>
+      <div class="bag-list" id="bagList"></div>
+    </section>
+  </main>
+
+  <!-- Minimal "Going Somewhere?" Trip Sheet -->
+  <div class="sheet-bg" id="tripSheet" onclick="if(event.target===this) closeTripSheet()">
+    <div class="sheet">
+      <h3 id="tsTitle">Going somewhere?</h3>
+      <p class="sub" id="tsSub">Tell us the city and date — we'll refresh your personal picks for the weather.</p>
+      <div class="fld">
+        <label>Destination</label>
+        <select id="tsCity"></select>
+      </div>
+      <div class="fld" id="tsDateWrap">
+        <label>Arrival date</label>
+        <input type="date" id="tsDate" value="2027-05-14" />
+      </div>
+      <div class="fld">
+        <label>Main vibe</label>
+        <div class="vibe-chips" id="tsVibes">
+          <button type="button" class="vchip on" data-v="smart-casual dinner" onclick="pickVibe(this)">Dinner</button>
+          <button type="button" class="vchip" data-v="beach &amp; resort" onclick="pickVibe(this)">Beach</button>
+          <button type="button" class="vchip" data-v="conference" onclick="pickVibe(this)">Work</button>
+          <button type="button" class="vchip" data-v="wedding" onclick="pickVibe(this)">Wedding</button>
+          <button type="button" class="vchip" data-v="gallery walk" onclick="pickVibe(this)">Culture</button>
+          <button type="button" class="vchip" data-v="weekend brunch" onclick="pickVibe(this)">Weekend</button>
+          <button type="button" class="vchip" data-v="casual" onclick="pickVibe(this)">Casual</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px;">
+        <button class="shop-sec" onclick="closeTripSheet()">Cancel</button>
+        <button class="shop-primary" style="flex:0 0 auto;padding:11px 22px;" id="tsSubmit" onclick="saveTrip()">Update My Picks</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const SWATCH = {
+      emerald:'#059669','forest green':'#065f46',terracotta:'#c2410c',rust:'#9a3412',
+      camel:'#b45309',espresso:'#451a03','warm ivory':'#f2ebe0',ivory:'#f4efe6',
+      cream:'#ede3d0',olive:'#4d7c0f',navy:'#1e3a8a',burgundy:'#881337',
+      'warm gold':'#d97706',cobalt:'#1d4ed8',sapphire:'#1e40af','slate blue':'#475569',
+      charcoal:'#374151',coral:'#ea580c','crisp white':'#f8fafc',sage:'#5f7d65',
+      teal:'#0d9488',turquoise:'#06b6d4',plum:'#6b21a8',crimson:'#be123c',
+      ruby:'#9f1239',pewter:'#64748b',mustard:'#ca8a04',amber:'#d97706',
+    };
+
+    const state = {
+      profiles: [],
+      destinations: [],
+      userId: 'aarav-sharma',
+      contextKey: 'home',
+      profile: null,
+      plan: null,
+      allItems: [],
+      cat: '',
+      mode: 'review',
+      idx: 0,
+      showTryon: false,
+      history: [],
+      trioOffset: 0,
+      feedLimit: 18,
+      tripIsHome: false,
+      tripVibe: 'smart-casual dinner',
+    };
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    let tt = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(tt);
+      tt = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+    function togglePop(id) {
+      const el = document.getElementById(id);
+      const was = el.classList.contains('open');
+      closePops();
+      if (!was) el.classList.add('open');
+    }
+    function closePops() { document.querySelectorAll('.popover').forEach(p => p.classList.remove('open')); }
+    document.addEventListener('click', (e) => { if (!e.target.closest('.pop-wrap')) closePops(); });
+
+    async function api(url, opts = {}) {
+      const r = await fetch(url, opts);
+      if (!r.ok) throw new Error((await r.text()).slice(0, 140));
+      return r.json();
+    }
+
+    function filtered() {
+      const base = state.cat ? state.allItems.filter(i => i.domain === state.cat) : state.allItems;
+      return base;
+    }
+
+    function savedItems() {
+      return state.allItems.filter(i => i.last_feedback === 'like' || i.last_feedback === 'save');
+    }
+
+    function shortCity(c) { return (c || '').split(',')[0].trim(); }
+    function domWord(d) { return d === 'dress' ? 'Wear' : (d === 'food' ? 'Eat' : 'Go'); }
+    function friendlyWhy(it) {
+      // Soften any trailing data phrasing into one concise friendly sentence
+      const raw = (it.ai_rationale || it.subtitle || '').split(';');
+      return raw.slice(0, 2).join(' — ').replace(/\.+$/, '') + '.';
+    }
+
+    async function init() {
+      const d = await api('/api/v1/lookbook/profiles');
+      state.profiles = d.profiles || [];
+      state.destinations = d.destinations || [];
+      document.getElementById('tsCity').innerHTML = state.destinations
+        .map(x => `<option value="${esc(x.city)}">${esc(x.city)}</option>`).join('');
+      const first = state.profiles.find(p => p.user_id === 'aarav-sharma') || state.profiles[0];
+      if (!first) return;
+      state.userId = first.user_id;
+      // Default to home context on fresh entry for a clean start
+      state.contextKey = 'home';
+      renderUserList();
+      await loadData();
+    }
+
+    function renderUserList() {
+      document.getElementById('userList').innerHTML = state.profiles.map(p => `
+        <button class="pop-item ${p.user_id===state.userId?'active':''}" onclick="switchUser('${esc(p.user_id)}')">
+          <img src="${esc(p.avatar_url)}" alt="" />
+          <span><span class="pi-t">${esc(p.display_name)}</span><span class="pi-s">${esc(p.color_season)} · ${esc(shortCity(p.home_city))}</span></span>
+        </button>`).join('');
+    }
+
+    async function switchUser(uid) {
+      closePops();
+      state.userId = uid;
+      state.contextKey = 'home';
+      state.idx = 0; state.history = []; state.trioOffset = 0; state.showTryon = false;
+      renderUserList();
+      await loadData();
+    }
+
+    async function switchLoc(ctx) {
+      closePops();
+      state.contextKey = ctx;
+      state.idx = 0; state.history = []; state.trioOffset = 0; state.showTryon = false;
+      await loadData();
+      api(`/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/contexts/${encodeURIComponent(ctx)}/activate`, {method:'POST'}).catch(()=>{});
+    }
+
+    async function loadData() {
+      const d = await api(`/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/recommendations?context_key=${encodeURIComponent(state.contextKey)}&style_fit_only=true&limit=100`);
+      state.profile = d.profile;
+      state.plan = d.active_plan;
+      // Put a try-on-ready outfit first if in default 'All' so the first card feels immediately magical!
+      const raw = d.items || [];
+      const firstTryonIdx = raw.findIndex(x => x.domain === 'dress' && x.has_cached_tryon && x.rank_position <= 12);
+      if (firstTryonIdx > 0) {
+        const [hero] = raw.splice(firstTryonIdx, 1);
+        raw.unshift(hero);
+      }
+      state.allItems = raw;
+      state.idx = 0;
+      state.showTryon = false;
+      renderPersona();
+      renderActive();
+    }
+
+    function renderPersona() {
+      const p = state.profile, pl = state.plan;
+      const firstName = (p.display_name || 'there').split(' ')[0];
+      const hr = new Date().getHours();
+      const hello = hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening');
+
+      document.getElementById('hdrAvatar').src = p.avatar_url;
+      document.getElementById('hdrName').textContent = firstName;
+      document.getElementById('pAvatar').src = p.avatar_url;
+      document.getElementById('pGreeting').textContent = `${hello}, ${firstName}`;
+
+      const tempStr = pl?.temperature_f != null ? `${Math.round(pl.temperature_f)}°F` : '';
+      const tripNote = pl && !pl.is_home && pl.travel_start_date
+        ? `your upcoming <b>${esc(shortCity(pl.city))}</b> trip (${esc(pl.travel_start_date.slice(5))})`
+        : `a ${esc(pl?.climate_band || 'mild')} <b>${esc(tempStr)}</b> day in <b>${esc(shortCity(pl?.city || p.home_city))}</b>`;
+      document.getElementById('pSummary').innerHTML = `Your personalized picks for ${tripNote}.`;
+
+      document.getElementById('locIcon').textContent = pl?.is_home ? '📍' : '✈️';
+      document.getElementById('locCity').textContent = shortCity(pl?.city || p.home_city);
+      document.getElementById('locTemp').textContent = tempStr ? `· ${tempStr}` : '';
+
+      document.getElementById('locList').innerHTML = (p.travel_plans || []).map(x => `
+        <button class="pop-item ${pl && x.context_key===pl.context_key?'active':''}" onclick="switchLoc('${esc(x.context_key)}')">
+          <span style="font-size:17px;">${x.is_home ? '🏠' : '✈️'}</span>
+          <span>
+            <span class="pi-t">${esc(x.city)}</span>
+            <span class="pi-s">${x.temperature_f!=null?Math.round(x.temperature_f)+'°F ':''}${esc(x.climate_band)}${x.travel_start_date?' · '+esc(x.travel_start_date.slice(5)):''}</span>
+          </span>
+        </button>`).join('');
+
+      document.getElementById('pPalette').innerHTML =
+        `<span>${esc(p.color_season)}</span>` +
+        (p.recommended_colors || []).slice(0, 6).map(c =>
+          `<span class="pdot" title="${esc(c)}" style="background:${SWATCH[c.toLowerCase()]||'#0f766e'};"></span>`
+        ).join('');
+
+      const pills = [p.classified_style, (p.favorite_cuisines||[]).slice(0,2).join(' & '), (p.dietary_tags||[])[0]].filter(Boolean);
+      document.getElementById('pTags').innerHTML = pills.map(t => `<span class="stag">${esc(t)}</span>`).join('');
+      updateBagCount();
+    }
+
+    function updateBagCount() {
+      const n = savedItems().length;
+      document.getElementById('bagCount').textContent = n;
+      document.getElementById('stabSaved').textContent = n;
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      document.querySelectorAll('.stab').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + m));
+      document.getElementById('catPills').style.visibility = (m === 'review' || m === 'browse') ? 'visible' : 'hidden';
+      renderActive();
+    }
+    function setCat(c) {
+      state.cat = c;
+      state.idx = 0; state.showTryon = false; state.feedLimit = 18;
+      document.querySelectorAll('.cpill[data-cat]').forEach(b => b.classList.toggle('active', b.dataset.cat === c));
+      renderActive();
+    }
+    function renderActive() {
+      if (state.mode === 'review') renderReview();
+      else if (state.mode === 'plan') renderTrio();
+      else if (state.mode === 'browse') renderFeed();
+      else renderSaved();
+    }
+
+    /* ---- MODE 1: MINIMAL REVIEW ---- */
+    function renderReview() {
+      const list = filtered();
+      if (!list.length) return;
+      if (state.idx >= list.length) state.idx = 0;
+      if (state.idx < 0) state.idx = list.length - 1;
+      const it = list[state.idx];
+
+      document.getElementById('progText').textContent = `Pick ${state.idx + 1} of ${list.length}`;
+      document.getElementById('progFill').style.width = `${Math.max(3, ((state.idx + 1) / list.length) * 100)}%`;
+      document.getElementById('btnUndo').disabled = state.history.length === 0;
+
+      const showingOnMe = state.showTryon && it.has_cached_tryon && it.cached_tryon_url;
+      document.getElementById('rcImg').src = showingOnMe ? it.cached_tryon_url : it.image_url;
+      document.getElementById('rcImg').alt = it.title;
+      document.getElementById('rcDomPill').textContent = `${domWord(it.domain)} · ${it.category}`;
+
+      const tr = document.getElementById('rcTrendPill');
+      if (it.iceberg_trend_lift_pct != null && it.iceberg_trend_lift_pct >= 25) {
+        tr.textContent = `Trending in ${shortCity(state.plan?.city)}`;
+        tr.style.display = 'inline-block';
+      } else {
+        tr.style.display = 'none';
+      }
+
+      const pb = document.getElementById('rcPhotoBottom');
+      if (it.has_cached_tryon) {
+        pb.innerHTML = `
+          <div class="flip-seg">
+            <button class="${!showingOnMe?'on':''}" onclick="setOnMe(false)">Item Photo</button>
+            <button class="${showingOnMe?'on':''}" onclick="setOnMe(true)">✨ On Me</button>
+          </div>`;
+      } else {
+        pb.innerHTML = `
+          <button class="tryon-float" onclick="tryOnCurrent('destination', false)">
+            ✨ ${it.domain === 'dress' ? 'See How It Looks On Me' : 'Preview Me Here'}
+          </button>`;
+      }
+
+      const kicker = it.domain === 'dress'
+        ? it.brand
+        : (it.is_local_venue && it.distance_km != null && it.distance_km < 120
+            ? `${it.neighborhood || it.item_city} · ${it.distance_km.toFixed(1)} km away`
+            : (it.item_city || it.brand));
+      document.getElementById('rcKicker').textContent = kicker;
+      document.getElementById('rcTitle').textContent = it.title;
+      document.getElementById('rcPrice').textContent = it.price_usd != null ? `$${Math.round(it.price_usd)}` : it.price_tier;
+      document.getElementById('rcRating').textContent = `★ ${it.rating.toFixed(1)}`;
+      document.getElementById('rcMatch').textContent = `${it.score_pct}% for you`;
+      document.getElementById('rcWhy').textContent = friendlyWhy(it);
+
+      const colsEl = document.getElementById('rcColors');
+      if ((it.colors || []).length) {
+        colsEl.innerHTML = it.colors.slice(0,4).map(c =>
+          `<i style="background:${SWATCH[c.toLowerCase()]||it.image_accent};"></i><span>${esc(c)}</span>`
+        ).join(' ');
+      } else if ((it.dietary_tags || []).length) {
+        colsEl.innerHTML = it.dietary_tags.slice(0,3).map(t => `<span class="stag">${esc(t)}</span>`).join('');
+      } else {
+        colsEl.innerHTML = '';
+      }
+
+      document.getElementById('rcMore').open = false;
+      document.getElementById('rcDesc').textContent = it.description;
+      const links = it.purchase_links || [];
+      document.getElementById('rcAllLinks').innerHTML = links.map(lk => `
+        <a class="mini-link" href="${esc(lk.url)}" target="_blank" rel="noopener"
+           onclick="logClick('${esc(it.item_id)}','${esc(it.domain)}','${esc(lk.retailer)}','${esc(lk.url)}')">
+          ${esc(lk.retailer)} ↗
+        </a>`).join('');
+
+      const l0 = links[0], l1 = links[1];
+      const primaryLbl = it.domain === 'dress' ? 'Shop Online' : (it.domain === 'food' ? 'Reserve a Table' : 'Book Experience');
+      document.getElementById('rcShopRow').innerHTML = `
+        ${l0 ? `<a class="shop-primary" href="${esc(l0.url)}" target="_blank" rel="noopener" onclick="logClick('${esc(it.item_id)}','${esc(it.domain)}','${esc(l0.retailer)}','${esc(l0.url)}')">${primaryLbl} ↗</a>` : ''}
+        ${l1 ? `<a class="shop-sec" href="${esc(l1.url)}" target="_blank" rel="noopener" onclick="logClick('${esc(it.item_id)}','${esc(it.domain)}','${esc(l1.retailer)}','${esc(l1.url)}')">${esc(l1.retailer)} ↗</a>` : ''}
+      `;
+
+      document.getElementById('btnSave').classList.toggle('active', it.last_feedback === 'save');
+      document.getElementById('btnLove').classList.toggle('active', it.last_feedback === 'like');
+
+      // Up-next ribbon (current + next 8)
+      const ribbon = [];
+      for (let k = 0; k < Math.min(9, list.length); k++) {
+        const j = (state.idx + k) % list.length;
+        ribbon.push({ j, item: list[j] });
+      }
+      document.getElementById('upnextStrip').innerHTML = ribbon.map(x => `
+        <div class="un-tile ${x.j===state.idx?'active':''}" onclick="jumpTo(${x.j})">
+          <img src="${esc(x.item.image_url)}" alt="" />
+          <span>${esc(x.item.title.split('—')[0].split(' ').slice(0,2).join(' '))}</span>
+          <small>${x.item.price_usd!=null?'$'+Math.round(x.item.price_usd):''}${x.item.has_cached_tryon?' · ✨':''}</small>
+        </div>`).join('');
+    }
+
+    function setOnMe(on) {
+      state.showTryon = on;
+      renderReview();
+    }
+    function jumpTo(j, autoOnMe = false) {
+      state.idx = j;
+      state.showTryon = autoOnMe;
+      renderReview();
+    }
+    function stepCard(delta) {
+      state.idx += delta;
+      state.showTryon = false;
+      renderReview();
+    }
+
+    async function tryOnCurrent(backdrop = 'destination', force = false) {
+      const it = filtered()[state.idx];
+      if (!it) return;
+      if (it.has_cached_tryon && !force) {
+        state.showTryon = true;
+        renderReview();
+        return;
+      }
+      const ld = document.getElementById('rcPhotoLoading');
+      ld.classList.add('show');
+      try {
+        const res = await api('/api/v1/lookbook/try-on', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            user_id: state.userId, item_id: it.item_id,
+            context_key: state.contextKey, backdrop, force_regenerate: force,
+          }),
+        });
+        it.has_cached_tryon = true;
+        it.cached_tryon_url = res.image_url + (force ? '?t=' + Date.now() : '');
+        state.showTryon = true;
+        renderReview();
+        toast(res.cached ? 'Loaded your saved try-on' : 'Try-on ready & saved!');
+      } catch (e) {
+        toast('Could not generate try-on right now');
+      } finally {
+        ld.classList.remove('show');
+      }
+    }
+
+    function decide(evType) {
+      const list = filtered();
+      const it = list[state.idx];
+      if (!it) return;
+      state.history.push({ idx: state.idx, itemId: it.item_id, prev: it.last_feedback });
+      it.last_feedback = evType;
+      updateBagCount();
+
+      // Quietly save to AlloyDB in background (never blocks card swipe!)
+      fetch('/api/v1/feedback', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          user_id: state.userId, item_id: it.item_id, event_type: evType,
+          comment: evType === 'like' ? 'Loved in For You review' : (evType === 'save' ? 'Saved for later' : 'Skipped'),
+        }),
+      }).catch(()=>{});
+
+      const card = document.getElementById('reviewCard');
+      card.classList.add(evType === 'dismiss' ? 'slide-left' : 'slide-right');
+      toast(evType === 'like' ? '❤️ Added to Saved' : (evType === 'save' ? '🔖 Saved for later' : 'Skipped — on to the next'));
+      setTimeout(() => {
+        state.idx = (state.idx + 1) % list.length;
+        state.showTryon = false;
+        card.classList.remove('slide-left', 'slide-right');
+        renderReview();
+      }, 210);
+    }
+
+    function undoReview() {
+      const last = state.history.pop();
+      if (!last) return;
+      const it = state.allItems.find(x => x.item_id === last.itemId);
+      if (it) it.last_feedback = last.prev;
+      state.idx = last.idx;
+      state.showTryon = false;
+      updateBagCount();
+      renderReview();
+    }
+
+    function toggleHeart(itemId, ev) {
+      ev.stopPropagation();
+      const it = state.allItems.find(x => x.item_id === itemId);
+      if (!it) return;
+      const next = (it.last_feedback === 'like' || it.last_feedback === 'save') ? 'dismiss' : 'like';
+      it.last_feedback = next === 'like' ? 'like' : null;
+      updateBagCount();
+      fetch('/api/v1/feedback', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ user_id: state.userId, item_id: itemId, event_type: next }),
+      }).catch(()=>{});
+      renderActive();
+    }
+
+    function logClick(itemId, domain, retailer, url) {
+      fetch('/api/v1/lookbook/events', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          user_id: state.userId, context_key: state.contextKey, item_id: itemId,
+          event_type: domain === 'dress' ? 'purchase_link_click' : 'booking_link_click',
+          retailer_name: retailer, outbound_url: url,
+        }),
+        keepalive: true,
+      }).catch(()=>{});
+    }
+
+    /* ---- MODE 2: TODAY'S CURATED TRIO ---- */
+    function renderTrio() {
+      const dresses = state.allItems.filter(i => i.domain === 'dress');
+      const foods = state.allItems.filter(i => i.domain === 'food');
+      const acts = state.allItems.filter(i => i.domain === 'activity');
+      const o = state.trioOffset;
+      const slots = [
+        { slot: 'What to Wear', item: dresses[o % Math.max(1, dresses.length)], cta: 'Shop ↗' },
+        { slot: 'Where to Eat', item: foods[o % Math.max(1, foods.length)], cta: 'Reserve ↗' },
+        { slot: 'What to Do', item: acts[o % Math.max(1, acts.length)], cta: 'Book ↗' },
+      ].filter(s => s.item);
+
+      const city = shortCity(state.plan?.city || state.profile?.home_city);
+      document.getElementById('trioTitle').textContent = `A curated plan for ${city}`;
+      document.getElementById('trioSub').textContent =
+        `${state.plan?.occasion || 'Smart-casual'} · ${state.plan?.temperature_f!=null?Math.round(state.plan.temperature_f)+'°F ':''}${state.plan?.climate_band || ''}`;
+
+      document.getElementById('trioGrid').innerHTML = slots.map(s => {
+        const it = s.item;
+        const l0 = (it.purchase_links || [])[0];
+        const sub = it.domain === 'dress'
+          ? `${it.brand} · $${Math.round(it.price_usd||0)}`
+          : `${it.neighborhood || it.item_city}${it.distance_km!=null && it.is_local_venue?' · '+it.distance_km.toFixed(1)+' km':''} · $${Math.round(it.price_usd||0)}`;
+        const img = (it.has_cached_tryon && it.cached_tryon_url) ? it.cached_tryon_url : it.image_url;
+        return `
+          <div class="tcard">
+            <div class="tp" onclick="openInReview('${esc(it.item_id)}', true)">
+              <img src="${esc(img)}" alt="${esc(it.title)}" />
+              <span class="glass-pill" style="position:absolute;top:12px;left:12px;">${it.has_cached_tryon?'✨ On You':esc(s.slot)}</span>
+            </div>
+            <div class="tb">
+              <div class="tslot">${esc(s.slot)}</div>
+              <div class="ttitle">${esc(it.title)}</div>
+              <div class="tsub">${esc(sub)}</div>
+              <div class="tact">
+                <button class="shop-sec" style="flex:1;justify-content:center;padding:9px;" onclick="openInReview('${esc(it.item_id)}', true)">✨ Try On</button>
+                ${l0 ? `<a class="shop-primary" style="flex:1;padding:9px;" href="${esc(l0.url)}" target="_blank" rel="noopener" onclick="logClick('${esc(it.item_id)}','${esc(it.domain)}','${esc(l0.retailer)}','${esc(l0.url)}')">${s.cta}</a>` : ''}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openInReview(itemId, wantTryon = false) {
+      state.cat = '';
+      document.querySelectorAll('.cpill[data-cat]').forEach(b => b.classList.toggle('active', b.dataset.cat === ''));
+      const j = state.allItems.findIndex(x => x.item_id === itemId);
+      state.idx = j >= 0 ? j : 0;
+      const it = state.allItems[state.idx];
+      state.showTryon = Boolean(wantTryon && it?.has_cached_tryon);
+      setMode('review');
+      if (wantTryon && it && !it.has_cached_tryon) tryOnCurrent('destination', false);
+    }
+
+    /* ---- MODE 3: CLEAN BROWSE FEED ---- */
+    function renderFeed() {
+      const list = filtered();
+      const slice = list.slice(0, state.feedLimit);
+      document.getElementById('feedGrid').innerHTML = slice.map((it, i) => {
+        const liked = it.last_feedback === 'like' || it.last_feedback === 'save';
+        const meta = it.domain === 'dress' ? it.brand : (it.is_local_venue && it.distance_km!=null ? `${it.distance_km.toFixed(1)} km` : (it.item_city || ''));
+        return `
+          <div class="fcard" onclick="openInReview('${esc(it.item_id)}', false)">
+            <div class="fp">
+              <img src="${esc(it.image_url)}" alt="${esc(it.title)}" ${i>=12?'loading="lazy"':''} />
+              <button class="heart-fab ${liked?'on':''}" onclick="toggleHeart('${esc(it.item_id)}', event)">${liked?'♥':'♡'}</button>
+              ${it.has_cached_tryon?'<span class="glass-pill" style="position:absolute;bottom:10px;left:10px;font-size:10.5px;">✨ Try-on ready</span>':''}
+            </div>
+            <div class="ft">${esc(it.title)}</div>
+            <div class="fm"><span>${esc(meta)}</span><b style="color:var(--ink);">${it.price_usd!=null?'$'+Math.round(it.price_usd):''}</b></div>
+          </div>`;
+      }).join('');
+      document.getElementById('feedMore').innerHTML = list.length > state.feedLimit
+        ? `<button class="shop-sec" onclick="state.feedLimit+=24;renderFeed();">Show more (${list.length - state.feedLimit} left)</button>`
+        : '';
+    }
+
+    /* ---- MODE 4: SAVED BAG ---- */
+    function renderSaved() {
+      const items = savedItems();
+      const dressTotal = items.filter(i => i.domain === 'dress').reduce((a, b) => a + (b.price_usd || 0), 0);
+      document.getElementById('bagTitle').textContent = `Saved for ${shortCity(state.plan?.city || state.profile?.home_city)} (${items.length})`;
+      document.getElementById('bagTotal').textContent = `$${Math.round(dressTotal)}`;
+      const wrap = document.getElementById('bagList');
+      if (!items.length) {
+        wrap.innerHTML = `<div style="text-align:center;padding:56px 24px;color:var(--muted);background:var(--card);border-radius:20px;border:1px solid var(--border);">
+          <div style="font-size:28px;margin-bottom:8px;">🤍</div>
+          Nothing saved yet — tap <b>❤️ Love</b> or <b>🔖 Save</b> while reviewing picks!
+        </div>`;
+        return;
+      }
+      wrap.innerHTML = items.map(it => {
+        const l0 = (it.purchase_links || [])[0];
+        return `
+          <div class="bag-row">
+            <img src="${esc(it.cached_tryon_url || it.image_url)}" onclick="openInReview('${esc(it.item_id)}', true)" />
+            <div class="br-info">
+              <b>${esc(it.title)}</b>
+              <span>${domWord(it.domain)} · ${esc(it.brand)} · ${it.price_usd!=null?'$'+Math.round(it.price_usd):''}</span>
+            </div>
+            <button class="shop-sec" style="padding:8px 13px;font-size:12.5px;" onclick="openInReview('${esc(it.item_id)}', true)">✨ Try On</button>
+            ${l0 ? `<a class="shop-primary" style="flex:0 0 auto;padding:8px 15px;font-size:12.5px;" href="${esc(l0.url)}" target="_blank" rel="noopener" onclick="logClick('${esc(it.item_id)}','${esc(it.domain)}','${esc(l0.retailer)}','${esc(l0.url)}')">${esc(l0.label)} ↗</a>` : ''}
+            <button class="link-btn" onclick="toggleHeart('${esc(it.item_id)}', event)" title="Remove">✕</button>
+          </div>`;
+      }).join('');
+    }
+
+    /* ---- UPLOAD PHOTO ---- */
+    async function uploadMyPhoto(ev) {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      const fd = new FormData();
+      fd.append('photo', f);
+      toast('Updating your photo…');
+      try {
+        const r = await api(`/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/avatar`, {method:'POST', body:fd});
+        state.profile.avatar_url = r.avatar_url;
+        document.getElementById('pAvatar').src = r.avatar_url;
+        document.getElementById('hdrAvatar').src = r.avatar_url;
+        toast('Photo updated! Tap "See On Me" on any look.');
+      } catch { toast('Could not upload photo'); }
+      ev.target.value = '';
+    }
+
+    /* ---- SIMPLE TRIP SHEET ---- */
+    function openTripSheet(isHome) {
+      state.tripIsHome = isHome;
+      document.getElementById('tsTitle').textContent = isHome ? 'Change your home city' : 'Going somewhere?';
+      document.getElementById('tsSub').textContent = isHome
+        ? "We'll refresh your everyday wardrobe and local picks for this city."
+        : "Tell us where & when — we'll prepare your picks for that city's weather.";
+      document.getElementById('tsDateWrap').style.display = isHome ? 'none' : 'flex';
+      document.getElementById('tsCity').value = isHome ? (state.profile?.home_city || 'Austin, TX') : 'Paris, France';
+      document.getElementById('tripSheet').classList.add('open');
+    }
+    function closeTripSheet() { document.getElementById('tripSheet').classList.remove('open'); }
+    function pickVibe(btn) {
+      state.tripVibe = btn.dataset.v;
+      document.querySelectorAll('#tsVibes .vchip').forEach(b => b.classList.toggle('on', b === btn));
+    }
+    async function saveTrip() {
+      const city = document.getElementById('tsCity').value;
+      const dt = state.tripIsHome ? null : (document.getElementById('tsDate').value || null);
+      const btn = document.getElementById('tsSubmit');
+      btn.disabled = true; btn.textContent = 'Preparing your picks…';
+      try {
+        const res = await api(`/api/v1/lookbook/profiles/${encodeURIComponent(state.userId)}/travel-plans`, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ city, travel_start_date: dt, occasion: state.tripVibe, is_home: state.tripIsHome, activate: true }),
+        });
+        state.contextKey = res.context_key;
+        closeTripSheet();
+        await loadData();
+        toast(`Your ${shortCity(city)} picks are ready!`);
+      } catch { toast('Could not update location'); }
+      finally { btn.disabled = false; btn.textContent = 'Update My Picks'; }
+    }
+
+    /* ---- KEYBOARD SHORTCUTS FOR REVIEW ---- */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closePops(); closeTripSheet(); return; }
+      if (state.mode !== 'review' || document.getElementById('tripSheet').classList.contains('open')) return;
+      if (['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); decide('dismiss'); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); decide('like'); }
+      else if (e.key.toLowerCase() === 's') { e.preventDefault(); decide('save'); }
+      else if (e.key === ' ') { e.preventDefault(); tryOnCurrent('destination', false); }
+    });
+
+    init();
+  </script>
+</body>
+</html>
