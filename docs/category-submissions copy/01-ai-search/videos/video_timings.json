@@ -1,0 +1,281 @@
+{
+  "track": "01-ai-search",
+  "track_name": "Category 1 \u00b7 AI Search",
+  "master": {
+    "filename": "00_cat1_ai_search_full_silent.mp4",
+    "duration_s": 195.0,
+    "duration": "03:15",
+    "size_mb": 6.56,
+    "chapters": [
+      {
+        "filename": "01_aarav_search_in_action_silent.mp4",
+        "title": "Demo 1 \u2014 Aarav's Search Results in Action (/for-you & /lookbook)",
+        "start_s": 0.0,
+        "end_s": 62.0,
+        "start": "00:00",
+        "end": "01:02",
+        "duration": "01:02"
+      },
+      {
+        "filename": "02_photo_multimodal_search_silent.mp4",
+        "title": "Demo 2 \u2014 Multimodal Photo + Text + PostGIS GPS Search (/)",
+        "start_s": 62.0,
+        "end_s": 125.0,
+        "start": "01:02",
+        "end": "02:05",
+        "duration": "01:03"
+      },
+      {
+        "filename": "03_hybrid_scann_bm25_rrf_silent.mp4",
+        "title": "Demo 3 \u2014 Live Hybrid Search Bench (268.7 ms), Geo-Shift & APIs",
+        "start_s": 125.0,
+        "end_s": 195.0,
+        "start": "02:05",
+        "end": "03:15",
+        "duration": "01:10"
+      }
+    ]
+  },
+  "clips": [
+    {
+      "filename": "01_aarav_search_in_action_silent.mp4",
+      "title": "Demo 1 \u2014 Aarav's Search Results in Action (/for-you & /lookbook)",
+      "act": "Part 1 \u00b7 Everyday User Experience",
+      "duration_s": 62.0,
+      "duration": "01:02",
+      "size_mb": 1.74,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Meet Aarav: Instant Hybrid Search UX",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 6",
+          "caption": "Aarav (SF 47\u00b0F \u00b7 Warm Autumn \u00b7 nut-free): 3-way RRF search surfaces Cognac Suede \u2014 89% for you",
+          "route": "/for-you",
+          "start_s": 3.5,
+          "end_s": 13.5,
+          "start": "00:04",
+          "end": "00:14",
+          "dur_s": 10.0
+        },
+        {
+          "tag": "STEP 2 / 6",
+          "caption": "Cross-domain search in 1 SQL engine: Wear ($310) + Eat (Saffron Cypress 1.7 km) + Do (7.7 km)",
+          "route": "/for-you",
+          "start_s": 13.5,
+          "end_s": 24.0,
+          "start": "00:14",
+          "end": "00:24",
+          "dur_s": 10.5
+        },
+        {
+          "tag": "STEP 3 / 6",
+          "caption": "ScaNN inline filtering: browse Wear, Eat, or Go cleanly without leaving the photo wall",
+          "route": "/for-you",
+          "start_s": 24.0,
+          "end_s": 33.0,
+          "start": "00:24",
+          "end": "00:33",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 4 / 6",
+          "caption": "Full Lookbook: 100 pre-ranked search results read from AlloyDB in 29 ms DB + instant facets",
+          "route": "/lookbook",
+          "start_s": 33.0,
+          "end_s": 43.0,
+          "start": "00:33",
+          "end": "00:43",
+          "dur_s": 10.0
+        },
+        {
+          "tag": "STEP 5 / 6",
+          "caption": "Ranked List (#1\u2013#100, 45 ms DB): see exact PostGIS km (0.5 km, 1.7 km) + ScaNN cosine % per row",
+          "route": "/lookbook",
+          "start_s": 43.0,
+          "end_s": 53.0,
+          "start": "00:43",
+          "end": "00:53",
+          "dur_s": 10.0
+        },
+        {
+          "tag": "STEP 6 / 6",
+          "caption": "Going somewhere? Change city/GPS -> re-runs ScaNN + BM25 + PostGIS for your destination",
+          "route": "/for-you",
+          "start_s": 53.0,
+          "end_s": 62.0,
+          "start": "00:53",
+          "end": "01:02",
+          "dur_s": 9.0
+        }
+      ]
+    },
+    {
+      "filename": "02_photo_multimodal_search_silent.mp4",
+      "title": "Demo 2 \u2014 Multimodal Photo + Text + PostGIS GPS Search (/)",
+      "act": "Part 2 \u00b7 Live Photo & Geo Retrieval",
+      "duration_s": 63.0,
+      "duration": "01:03",
+      "size_mb": 2.16,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Photo + Text + GPS in One SQL Query",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 6",
+          "caption": "Live Search & SQL Studio connected directly to AlloyDB Express (PG 18.4, us-west1)",
+          "route": "/",
+          "start_s": 3.5,
+          "end_s": 11.5,
+          "start": "00:04",
+          "end": "00:12",
+          "dur_s": 8.0
+        },
+        {
+          "tag": "STEP 2 / 6",
+          "caption": "Upload raw fashion photo: SQL calls ai.image_embedding('gemini-embedding-2') -> 768d vector",
+          "route": "/",
+          "start_s": 11.5,
+          "end_s": 21.5,
+          "start": "00:12",
+          "end": "00:22",
+          "dur_s": 10.0
+        },
+        {
+          "tag": "STEP 3 / 6",
+          "caption": "Outfit hits blend Image + Text ScaNN cosine (59.9%) + BM25 (16.84) + ai.rank() rerank (7.5/10)",
+          "route": "/",
+          "start_s": 21.5,
+          "end_s": 32.5,
+          "start": "00:22",
+          "end": "00:32",
+          "dur_s": 11.0
+        },
+        {
+          "tag": "STEP 4 / 6",
+          "caption": "PostGIS exact km (1.51 km East Austin \u00b7 4.96 km Mueller) + 75.5% ScaNN + 16.55 BM25 + ai.rank 9.5",
+          "route": "/",
+          "start_s": 32.5,
+          "end_s": 44.0,
+          "start": "00:32",
+          "end": "00:44",
+          "dur_s": 11.5
+        },
+        {
+          "tag": "STEP 5 / 6",
+          "caption": "Real PostgreSQL EXPLAIN: 3-way RRF (1/(60+v.r_vec) + 0.85/(60+bm25) + 0.45/(60+iv.r_img))",
+          "route": "/ \u00b7 EXPLAIN",
+          "start_s": 44.0,
+          "end_s": 56.0,
+          "start": "00:44",
+          "end": "00:56",
+          "dur_s": 12.0
+        },
+        {
+          "tag": "STEP 6 / 6",
+          "caption": "End-to-end 3-Way Multimodal Retrieval: 1 database replaces separate Vector + Text + Geo engines",
+          "route": "Architecture",
+          "start_s": 56.0,
+          "end_s": 63.0,
+          "start": "00:56",
+          "end": "01:03",
+          "dur_s": 7.0
+        }
+      ]
+    },
+    {
+      "filename": "03_hybrid_scann_bm25_rrf_silent.mp4",
+      "title": "Demo 3 \u2014 Live Hybrid Search Bench (268.7 ms), Geo-Shift & APIs",
+      "act": "Part 3 \u00b7 ScaNN + BM25 + RRF Proof",
+      "duration_s": 70.0,
+      "duration": "01:10",
+      "size_mb": 2.66,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Live Hybrid Bench: ScaNN + BM25 + RRF",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 6",
+          "caption": "Cross-domain query: 'breathable emerald linen outfit for rooftop dinner' \u2014 ScaNN + BM25 -> RRF",
+          "route": "/ \u00b7 Hybrid Search",
+          "start_s": 3.5,
+          "end_s": 16.5,
+          "start": "00:04",
+          "end": "00:16",
+          "dur_s": 13.0
+        },
+        {
+          "tag": "STEP 2 / 6",
+          "caption": "268.7 ms live SQL! 'spicy gluten-free peanut-free Thai Indian curry' -> 72.5% ScaNN + 20.861 BM25",
+          "route": "/ \u00b7 Hybrid Search",
+          "start_s": 16.5,
+          "end_s": 33.0,
+          "start": "00:16",
+          "end": "00:33",
+          "dur_s": 16.5
+        },
+        {
+          "tag": "STEP 3 / 6",
+          "caption": "Geo-shifted search for Aarav's Austin Summit (66\u00b0F): PostGIS + climate re-rank local dining first",
+          "route": "/lookbook",
+          "start_s": 33.0,
+          "end_s": 44.0,
+          "start": "00:33",
+          "end": "00:44",
+          "dur_s": 11.0
+        },
+        {
+          "tag": "STEP 4 / 6",
+          "caption": "Verified live PG 18.4 extensions: alloydb_scann, pg_textsearch (BM25), vector & postgis 3.6.4",
+          "route": "/ \u00b7 System",
+          "start_s": 44.0,
+          "end_s": 54.0,
+          "start": "00:44",
+          "end": "00:54",
+          "dur_s": 10.0
+        },
+        {
+          "tag": "STEP 5 / 6",
+          "caption": "Clean REST APIs: /api/v1/search/hybrid, /recommend/upload, /catalog + 21 more endpoints",
+          "route": "/docs \u00b7 OpenAPI",
+          "start_s": 54.0,
+          "end_s": 63.0,
+          "start": "00:54",
+          "end": "01:03",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 6 / 6",
+          "caption": "Verified latencies: 29\u201338.7 ms stored Top-100 \u00b7 207 ms embed \u00b7 268.7\u2013492 ms live Hybrid Search",
+          "route": "Benchmarks",
+          "start_s": 63.0,
+          "end_s": 70.0,
+          "start": "01:03",
+          "end": "01:10",
+          "dur_s": 7.0
+        }
+      ]
+    }
+  ]
+}

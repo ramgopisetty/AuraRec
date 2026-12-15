@@ -1,0 +1,64 @@
+{
+  "track": "04-best-combo",
+  "category": "CATEGORY 4 \u00b7 BEST COMBO (FLAGSHIP \u2014 ALL 3 PILLARS + CAT 5)",
+  "title": "AuraRec AI \u00b7 Full Best-Combo Platform",
+  "presenter": "Ramesh Gopisetty (PSO \u2013 Strategic Cloud Engineer)",
+  "github": "https://github.com/ramgopisetty/AuraRec.git",
+  "voice_engine": "Ramesh Gopisetty Voice (Real AI Search.mp4 + Local MLX Qwen3-TTS-1.7B-Base ICL)",
+  "filename": "AuraRec_Cat4_Best_Combo_Narrated_Presentation.mp4",
+  "duration": "02:13",
+  "duration_s": 133.38,
+  "size_mb": 6.15,
+  "chapters": [
+    {
+      "id": "01_intro",
+      "part": "PART 1 \u00b7 INTRO",
+      "start_s": 0.0,
+      "end_s": 16.3,
+      "start": "00:00",
+      "end": "00:16",
+      "duration_s": 16.3,
+      "narration": "Hi everyone, this is Ramesh Gopisetty from Google Cloud PSO, Strategic Cloud Engineer. Welcome to AuraRec AI for Category Four: Best Combo \u2014 uniting AI Search, AI Functions, and Direct Apache Iceberg in one serverless database."
+    },
+    {
+      "id": "02_live_demo_concept",
+      "part": "PART 1 \u00b7 LIVE DEMO",
+      "start_s": 16.3,
+      "end_s": 52.5,
+      "start": "00:16",
+      "end": "00:52",
+      "duration_s": 36.2,
+      "narration": "Let's see how effortless it feels for Aarav. He starts in cool 47-degree San Francisco, seeing personalized outfit, dining, and activity picks on one simple screen. He switches to his Austin trip at 66 degrees \u2014 instantly getting an Espresso Overshirt trending in Austin \u2014 taps On Me to try it on virtually, and saves it. Behind the scenes, our idea is simple: replace five separate backend tools with one AlloyDB Express database, and prepare heavy AI ahead of time like restaurant kitchen prep, so pages load in 29 milliseconds."
+    },
+    {
+      "id": "03_architecture",
+      "part": "PART 2 \u00b7 ARCHITECTURE",
+      "start_s": 52.5,
+      "end_s": 81.0,
+      "start": "00:52",
+      "end": "01:21",
+      "duration_s": 28.5,
+      "narration": "Everything runs serverless in US west one. Cloud Run serves three clean interfaces \u2014 Shopper view, Admin Lookbook, and Developer SQL Studio \u2014 connected to AlloyDB Express PG 18.4, which sets up in six seconds and auto-pauses to zero dollars idle. Vertex AI powers Gemini 4 Neon and Embedding 2 straight from SQL, while Cloud Storage holds 51,000 open Iceberg rows."
+    },
+    {
+      "id": "04_three_pillars_live",
+      "part": "PART 3 \u00b7 ALL 3 PILLARS",
+      "start_s": 81.0,
+      "end_s": 130.2,
+      "start": "01:21",
+      "end": "02:10",
+      "duration_s": 49.2,
+      "narration": "Here are all three pillars working together live. Pillar One, AI Search: ScaNN vectors, Gemini Embedding 2 photos, native BM25, and PostGIS GPS fused with RRF \u2014 answering live allergy queries in 268 milliseconds. Pillar Two, AI Functions: all seven SQL AI functions running inside Postgres, with Smart Batching giving 25 times lower EXPLAIN cost at 100 rows and flat 20.9-second scaling \u2014 plus 3.7-second Try-On. Pillar Three, Direct Iceberg: zero-ETL reads over 50,000 GCS Parquet rows completing a live three-way HTAP join in 583 milliseconds, and refreshing Austin travel cohorts in one second."
+    },
+    {
+      "id": "06_thank_you",
+      "part": "PART 4 \u00b7 THANK YOU",
+      "start_s": 130.2,
+      "end_s": 133.4,
+      "start": "02:10",
+      "end": "02:13",
+      "duration_s": 3.2,
+      "narration": "Thank you."
+    }
+  ]
+}

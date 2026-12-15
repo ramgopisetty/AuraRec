@@ -4,33 +4,31 @@
 > All examples feature **Aarav Sharma** (`San Francisco 47°F · Warm Autumn · nut-free`). This folder is **100% self-contained** — drag it directly into your Google Drive subfolder for submission!
 
 <!-- NARRATED_BLOCK_START -->
-## 🔊 Full Recorded Presentation Video With Voice-Over (Ready to Submit!)
+## 🔊 Recorded Feature Presentation Video With Ramesh's Voice (~4 min · Ready to Submit!)
 
-> **🎬 Watch / Submit:** **[`AuraRec_Cat3_Apache_Iceberg_Narrated_Presentation.mp4`](AuraRec_Cat3_Apache_Iceberg_Narrated_Presentation.mp4)** (`03:50` · `10.87 MB` · `1280×720 @ 24fps` · H.264 High + 128 kbps AAC `-16 LUFS` · `macos_say:Rishi@172`)  
+> **🎬 Watch / Submit:** **[`AuraRec_Cat3_Apache_Iceberg_Narrated_Presentation.mp4`](AuraRec_Cat3_Apache_Iceberg_Narrated_Presentation.mp4)** (`04:02` · `10.22 MB` · `1280×720 @ 24fps` · H.264 High + 128 kbps AAC `-16 LUFS` · `Ramesh Gopisetty Voice (Real AI Search.mp4 + Local MLX Qwen3-TTS-1.7B-Base ICL)`)  
 > **👤 Presented By:** **Ramesh Gopisetty (PSO – Strategic Cloud Engineer)**  
-> **🔗 GitHub Repository:** https://github.com/ramgopisetty/AuraRec.git  
+> **🔗 GitHub Repository:** https://github.com/ramgopisetty/AuraRec.git · **📝 Friction Log:** [`FRICTION_LOG.md`](FRICTION_LOG.md)  
 > **📄 Full Spoken Transcript:** [`NARRATED_TRANSCRIPT.md`](NARRATED_TRANSCRIPT.md)  
-> **📊 Editable Deck:** [`AuraRec_Cat3_Apache_Iceberg.pptx`](AuraRec_Cat3_Apache_Iceberg.pptx) (`10 slides`, `2.66 MB` — includes Pros/Cons/Future Scope & Thank-You/GitHub slides)  
-> **📝 Friction Log (Cat 5 · 18 Findings):** **[`FRICTION_LOG.md`](FRICTION_LOG.md)** *(bundled standalone · key: F14 CRITICAL · F12 · F13 · F15 (+14 more))* · [Repo Root](../../../FRICTION_LOG.md) · [GitHub](https://github.com/ramgopisetty/AuraRec/blob/main/FRICTION_LOG.md)
-| Timestamp | 5-Part Presentation Flow |
+> **📊 Editable Deck:** [`AuraRec_Cat3_Apache_Iceberg.pptx`](AuraRec_Cat3_Apache_Iceberg.pptx) (`9 slides`, `2.55 MB` — includes Thank-You & GitHub slide)
+
+| Timestamp | 4-Part Plain-English Presentation Flow |
 | :---: | :--- |
-| `00:00–00:21` | **PART 1 · INTRO** |
-| `00:21–00:55` | **PART 1 · CONCEPT** |
-| `00:55–01:24` | **PART 2 · ARCHITECTURE** |
-| `01:24–02:01` | **PART 3 · FEATURES & SQL** |
-| `02:01–02:47` | **PART 3 · LIVE PROOF** |
-| `02:47–03:34` | **PART 4 · ANALYSIS** |
-| `03:34–03:50` | **PART 5 · THANK YOU** |
+| `00:00–00:13` | **PART 1 · INTRO** |
+| `00:13–00:48` | **PART 1 · LIVE DEMO** |
+| `00:48–01:37` | **PART 2 · ARCHITECTURE** |
+| `01:37–02:46` | **PART 3 · ICEBERG FEATURES** |
+| `02:46–03:59` | **PART 3 · LIVE HTAP PROOF** |
+| `03:59–04:02` | **PART 4 · THANK YOU** |
 
 ---
 
-<!-- NARRATED_BLOCK_END -->
-## Files in This Folder
+<!-- NARRATED_BLOCK_END -->## Files in This Folder
 
 | File | Details |
 | :--- | :--- |
 | **[`AuraRec_Cat3_Apache_Iceberg.html`](AuraRec_Cat3_Apache_Iceberg.html)** | **8-slide interactive presentation** — embeds all 3 silent clips w/ clickable jump cues, topbar **🔊 Narrated** & **▶ Silent 03:10** video modals & **Press-`N` teleprompter** (zero external links!) |
-| **[`AuraRec_Cat3_Apache_Iceberg.pptx`](AuraRec_Cat3_Apache_Iceberg.pptx)** | **10-slide editable PowerPoint / Google Slides deck (`2.66 MB`)** — plain-English speaker notes inside all 10 slides (incl. Pros/Cons/Future & Thank You) |
+| **[`AuraRec_Cat3_Apache_Iceberg.pptx`](AuraRec_Cat3_Apache_Iceberg.pptx)** | **9-slide editable PowerPoint / Google Slides deck (`2.55 MB`)** — plain-English speaker notes inside all 10 slides (incl. Pros/Cons/Future & Thank You) |
 | **[`SPEAKER_NOTES_VOICEOVER.md`](SPEAKER_NOTES_VOICEOVER.md)** | Pronunciation glossary, slide scripts, **exact second-by-second voice-over tables**, live demo runbook & 6 judge Q&As |
 | **[`FRICTION_LOG.md`](FRICTION_LOG.md)** | **Complete Category 5 Friction Log (18 verified findings: `1 Crit · 6 High · 7 Med · 4 Low`)** — bundled standalone w/ repro SQL, C++ logs & GCP op IDs · [GitHub](https://github.com/ramgopisetty/AuraRec/blob/main/FRICTION_LOG.md) |
 | **[`videos/00_cat3_apache_iceberg_full_silent.mp4`](videos/00_cat3_apache_iceberg_full_silent.mp4)** | **Combined `03:10` silent master (`6.07 MB`, `-91.0 dB` AAC)** — right inside the official 3–5 min video rule, ready for your voice-over! |

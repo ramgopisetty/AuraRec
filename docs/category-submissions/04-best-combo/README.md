@@ -4,33 +4,31 @@
 > Featuring **Aarav Sharma** (`San Francisco 47°F · Warm Autumn · nut-free`). This folder is **100% self-contained** — drag straight into Google Drive with zero broken links!
 
 <!-- NARRATED_BLOCK_START -->
-## 🔊 Full Recorded Presentation Video With Voice-Over (Ready to Submit!)
+## 🔊 Recorded Feature Presentation Video With Ramesh's Voice (~4 min · Ready to Submit!)
 
-> **🎬 Watch / Submit:** **[`AuraRec_Cat4_Best_Combo_Narrated_Presentation.mp4`](AuraRec_Cat4_Best_Combo_Narrated_Presentation.mp4)** (`03:55` · `10.46 MB` · `1280×720 @ 24fps` · H.264 High + 128 kbps AAC `-16 LUFS` · `macos_say:Rishi@172`)  
+> **🎬 Watch / Submit:** **[`AuraRec_Cat4_Best_Combo_Narrated_Presentation.mp4`](AuraRec_Cat4_Best_Combo_Narrated_Presentation.mp4)** (`04:13` · `11.27 MB` · `1280×720 @ 24fps` · H.264 High + 128 kbps AAC `-16 LUFS` · `Ramesh Gopisetty Voice (Real AI Search.mp4 + Local MLX Qwen3-TTS-1.7B-Base ICL)`)  
 > **👤 Presented By:** **Ramesh Gopisetty (PSO – Strategic Cloud Engineer)**  
-> **🔗 GitHub Repository:** https://github.com/ramgopisetty/AuraRec.git  
+> **🔗 GitHub Repository:** https://github.com/ramgopisetty/AuraRec.git · **📝 Friction Log:** [`FRICTION_LOG.md`](FRICTION_LOG.md)  
 > **📄 Full Spoken Transcript:** [`NARRATED_TRANSCRIPT.md`](NARRATED_TRANSCRIPT.md)  
-> **📊 Editable Deck:** [`AuraRec_Cat4_Best_Combo.pptx`](AuraRec_Cat4_Best_Combo.pptx) (`17 slides`, `9.17 MB` — includes Pros/Cons/Future Scope & Thank-You/GitHub slides)  
-> **📝 Friction Log (Cat 5 · 18 Findings):** **[`FRICTION_LOG.md`](FRICTION_LOG.md)** *(bundled standalone · key: All F1–F18 (1 Critical · 6 High · 7 Med · 4 Low))* · [Repo Root](../../../FRICTION_LOG.md) · [GitHub](https://github.com/ramgopisetty/AuraRec/blob/main/FRICTION_LOG.md)
-| Timestamp | 5-Part Presentation Flow |
+> **📊 Editable Deck:** [`AuraRec_Cat4_Best_Combo.pptx`](AuraRec_Cat4_Best_Combo.pptx) (`16 slides`, `9.06 MB` — includes Thank-You & GitHub slide)
+
+| Timestamp | 4-Part Plain-English Presentation Flow |
 | :---: | :--- |
-| `00:00–00:20` | **PART 1 · INTRO** |
-| `00:20–00:58` | **PART 1 · CONCEPT** |
-| `00:58–01:35` | **PART 2 · ARCHITECTURE** |
-| `01:35–02:19` | **PART 3 · SEARCH + AI** |
-| `02:19–02:55` | **PART 3 · ICEBERG + PROOF** |
-| `02:55–03:39` | **PART 4 · ANALYSIS** |
-| `03:39–03:55` | **PART 5 · THANK YOU** |
+| `00:00–00:16` | **PART 1 · INTRO** |
+| `00:16–00:52` | **PART 1 · LIVE DEMO** |
+| `00:52–01:40` | **PART 2 · ARCHITECTURE** |
+| `01:40–03:01` | **PART 3 · PILLARS 1 & 2** |
+| `03:01–04:10` | **PART 3 · PILLAR 3 & COMBO** |
+| `04:10–04:13` | **PART 4 · THANK YOU** |
 
 ---
 
-<!-- NARRATED_BLOCK_END -->
-## Files in This Folder
+<!-- NARRATED_BLOCK_END -->## Files in This Folder
 
 | File | Details |
 | :--- | :--- |
 | **[`AuraRec_Cat4_Best_Combo.html`](AuraRec_Cat4_Best_Combo.html)** | **15-slide 5-Act interactive presentation** — embeds all 5 silent clips w/ clickable jump cues, top Act bar, **4 dedicated AlloyDB Feature-to-UI mapping slides** & **Press-`N` teleprompter** (zero external links!) |
-| **[`AuraRec_Cat4_Best_Combo.pptx`](AuraRec_Cat4_Best_Combo.pptx)** | **17-slide editable PowerPoint / Google Slides deck (`9.17 MB`)** — plain-English speaker notes inside all 17/17 slides (incl. Pros/Cons/Future & Thank You) |
+| **[`AuraRec_Cat4_Best_Combo.pptx`](AuraRec_Cat4_Best_Combo.pptx)** | **16-slide editable PowerPoint / Google Slides deck (`9.06 MB`)** — plain-English speaker notes inside all 17/17 slides (incl. Pros/Cons/Future & Thank You) |
 | **[`SPEAKER_NOTES_VOICEOVER.md`](SPEAKER_NOTES_VOICEOVER.md)** | Complete layman meeting notes: pronunciation glossary, 5-min & 10-min pacing plans, word-for-word Slides 1–15 script, **second-by-second voice-over tables for all 5 clips**, live runbook & 10 judge Q&As |
 | **[`FRICTION_LOG.md`](FRICTION_LOG.md)** | **Complete Category 5 Friction Log (18 verified findings: `1 Crit · 6 High · 7 Med · 4 Low`)** — bundled standalone w/ repro SQL, C++ logs & GCP op IDs · [GitHub](https://github.com/ramgopisetty/AuraRec/blob/main/FRICTION_LOG.md) |
 | **[`videos/00_cat4_best_combo_full_silent.mp4`](videos/00_cat4_best_combo_full_silent.mp4)** | **Combined `04:08` silent master (`9.25 MB`, `-91.0 dB` AAC)** — right inside the official 3–5 min video window! |

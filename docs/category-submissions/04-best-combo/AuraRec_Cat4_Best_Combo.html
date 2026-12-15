@@ -170,7 +170,7 @@
       <button class="abtn" data-range="13,14" onclick="show(13)">Proof &amp; Q&amp;A</button>
     </div>
     <div class="controls">
-      <!-- NARRATED_BTN_START --><button class="tbtn" style="background:linear-gradient(135deg,#10b981,#0ea5e9);color:#04131a;border-color:#10b981;font-weight:800;" onclick="openNarrated()" title="Watch full voice-over presentation by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)">🔊 Narrated 03:55</button><!-- NARRATED_BTN_END -->
+      <!-- NARRATED_BTN_START --><button class="tbtn" style="background:linear-gradient(135deg,#10b981,#0ea5e9);color:#04131a;border-color:#10b981;font-weight:800;" onclick="openNarrated()" title="Watch full voice-over presentation by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)">🔊 Narrated 04:13</button><!-- NARRATED_BTN_END -->
       <button class="tbtn" onclick="go(-1)">←</button>
       <span id="counter" style="font-family:var(--mono);color:var(--blue-l);min-width:48px;text-align:center;">1 / 15</span>
       <button class="tbtn" onclick="go(1)">→</button>
@@ -668,7 +668,7 @@ videos/00_cat4_best_combo_full_silent.mp4</div>
   <div id="narratedModal" style="display:none;position:fixed;inset:0;background:rgba(4,7,14,0.90);z-index:120;align-items:center;justify-content:center;padding:18px;" onclick="if(event.target===this)closeNarrated()">
     <div style="width:min(1040px,95vw);background:#121826;border:2px solid #10b981;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <b style="color:#6ee7b7;font-size:12.8px;">🔊 Full Narrated Presentation (03:55 · 10.46 MB) — Presented by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)</b>
+        <b style="color:#6ee7b7;font-size:12.8px;">🔊 Narrated Feature Presentation (04:13 · 11.27 MB) — Presented &amp; Voiced by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)</b>
         <button class="tbtn" onclick="closeNarrated()">✕ Close (Esc)</button>
       </div>
       <video id="vidNarrated" controls preload="metadata" poster="images/04-best-combo_narrated_poster.png" style="width:100%;max-height:68vh;border-radius:8px;background:#000;">
@@ -676,7 +676,7 @@ videos/00_cat4_best_combo_full_silent.mp4</div>
       </video>
       <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
         <span style="font-size:10.5px;color:#93a2bd;font-weight:700;">Jump:</span>
-        <button class="tbtn" onclick="seekNarrated(0.0)">00:00 · PART 1 · INTRO</button><button class="tbtn" onclick="seekNarrated(19.7)">00:20 · PART 1 · CONCEPT</button><button class="tbtn" onclick="seekNarrated(58.2)">00:58 · PART 2 · ARCHITECTURE</button><button class="tbtn" onclick="seekNarrated(94.8)">01:35 · PART 3 · SEARCH + AI</button><button class="tbtn" onclick="seekNarrated(139.2)">02:19 · PART 3 · ICEBERG + PROOF</button><button class="tbtn" onclick="seekNarrated(175.1)">02:55 · PART 4 · ANALYSIS</button><button class="tbtn" onclick="seekNarrated(219.2)">03:39 · PART 5 · THANK YOU</button>
+        <button class="tbtn" onclick="seekNarrated(0.0)">00:00 · PART 1 · INTRO</button><button class="tbtn" onclick="seekNarrated(16.3)">00:16 · PART 1 · LIVE DEMO</button><button class="tbtn" onclick="seekNarrated(52.5)">00:52 · PART 2 · ARCHITECTURE</button><button class="tbtn" onclick="seekNarrated(100.1)">01:40 · PART 3 · PILLARS 1 & 2</button><button class="tbtn" onclick="seekNarrated(181.1)">03:01 · PART 3 · PILLAR 3 & COMBO</button><button class="tbtn" onclick="seekNarrated(250.0)">04:10 · PART 4 · THANK YOU</button>
         <span style="margin-left:auto;font-family:monospace;font-size:10.5px;color:#7dd3fc;">https://github.com/ramgopisetty/AuraRec.git</span>
       </div>
     </div>
@@ -732,6 +732,7 @@ videos/00_cat4_best_combo_full_silent.mp4</div>
       else if (e.key === "End") show(slides.length - 1);
       else if (e.key === "n" || e.key === "N") toggleNotes();
     });
+
 
     // NARRATED_JS_START
     function openNarrated() {

@@ -4,81 +4,71 @@
   "title": "AuraRec AI \u00b7 Full Best-Combo Platform",
   "presenter": "Ramesh Gopisetty (PSO \u2013 Strategic Cloud Engineer)",
   "github": "https://github.com/ramgopisetty/AuraRec.git",
-  "voice_engine": "macos_say:Rishi@172",
+  "voice_engine": "Ramesh Gopisetty Voice (Real AI Search.mp4 + Local MLX Qwen3-TTS-1.7B-Base ICL)",
   "filename": "AuraRec_Cat4_Best_Combo_Narrated_Presentation.mp4",
-  "duration": "03:55",
-  "duration_s": 234.71,
-  "size_mb": 10.46,
+  "duration": "04:13",
+  "duration_s": 253.17,
+  "size_mb": 11.27,
   "chapters": [
     {
       "id": "01_intro",
       "part": "PART 1 \u00b7 INTRO",
       "start_s": 0.0,
-      "end_s": 19.7,
+      "end_s": 16.3,
       "start": "00:00",
-      "end": "00:20",
-      "duration_s": 19.7,
-      "narration": "Hello! I am Ramesh Gopisetty, Strategic Cloud Engineer in Google Cloud P S O. Welcome to our flagship Category Four entry \u2014 Best Combo \u2014 AuraRec A I! In under four minutes, I will bring up the live app and simple concept, walk through our serverless architecture, detail all three pillars \u2014 A I Search, A I Functions, and Direct Iceberg \u2014 cover pros, cons, future scope, and share our GitHub link."
+      "end": "00:16",
+      "duration_s": 16.3,
+      "narration": "Hi everyone, this is Ramesh Gopisetty from Google Cloud PSO, Strategic Cloud Engineer. Welcome to AuraRec AI for Category Four: Best Combo \u2014 uniting AI Search, AI Functions, and Direct Apache Iceberg in one serverless database."
     },
     {
-      "id": "02_app_and_concept",
-      "part": "PART 1 \u00b7 CONCEPT",
-      "start_s": 19.7,
-      "end_s": 58.2,
-      "start": "00:20",
-      "end": "00:58",
-      "duration_s": 38.5,
-      "narration": "Planning a dinner or trip usually bounces between weather, fashion, maps, and allergy apps. Meet Aarav in San Francisco at 47 degrees. On our calm 'For You' page, he sees a Cognac Suede Jacket matched at 89 percent and trending locally. Tap 'On Me' \u2014 and Aarav sees himself wearing it on a San Francisco street! Today's Plan pairs outfit, Saffron Cypress dinner (1.7 kilometers), and Golden Gate trail. Our concept rests on two simple ideas: first, consolidate FIVE separate backend systems into ONE AlloyDB Express database serving three apps \u2014 Shopper, Admin Lookbook, and Dev SQL Studio. Second, Restaurant Kitchen Prep: run heavy A I offline once instead of waiting 23 seconds live \u2014 serving 100 picks in 29 milliseconds, 600 times faster!"
+      "id": "02_live_demo_concept",
+      "part": "PART 1 \u00b7 LIVE DEMO",
+      "start_s": 16.3,
+      "end_s": 52.5,
+      "start": "00:16",
+      "end": "00:52",
+      "duration_s": 36.2,
+      "narration": "Let's see how effortless it feels for Aarav. He starts in cool 47-degree San Francisco, seeing personalized outfit, dining, and activity picks on one simple screen. He switches to his Austin trip at 66 degrees \u2014 instantly getting an Espresso Overshirt trending in Austin \u2014 taps On Me to try it on virtually, and saves it. Behind the scenes, our idea is simple: replace five separate backend tools with one AlloyDB Express database, and prepare heavy AI ahead of time like restaurant kitchen prep, so pages load in 29 milliseconds."
     },
     {
-      "id": "03_architecture",
+      "id": "03_architecture_deep",
       "part": "PART 2 \u00b7 ARCHITECTURE",
-      "start_s": 58.2,
-      "end_s": 94.8,
-      "start": "00:58",
-      "end": "01:35",
-      "duration_s": 36.6,
-      "narration": "Our architecture has four serverless blocks in U S west one. Cloud Run hosts 3 web pages and 24 APIs at zero idle. AlloyDB Express PG 18.4 \u2014 provisioned in 6 seconds, 1.2-millisecond mTLS, zero-dollar auto-pause \u2014 holds 9 live tables: 120 items, 4 profiles, 10 trips, 1,000 Top-100 rows, cached Try-Ons, and audit logs. Cloud Storage holds 51,560 open Iceberg v2 rows read with zero ETL. Vertex A I supplies gemini-4-neon, 3.5-flash-lite, 3.1-flash-lite-image, and gemini-embedding-2 \u2014 zero legacy 2.5! Pins 1 to 9 map every UI element directly to AlloyDB."
+      "start_s": 52.5,
+      "end_s": 100.1,
+      "start": "00:52",
+      "end": "01:40",
+      "duration_s": 47.6,
+      "narration": "Here is the complete serverless platform in US west one. Cloud Run serves three web apps and 24 FastAPI endpoints: a calm For You shopper screen, an Admin Lookbook for top-100 curation and shopping links, and a Developer SQL Studio with live EXPLAIN plans. AlloyDB Express PG 18.4 sits at the center \u2014 six-second setup, 1.2-millisecond mTLS, zero-dollar auto-pause \u2014 storing nine live tables, 1,000 ranked top-100 rows, cached Try-Ons, and audit logs. Vertex AI supplies Gemini right from SQL, Cloud Storage holds 51,560 open Iceberg rows, and every UI badge maps straight to an AlloyDB feature."
     },
     {
-      "id": "04_pillar1_and_2",
-      "part": "PART 3 \u00b7 SEARCH + AI",
-      "start_s": 94.8,
-      "end_s": 139.2,
-      "start": "01:35",
-      "end": "02:19",
-      "duration_s": 44.5,
-      "narration": "Now the exact methods across Pillars One and Two. Pillar One \u2014 A I Search: alloydb_scann cosine vectors, A I dot text and image_embedding (768-dim MRL gemini-embedding-2), native pg_textsearch B M 25, and PostGIS S T D Within and S T Distance \u2014 fused via 3-Way R R F! Live Hybrid Bench answers a spicy allergy query in 268.7 milliseconds with 72.5 percent ScaNN and 20.861 B M 25. Pillar Two \u2014 A I Functions: all seven SQL functions \u2014 extract, classify, if, rank, generate, analyze_sentiment, and summarize (3 in 1 query!). Smart Batching unlocks Custom Scan A I Function Apply: flat 20.9-second scaling from 6 to 50 rows and 25 times lower EXPLAIN cost at 100 rows! Plus 3.71-second Virtual Try-On with four store links."
+      "id": "04_pillars_1_and_2_deep",
+      "part": "PART 3 \u00b7 PILLARS 1 & 2",
+      "start_s": 100.1,
+      "end_s": 181.1,
+      "start": "01:40",
+      "end": "03:01",
+      "duration_s": 81.0,
+      "narration": "Now let's review all three pillars, starting with Pillars One and Two. Pillar One, Multimodal AI Search: one catalog_items table hosts four index families \u2014 alloydb_scann cosine vectors with inline filtering, shared 768-dimension Gemini Embedding 2 text and photo vectors, native pg_textsearch BM25 for strict words like peanut-free, PostGIS 3.6 exact kilometers, plus four GIN array indexes. Fused via three-way RRF in SQL, our live Hybrid Bench answers a spicy allergy query in 268.7 milliseconds with 72.5 percent ScaNN and 20.86 BM25. Pillar Two, In-SQL AI Functions plus Smart Batching: all seven functions run inside Postgres \u2014 extract, classify, ai.if, rank, generate, ai.analyze_sentiment, and summarize, including three-in-one enrichment. Smart Batching triggers Custom Scan AI Function Apply for 25 times lower EXPLAIN cost at 100 rows and flat 20.9-second scaling \u2014 powered by Gemini 4 Neon (25 percent cheaper), 3.5 Flash Lite, and 3.1 Image for 3.71-second Try-Ons with four store links."
     },
     {
-      "id": "05_pillar3_iceberg_and_audit",
-      "part": "PART 3 \u00b7 ICEBERG + PROOF",
-      "start_s": 139.2,
-      "end_s": 175.1,
-      "start": "02:19",
-      "end": "02:55",
-      "duration_s": 35.8,
-      "narration": "Pillar Three \u2014 Direct Apache Iceberg Access: two open GCS v2 Parquet tables attached via USING iceberg with zero ETL. Our 400-megabyte Columnar Engine and predicate pushdown run 50K aggregates in 301.5 milliseconds and a live 3-way H-tap join \u2014 GCS plus catalog plus live feedback \u2014 in 583.7 milliseconds, with Aarav's Espresso Overshirt number one at 81.6 percent CTR! Together: switching to Aarav's Austin Summit trip (66 degrees) refreshes weather, PostGIS, and 890 Iceberg events in one second. Every job, 300 rows, and 4 Try-Ons audit in 20 milliseconds \u2014 backed by 24 OpenAPI endpoints."
+      "id": "05_pillar_3_and_combo",
+      "part": "PART 3 \u00b7 PILLAR 3 & COMBO",
+      "start_s": 181.1,
+      "end_s": 250.0,
+      "start": "03:01",
+      "end": "04:10",
+      "duration_s": 68.9,
+      "narration": "Pillar Three is Direct Apache Iceberg Access with zero ETL. Two open GCS Iceberg v2 Parquet tables \u2014 50,000 interactions and 1,560 regional trends \u2014 mount natively via CREATE TABLE USING iceberg. With the 400-megabyte Columnar Engine and predicate pushdown, 50,000-row aggregates run in 301.5 milliseconds and our live three-way HTAP join completes in 583.7 milliseconds, ranking Aarav's Espresso Overshirt number one at 81.6 percent click-through rate. Together, all three pillars compound on one single user action: switching to Aarav's Austin Summit trip refreshes weather, PostGIS dining, 890 pushed-down Iceberg events, hybrid RRF scores, and AI stylist notes in 1.02 seconds \u2014 while Smart Batching checks 100 items, feedback logs sentiment, every job audits in 20 milliseconds, and 24 OpenAPI endpoints serve 29-millisecond pages, 600 times faster than live LLM loops."
     },
     {
-      "id": "06_pros_cons_future",
-      "part": "PART 4 \u00b7 ANALYSIS",
-      "start_s": 175.1,
-      "end_s": 219.2,
-      "start": "02:55",
-      "end": "03:39",
-      "duration_s": 44.1,
-      "narration": "Honest review. Pros: replaces five systems with one PG 18.4 DB \u2014 zero ETL, 29-millisecond storefront loads, 25 times lower batch cost, 25 percent cheaper gemini-4-neon, 3.1-times faster Try-On, and zero-dollar idle. Cons \u2014 18 verified findings in FRICTION_LOG dot md for Category Five: CRITICAL F14 (force-loading Iceberg hung 1-vCPU Express), F16 (model_info_view hid neon), F5/F6 (20-second batch startup and subquery LIMIT pitfall), F4/F8 (3072d MRL ignored), F12 (per-cluster SA IAM), and ~20-second auto-pause wake-up. Future scope: HA AlloyDB scaling, CDC feedback streaming to BigLake Iceberg, A I dot forecast, live retailer webhooks, and a multilingual voice concierge."
-    },
-    {
-      "id": "07_thank_you",
-      "part": "PART 5 \u00b7 THANK YOU",
-      "start_s": 219.2,
-      "end_s": 234.7,
-      "start": "03:39",
-      "end": "03:55",
-      "duration_s": 15.5,
-      "narration": "Thank you for watching AuraRec A I! All source code, SQL scripts, per-category presentation kits, and our 18-item Friction Log are available on GitHub at github dot com slash ram gopisetty slash AuraRec dot git for your reference. I am Ramesh Gopisetty, Strategic Cloud Engineer in P S O. Happy building!"
+      "id": "06_thank_you",
+      "part": "PART 4 \u00b7 THANK YOU",
+      "start_s": 250.0,
+      "end_s": 253.2,
+      "start": "04:10",
+      "end": "04:13",
+      "duration_s": 3.2,
+      "narration": "Thank you."
     }
   ]
 }

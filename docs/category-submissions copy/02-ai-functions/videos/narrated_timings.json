@@ -1,0 +1,64 @@
+{
+  "track": "02-ai-functions",
+  "category": "CATEGORY 2 \u00b7 AI FUNCTIONS (+ SMART BATCHING BONUS)",
+  "title": "AuraRec AI \u00b7 In-SQL Gemini Brain",
+  "presenter": "Ramesh Gopisetty (PSO \u2013 Strategic Cloud Engineer)",
+  "github": "https://github.com/ramgopisetty/AuraRec.git",
+  "voice_engine": "Ramesh Gopisetty Voice (Real AI Search.mp4 + Local MLX Qwen3-TTS-1.7B-Base ICL)",
+  "filename": "AuraRec_Cat2_AI_Functions_Narrated_Presentation.mp4",
+  "duration": "02:03",
+  "duration_s": 122.92,
+  "size_mb": 5.77,
+  "chapters": [
+    {
+      "id": "01_intro",
+      "part": "PART 1 \u00b7 INTRO",
+      "start_s": 0.0,
+      "end_s": 12.6,
+      "start": "00:00",
+      "end": "00:13",
+      "duration_s": 12.6,
+      "narration": "Hi everyone, this is Ramesh Gopisetty from Google Cloud PSO, Strategic Cloud Engineer. Today I'm presenting AuraRec AI for Category Two: AlloyDB AI Functions and Smart Batching."
+    },
+    {
+      "id": "02_live_demo_concept",
+      "part": "PART 1 \u00b7 LIVE DEMO",
+      "start_s": 12.6,
+      "end_s": 53.0,
+      "start": "00:13",
+      "end": "00:53",
+      "duration_s": 40.5,
+      "narration": "Let's see the user experience first. When Aarav opens AuraRec in San Francisco, AI explains why this jacket fits his Warm Autumn tone, and one tap on On Me previews him wearing it in under four seconds, with four shopping links ready. In our Admin Lookbook, one button evaluates 100 items straight inside SQL using Smart Batching. The simple idea is like restaurant kitchen prep: instead of calling Gemini one slow row at a time from Python, we run AI directly in SQL and prep top picks ahead of time \u2014 so users browse in 29 milliseconds instead of waiting 23 seconds."
+    },
+    {
+      "id": "03_architecture",
+      "part": "PART 2 \u00b7 ARCHITECTURE",
+      "start_s": 53.0,
+      "end_s": 83.4,
+      "start": "00:53",
+      "end": "01:23",
+      "duration_s": 30.3,
+      "narration": "Our architecture is 100 percent serverless with zero LangChain glue code. Cloud Run talks directly to AlloyDB Express, which calls Vertex AI right from SQL. We pick the best, lowest-cost model for each job: Gemini 4 Neon for vision and bulk SQL, which is 25 percent cheaper than Argon, Gemini 3.5 Flash Lite for fast queries, and Gemini 3.1 Flash Lite Image for Virtual Try-On cached in Cloud Storage."
+    },
+    {
+      "id": "04_functions_and_batching",
+      "part": "PART 3 \u00b7 7 AI FUNCTIONS",
+      "start_s": 83.4,
+      "end_s": 119.7,
+      "start": "01:23",
+      "end": "01:00",
+      "duration_s": 36.3,
+      "narration": "We use all seven native SQL AI functions right inside Postgres. Extract pulls structured colors and allergies, classify assigns style tags, and AI if checks allergy and weather rules. Rank scores options one to ten, generate writes Aarav's day plan, analyze sentiment tracks every Like and Save, and summarize creates product taglines. Best of all is Smart Batching. Turning on acceleration gives 25 times lower EXPLAIN cost at 100 rows, with flat 20.9-second timing whether scoring 6 rows or 50 rows!"
+    },
+    {
+      "id": "06_thank_you",
+      "part": "PART 4 \u00b7 THANK YOU",
+      "start_s": 119.7,
+      "end_s": 122.9,
+      "start": "01:00",
+      "end": "02:03",
+      "duration_s": 3.2,
+      "narration": "Thank you."
+    }
+  ]
+}

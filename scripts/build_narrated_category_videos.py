@@ -193,21 +193,20 @@ def make_title_slide(tr: dict) -> np.ndarray:
         d.rounded_rectangle((px, 444, px + tw, 480), radius=9, fill=CARD, outline=c, width=1)
         draw_wrapped(d, px + 6, 446, tw - 12, 32, pt, start_sz=12, min_sz=9, bold=True, fill=WHITE, align="center", valign="middle")
 
-    # 5-Part Agenda Strip
-    d.text((48, 506), "TODAY'S 5-PART PRESENTATION (3–4 MIN)", font=base.load_font(11, bold=True), fill=acc2_l)
+    # 4-Part Agenda Strip
+    d.text((48, 506), "TODAY'S 4-PART PRESENTATION (~4 MIN)", font=base.load_font(11, bold=True), fill=acc2_l)
     agenda = [
-        ("1 · INTRO", "App & Concept"),
-        ("2 · ARCH", "Serverless Flow"),
-        ("3 · METHODS", "Functions & SQL"),
-        ("4 · REVIEW", "Pros/Cons/Next"),
-        ("5 · THANKS", "GitHub Repo"),
+        ("1 · INTRO & DEMO", "Live App Flow"),
+        ("2 · ARCH", "Serverless Setup"),
+        ("3 · FEATURES", "Deep Dive & SQL"),
+        ("4 · THANK YOU", "GitHub Repo"),
     ]
-    aw = (672 - 4 * 8) // 5
+    aw = (672 - 3 * 10) // 4
     for i, (at, asub) in enumerate(agenda):
-        ax = 48 + i * (aw + 8)
+        ax = 48 + i * (aw + 10)
         d.rounded_rectangle((ax, 528, ax + aw, 594), radius=9, fill=CARD, outline=acc if i == 0 else BORDER, width=2 if i == 0 else 1)
-        d.text((ax + 10, 540), at, font=base.load_font(11, bold=True), fill=acc_l if i % 2 == 0 else acc2_l)
-        d.text((ax + 10, 560), asub, font=base.load_font(12, bold=True), fill=WHITE)
+        d.text((ax + 12, 540), at, font=base.load_font(11, bold=True), fill=acc_l if i % 2 == 0 else acc2_l)
+        d.text((ax + 12, 560), asub, font=base.load_font(13, bold=True), fill=WHITE)
 
     # GitHub line under agenda
     d.rounded_rectangle((48, 612, 720, 650), radius=8, fill=CODEBG, outline=BORDER, width=1)
@@ -235,7 +234,7 @@ def make_title_slide(tr: dict) -> np.ndarray:
     d.text((rx + 18, my + 38), "AlloyDB Express PG 18.4  ·  6s Setup  ·  $0 Idle", font=base.load_font(13, bold=True), fill=WHITE)
     d.text((rx + 18, my + 56), "Example Persona: Aarav Sharma (San Francisco · 47°F)", font=base.load_font(11), fill=MUTED)
 
-    make_slide_footer(d, "AuraRec AI  ·  AlloyDB Express Hackathon (Dec 2026)  ·  Narrated Video Presentation", "PART 1 / 5", acc_l, H)
+    make_slide_footer(d, "AuraRec AI  ·  AlloyDB Express Hackathon (Dec 2026)  ·  Narrated Video Presentation", "PART 1 / 4", acc_l, H)
     return np.asarray(img, dtype=np.uint8)
 
 
@@ -329,7 +328,7 @@ def make_methods_slide(tr: dict, v: dict) -> np.ndarray:
         d.text((x0 + 14, ty), ln, font=fm, fill=col)
         ty += lh
 
-    make_slide_footer(d, f"AlloyDB Express PG 18.4  ·  {tr['category_label']}  ·  Verified Live SQL", "PART 3 / 5 · METHODS", acc_l, H)
+    make_slide_footer(d, f"AlloyDB Express PG 18.4  ·  {tr['category_label']}  ·  Verified Live SQL", "PART 3 / 4 · METHODS", acc_l, H)
     return np.asarray(img, dtype=np.uint8)
 
 
@@ -419,7 +418,7 @@ def make_thankyou_slide(tr: dict, v: dict) -> np.ndarray:
         d.rectangle((hx, hy + 12, hx + 6, hy + hh - 12), fill=col)
         draw_wrapped(d, hx + 18, hy + 6, hw - 30, hh - 12, ht, start_sz=13, min_sz=10, fill=TEXT, valign="middle")
 
-    make_slide_footer(d, "Live on Google Cloud Run (us-west1)  ·  Zero Legacy Gemini 2.5  ·  Questions Welcome!", "PART 5 / 5 · REFERENCE", acc_l, H)
+    make_slide_footer(d, "Live on Google Cloud Run (us-west1)  ·  Zero Legacy Gemini 2.5  ·  Questions Welcome!", "PART 4 / 4 · REFERENCE", acc_l, H)
     # Dual bottom accent bar
     d.rectangle((0, H - 5, W // 2, H), fill=acc)
     d.rectangle((W // 2, H - 5, W, H), fill=acc2)
@@ -486,6 +485,28 @@ def concat_wavs_exact(scene_entries: list[dict], frame_counts: list[int], out_wa
         p.unlink(missing_ok=True)
 
 
+def load_video_clip_frames(path: Path, t0: float, t1: float, n_frames: int) -> list[np.ndarray]:
+    """Decode `n_frames` evenly spaced 1280x664 RGB frames from `path` in [t0, t1]."""
+    src_dur = max(0.2, t1 - t0)
+    out_fps = max(1.0, n_frames / src_dur)
+    cmd = [
+        base.FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
+        "-ss", f"{t0:.3f}", "-t", f"{src_dur:.3f}", "-i", str(path),
+        "-vf", f"fps={out_fps:.4f},scale={W}:{VIEW_H}:flags=lanczos,format=rgb24",
+        "-vframes", str(n_frames),
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
+    ]
+    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+    fsz = W * VIEW_H * 3
+    got = len(raw) // fsz
+    if got == 0:
+        raise RuntimeError(f"No frames decoded from {path} [{t0}..{t1}]")
+    frames = [np.frombuffer(raw[i * fsz : (i + 1) * fsz], dtype=np.uint8).reshape((VIEW_H, W, 3)).copy() for i in range(got)]
+    while len(frames) < n_frames:
+        frames.append(frames[-1])
+    return frames
+
+
 def render_narrated_track(tr: dict, track_audio: dict, engine: str) -> dict:
     slug = tr["slug"]
     acc = tr["accent"]
@@ -542,6 +563,10 @@ def render_narrated_track(tr: dict, track_audio: dict, engine: str) -> dict:
                 y1 = max_y if y1_raw == "bottom" else max(0, min(max_y, int(y1_raw)))
                 bar = base.make_step_bar(sc["part"], v["caption"], v["route"], acc)
                 pr = {"kind": "scroll", "vp": full_vp, "y0": y0, "y1": y1, "bar": bar, "xfade": int(0.45 * FPS)}
+            elif kind == "video_clip":
+                vframes = load_video_clip_frames(Path(v["video"]), float(v.get("t0", 0.0)), float(v.get("t1", 10.0)), vnf)
+                bar = base.make_step_bar(sc["part"], v["caption"], v["route"], acc)
+                pr = {"kind": "video_clip", "frames": vframes, "bar": bar, "xfade": int(0.45 * FPS)}
             else:
                 raise ValueError(f"Unknown visual kind: {kind}")
             spans.append((cur_f, cur_f + vnf, pr))
@@ -579,6 +604,10 @@ def render_narrated_track(tr: dict, track_audio: dict, engine: str) -> dict:
             return out
         if k == "fit":
             np.copyto(out, pr["comp"])
+        elif k == "video_clip":
+            fi = min(len(pr["frames"]) - 1, max(0, int(round(lt * (len(pr["frames"]) - 1)))))
+            out[0:VIEW_H, :, :] = pr["frames"][fi]
+            out[VIEW_H:H, :, :] = pr["bar"]
         else:
             hs, he = 0.14, 0.16
             if lt <= hs:
@@ -665,13 +694,22 @@ def render_narrated_track(tr: dict, track_audio: dict, engine: str) -> dict:
         f"| `{c['start']}–{c['end']}` | **{c['part']}** | {c['narration']} |"
         for c in chapter_meta
     )
-    t_md = f"""# {tr['title']} — Full Narrated Video Transcript
+    voice_note = (
+        "Verbatim opening from `AI Search.mp4` + local Apple Silicon voice-matched narration (`Qwen3-TTS-12Hz-1.7B-Base` ICL) "
+        "from Ramesh Gopisetty's own reference sample; embeds real cropped live `/for-you` demo footage. "
+        "A pure verbatim live-demo cut is also included as [`AuraRec_Cat1_AI_Search_Ramesh_LiveDemo_Cut.mp4`](AuraRec_Cat1_AI_Search_Ramesh_LiveDemo_Cut.mp4)."
+        if slug == "01-ai-search"
+        else "Local Apple Silicon voice-matched narration (`Qwen3-TTS-12Hz-1.7B-Base` ICL) generated from Ramesh Gopisetty's own `AI Search.mp4` voice sample."
+        + (" Embeds real cropped live `/for-you` demo footage." if slug == "04-best-combo" else "")
+    )
+    t_md = f"""# {tr['title']} — Narrated Feature Video Transcript (~4 min)
 
 > **Video File:** [`{tr['out_filename']}`]({tr['out_filename']}) (**`{dur_str}`** · `{size_mb:.2f} MB` · `1280×720 @ 24fps` · H.264 High + 128 kbps AAC)  
 > **Presented By:** **{PRESENTER_NAME}** ({PRESENTER_TITLE})  
 > **Category:** {tr['category_label']}  
 > **GitHub Reference:** {GITHUB_URL}  
-> **Voice Engine:** `{engine}` (studio-normalized `-16 LUFS`)
+> **Friction Log:** [`FRICTION_LOG.md`](FRICTION_LOG.md) ([GitHub](https://github.com/ramgopisetty/AuraRec/blob/main/FRICTION_LOG.md))  
+> **Voice & Audio:** {voice_note} Studio-normalized to `-16 LUFS`.
 
 | Timestamp | Section | Spoken Narration |
 | :---: | :--- | :--- |
@@ -685,21 +723,29 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cards-only", action="store_true", help="Only render custom 1280x720 preview slides")
     ap.add_argument("--only", nargs="*", default=[], help="Optional track slug filter")
+    ap.add_argument("--manifest", type=str, default="", help="Optional custom audio_manifest.json path")
+    ap.add_argument("--specs", type=str, default="_narrated_specs", help="Specs module name in scripts/")
     args = ap.parse_args()
+
+    tracks = NARRATED_TRACKS
+    if args.specs != "_narrated_specs":
+        import importlib
+        tracks = importlib.import_module(args.specs).NARRATED_TRACKS
 
     if args.cards_only:
         preview_all_cards()
         return
 
-    if not AUDIO_MANIFEST.exists():
-        raise FileNotFoundError(f"Missing {AUDIO_MANIFEST} — run scripts/synthesize_narrated_audio.py first!")
-    manifest = json.loads(AUDIO_MANIFEST.read_text(encoding="utf-8"))
+    mpath = Path(args.manifest) if args.manifest else AUDIO_MANIFEST
+    if not mpath.exists():
+        raise FileNotFoundError(f"Missing {mpath} — run audio synthesis first!")
+    manifest = json.loads(mpath.read_text(encoding="utf-8"))
     engine = manifest.get("engine", "unknown")
     only = set(args.only)
 
     print(f"=== Rendering Full Narrated Presentation Videos (engine={engine}) ===")
     results = []
-    for tr in NARRATED_TRACKS:
+    for tr in tracks:
         if only and tr["slug"] not in only:
             continue
         results.append(render_narrated_track(tr, manifest["tracks"][tr["slug"]], engine))

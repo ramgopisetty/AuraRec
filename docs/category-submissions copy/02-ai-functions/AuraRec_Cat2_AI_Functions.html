@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AuraRec AI · SQL Brain — Cat 2 · AI Functions Submission Deck</title>
+<style>
+  :root {
+    --bg:#0b0f17; --card:#121826; --card2:#182133; --border:#263249;
+    --text:#eef2f8; --muted:#93a2bd; --ivory:#f8f6f2;
+    --green:#10b981; --green-l:#6ee7b7; --blue:#38bdf8; --blue-l:#7dd3fc;
+    --purple:#a78bfa; --purp-l:#ddd6fe; --amber:#f59e0b; --amber-l:#fcd34d; --red:#f43f5e;
+    --acc:#a78bfa; --acc-l:#ddd6fe; --acc2:#f59e0b; --acc2-l:#fcd34d;
+    --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Arial,sans-serif;
+    --mono:"SF Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:var(--sans); background:#05080f; color:var(--text);
+    height:100vh; overflow:hidden; display:flex; flex-direction:column;
+  }
+  .topbar {
+    height:40px; background:#0a0f1c; border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; padding:0 12px;
+    font-size:11.5px; flex-shrink:0; gap:8px;
+  }
+  .topbar .left { display:flex; align-items:center; gap:8px; font-weight:800; color:#fff; white-space:nowrap; }
+  .topbar .acts { display:flex; align-items:center; gap:3px; overflow:hidden; }
+  .topbar .controls { display:flex; align-items:center; gap:5px; white-space:nowrap; }
+  .tbtn {
+    background:var(--card2); border:1px solid var(--border); color:var(--text);
+    padding:3px 8px; border-radius:6px; cursor:pointer; font-size:10.8px; font-weight:600;
+  }
+  .tbtn:hover, .tbtn.on { border-color:var(--acc); color:var(--acc-l); background:rgba(255,255,255,0.06); }
+  .tbtn.master { border-color:var(--acc); color:var(--acc-l); }
+  .abtn {
+    background:transparent; border:1px solid transparent; color:var(--muted);
+    padding:3px 7px; border-radius:5px; cursor:pointer; font-size:10.3px; font-weight:700;
+  }
+  .abtn:hover { color:#fff; border-color:var(--border); }
+  .abtn.cur { color:var(--acc-l); border-color:var(--acc); background:rgba(255,255,255,0.06); }
+
+  .progress { height:3px; background:#111827; flex-shrink:0; }
+  .progress-bar { height:100%; background:linear-gradient(90deg,var(--acc),var(--acc2)); transition:width 0.22s ease; }
+
+  .stage { flex:1; display:grid; place-items:center; padding:8px; overflow:hidden; min-height:0; }
+  .slide {
+    display:none;
+    width:min(97vw, calc((100vh - 60px) * 16 / 9));
+    aspect-ratio:16 / 9;
+    background:var(--bg); border:1px solid var(--border); border-radius:12px;
+    box-shadow:0 20px 56px rgba(0,0,0,0.68);
+    position:relative; overflow:hidden; padding:1.7% 3.0% 3.3%;
+    flex-direction:column;
+  }
+  body.notes-open .slide { width:min(96vw, calc((100vh - 182px) * 16 / 9)); }
+  .slide::before {
+    content:""; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg,var(--acc),var(--acc2));
+  }
+  .slide.active { display:flex; animation:fadeIn 0.16s ease; }
+  @keyframes fadeIn { from { opacity:0.35; } to { opacity:1; } }
+
+  .notes-drawer {
+    display:none; height:122px; background:#0c1322; border-top:2px solid var(--acc);
+    padding:9px 18px; overflow-y:auto; flex-shrink:0; font-size:12.8px; line-height:1.48; color:#e2e8f0;
+  }
+  body.notes-open .notes-drawer { display:block; }
+  .notes-drawer .nh { font-size:10.3px; font-weight:800; color:var(--acc-l); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:3px; }
+
+  .eyebrow { font-size:clamp(7.6px,0.72vw,10.2px); font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--acc-l); flex-shrink:0; }
+  h1.stitle { font-size:clamp(14.5px,1.82vw,26px); font-weight:800; margin-top:1px; color:#fff; letter-spacing:-0.02em; line-height:1.14; flex-shrink:0; }
+  .ssub { font-size:clamp(8.2px,0.82vw,11.6px); color:var(--muted); margin-top:2px; margin-bottom:7px; flex-shrink:0; }
+  .body { flex:1; display:flex; flex-direction:column; gap:7px; min-height:0; overflow:hidden; }
+
+  .img-fit {
+    flex:1; min-height:0; display:flex; align-items:center; justify-content:center;
+    background:#080c14; border:1px solid var(--border); border-radius:9px; overflow:hidden;
+  }
+  .img-fit.ivory { background:var(--ivory); }
+  .img-fit img, .img-fit video { width:100%; height:100%; object-fit:contain; display:block; }
+  .fy-zoom img { transform:scale(1.18); transform-origin:center 52%; }
+
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:11px; flex:1; min-height:0; }
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; flex:1; min-height:0; }
+  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; flex-shrink:0; }
+  .col { display:flex; flex-direction:column; min-height:0; gap:4px; }
+
+  .card {
+    background:var(--card); border:1px solid var(--border); border-radius:9px; padding:7px 10px;
+    font-size:clamp(7.3px,0.72vw,10.0px); line-height:1.34;
+  }
+  .card h4 { font-size:clamp(8.0px,0.78vw,10.8px); margin-bottom:2px; font-weight:800; }
+  .kpi {
+    background:var(--card); border:1px solid var(--border); border-radius:9px; padding:5px 7px; text-align:center;
+  }
+  .kpi.g { border-color:var(--green); } .kpi.b { border-color:var(--blue); }
+  .kpi.p { border-color:var(--purple); } .kpi.a { border-color:var(--amber); }
+  .kpi b { display:block; font-size:clamp(13px,1.45vw,21px); color:var(--green); line-height:1.1; }
+  .kpi.b b { color:var(--blue); } .kpi.p b { color:var(--purple); } .kpi.a b { color:var(--amber); }
+  .kpi span { display:block; font-size:clamp(7.5px,0.70vw,10px); color:#fff; font-weight:700; margin-top:1px; }
+  .kpi small { display:block; font-size:clamp(6.6px,0.60vw,8.5px); color:var(--muted); }
+
+  .code {
+    background:#080c14; border:1px solid var(--acc); border-radius:7px; padding:6px 9px;
+    font-family:var(--mono); font-size:clamp(6.4px,0.60vw,8.5px); color:#dbeafe;
+    white-space:pre-wrap; line-height:1.33; flex-shrink:0;
+  }
+  .cap { font-size:clamp(6.8px,0.63vw,8.9px); color:var(--blue-l); text-align:center; font-weight:700; flex-shrink:0; }
+  code { font-family:var(--mono); font-size:0.93em; }
+
+  .step-cue {
+    background:var(--card2); border-left:3px solid var(--acc); border-radius:6px;
+    padding:4.5px 8px; font-size:clamp(7.2px,0.68vw,9.5px); line-height:1.28;
+    cursor:pointer; transition:background 0.15s;
+  }
+  .step-cue:hover { background:rgba(255,255,255,0.09); }
+  .step-cue b { font-family:var(--mono); color:var(--acc-l); margin-right:3px; font-size:0.92em; }
+  .step-cue.b { border-left-color:var(--blue); } .step-cue.b b { color:var(--blue-l); }
+  .step-cue.p { border-left-color:var(--purple); } .step-cue.p b { color:var(--purp-l); }
+  .step-cue.a { border-left-color:var(--amber); } .step-cue.a b { color:var(--amber-l); }
+
+  table.ft { width:100%; border-collapse:collapse; font-size:clamp(7.0px,0.68vw,9.6px); line-height:1.30; }
+  table.ft.tall { height:100%; font-size:clamp(7.4px,0.72vw,10.2px); line-height:1.35; }
+  table.ft.tall td { padding:7px 8px; }
+  table.ft.tall th { padding:7px 8px; }
+  table.ft th { text-align:left; padding:5px 6px; background:var(--card2); color:var(--blue-l); border-bottom:1px solid var(--border); font-weight:800; }
+  table.ft td { padding:5px 6px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  table.ft tr:last-child td { border-bottom:none; }
+  table.ft tr:nth-child(even) td { background:rgba(255,255,255,0.018); }
+  .sev { display:inline-block; padding:1px 5px; border-radius:999px; font-weight:800; font-size:0.78em; border:1px solid; }
+  .sev.crit { color:var(--red); border-color:var(--red); background:rgba(244,63,94,0.14); }
+  .sev.high { color:var(--amber-l); border-color:var(--amber); background:rgba(245,158,11,0.14); }
+  .sev.med  { color:var(--blue-l); border-color:var(--blue); background:rgba(56,189,248,0.14); }
+
+  .sfoot {
+    position:absolute; bottom:0; left:3.0%; right:3.0%; height:22px;
+    border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;
+    font-size:clamp(6.8px,0.60vw,8.8px); color:var(--muted); background:var(--bg);
+  }
+  .modal {
+    display:none; position:fixed; inset:0; background:rgba(4,7,14,0.88); z-index:99;
+    align-items:center; justify-content:center; padding:18px;
+  }
+  .modal.open { display:flex; }
+  .modal-box {
+    width:min(1040px,95vw); background:var(--card); border:2px solid var(--acc);
+    border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:8px;
+  }
+  .modal-box video { width:100%; max-height:70vh; border-radius:8px; background:#000; }
+  @media print {
+    body { height:auto; overflow:visible; background:#0b0f17; }
+    .topbar, .progress, .notes-drawer, .modal { display:none !important; }
+    .stage { display:block; padding:0; }
+    .slide { display:flex !important; width:100% !important; border:none; border-radius:0; page-break-after:always; box-shadow:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="left">
+      <span style="display:inline-grid;place-items:center;width:21px;height:21px;border-radius:5px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04131a;font-weight:900;">2</span>
+      <span>AuraRec AI · SQL Brain · Cat 2 · AI Functions</span>
+    </div>
+    <div class="acts">
+      <button class="abtn" data-range="0,0" onclick="show(0)">Title</button>
+      <button class="abtn" data-range="1,1" onclick="show(1)">Demo 1</button>
+      <button class="abtn" data-range="2,2" onclick="show(2)">Concept</button>
+      <button class="abtn" data-range="3,3" onclick="show(3)">Features &amp; SQL</button>
+      <button class="abtn" data-range="4,4" onclick="show(4)">Demo 2</button>
+      <button class="abtn" data-range="5,5" onclick="show(5)">Demo 3</button>
+      <button class="abtn" data-range="6,6" onclick="show(6)">Bench &amp; Friction</button>
+      <button class="abtn" data-range="7,7" onclick="show(7)">Summary</button>
+    </div>
+    <div class="controls">
+      <!-- NARRATED_BTN_START --><button class="tbtn" style="background:linear-gradient(135deg,#a78bfa,#0ea5e9);color:#04131a;border-color:#a78bfa;font-weight:800;" onclick="openNarrated()" title="Watch full voice-over presentation by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)">🔊 Narrated 02:03</button><!-- NARRATED_BTN_END -->
+      <button class="tbtn master" onclick="openMaster()" title="Play combined full silent master video">▶ Silent 03:20</button>
+      <button class="tbtn" onclick="go(-1)">←</button>
+      <span id="counter" style="font-family:var(--mono);color:var(--acc-l);min-width:42px;text-align:center;">1 / 8</span>
+      <button class="tbtn" onclick="go(1)">→</button>
+      <button class="tbtn" id="notesBtn" onclick="toggleNotes()">🗣 Notes (N)</button>
+      <button class="tbtn" onclick="document.documentElement.requestFullscreen?.()">⛶</button>
+      <button class="tbtn" onclick="window.print()">🖨 PDF</button>
+    </div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="pbar"></div></div>
+
+  <div class="stage">
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active">
+      <div class="two" style="grid-template-columns:1.35fr 1fr;gap:18px;align-items:center;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div><span style="background:rgba(255,255,255,0.06);border:1px solid var(--acc);color:var(--acc-l);padding:3px 12px;border-radius:999px;font-size:clamp(7.0px,0.66vw,9.4px);font-weight:800;letter-spacing:0.05em;">ALLOYDB EXPRESS HACKATHON  ·  CATEGORY 2: AI FUNCTIONS + SMART BATCHING BONUS</span></div>
+          <div style="font-size:clamp(28px,3.6vw,52px);font-weight:900;letter-spacing:-0.03em;line-height:1.02;background:linear-gradient(135deg,#fff 35%,var(--acc-l) 75%,var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AuraRec AI · SQL Brain</div>
+          <div style="font-size:clamp(12px,1.34vw,19px);color:var(--acc-l);line-height:1.25;font-weight:700;">All 7 Built-In Gemini AI SQL Functions + Smart Batching (25× Lower Cost) + Instant Virtual Try-On</div>
+          <div style="font-size:clamp(8.2px,0.80vw,11.4px);color:var(--muted);line-height:1.45;">Zero LangChain glue — ai.extract(), ai.classify(), ai.if(), ai.rank(), ai.generate(), ai.analyze_sentiment(), and ai.summarize() run natively in AlloyDB Express PG 18.4 SQL, accelerated by Smart Batching (AIFunctionApply), tiered gemini-4-neon ($3/$15) &amp; 3.71s Try-On.</div>
+          <div style="font-size:clamp(7.0px,0.66vw,9.2px);font-weight:800;color:var(--acc-l);letter-spacing:0.06em;margin-top:2px;">FOCUSED 8-SLIDE TRACK WALKTHROUGH · COMBINED SILENT DEMO: 03:20</div>
+          <div class="four"><div class="card" style="border-color:#a78bfa;text-align:center;cursor:pointer;" onclick="show(1)"><div style="color:#ddd6fe;font-weight:800;font-size:0.80em;">DEMO 1</div><b style="color:#fff;">Aarav &amp; Try-On</b><div style="color:var(--muted);font-size:0.80em;">3.71s Gemini Img</div></div><div class="card" style="border-color:#f59e0b;text-align:center;cursor:pointer;" onclick="show(2)"><div style="color:#fcd34d;font-weight:800;font-size:0.80em;">CONCEPT</div><b style="color:#fff;">Express Bus</b><div style="color:var(--muted);font-size:0.80em;">Smart Batch + Prep</div></div><div class="card" style="border-color:#a78bfa;text-align:center;cursor:pointer;" onclick="show(3)"><div style="color:#ddd6fe;font-weight:800;font-size:0.80em;">FEATURES</div><b style="color:#fff;">7 SQL AI Fns</b><div style="color:var(--muted);font-size:0.80em;">Tiered Gemini 4</div></div><div class="card" style="border-color:#f59e0b;text-align:center;cursor:pointer;" onclick="show(4)"><div style="color:#fcd34d;font-weight:800;font-size:0.80em;">DEMOS 2–3</div><b style="color:#fff;">Live + 25× Proof</b><div style="color:var(--muted);font-size:0.80em;">O(1) scaling lab</div></div></div>
+          <div class="card" style="background:var(--card2);text-align:center;font-size:clamp(6.4px,0.61vw,8.6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><b>LIVE (us-west1 · rev 00006-jb4): 7/7 SQL AI Fns · 25× Lower EXPLAIN Cost · Flat O(1) 6–50 Rows · gemini-4-neon (Zero 2.5!) · 3.71s Try-On</b></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;height:95%;min-height:0;">
+          <div class="col" style="flex:1.15;">
+            <div class="img-fit" style="border-color:var(--acc);border-width:2px;"><img src="images/aarav_lb_04_tryon_cognac.png" alt="Aarav Virtual Try-On: 3.1-flash-lite-image (3.71s) + AI Stylist Note" /></div>
+            <div class="cap" style="color:var(--acc-l);">Aarav Virtual Try-On: 3.1-flash-lite-image (3.71s) + AI Stylist Note</div>
+          </div>
+          <div class="col" style="flex:1;">
+            <div class="img-fit" style="border-color:var(--acc2);"><img src="images/08_smart_batching_explain.png" alt="BONUS: Smart Batching EXPLAIN — 500K vs 6.25M (25× @ 100 Rows!)" /></div>
+            <div class="cap" style="color:var(--acc2-l);">BONUS: Smart Batching EXPLAIN — 500K vs 6.25M (25× @ 100 Rows!)</div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Featuring Aarav Sharma (San Francisco 47°F · Warm Autumn) · Press <b>N</b> for plain-English voice-over script · Click <b>▶ Silent 03:20</b> for master video</span><span>1 / 8</span></div>
+    </section>
+
+    
+    <!-- SLIDE 2: 01_aarav_ai_styled_and_tryon_silent.mp4 -->
+    <section class="slide">
+      <div class="eyebrow">Live Demo 1 of 3 · AI-Styled Picks &amp; Virtual Try-On (/for-you, /lookbook)</div>
+      <h1 class="stitle">Meet Aarav: Plain-English AI Styling + 1-Tap Virtual Try-On</h1>
+      <div class="ssub">See the human-friendly payoff of our AI Functions &amp; upgraded Gemini image stack — silent clip ready for your live voice-over.</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.85fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--acc);border-width:2px;">
+              <video id="vid1" controls preload="metadata" poster="images/aarav_lb_04_tryon_cognac.png">
+                <source src="videos/01_aarav_ai_styled_and_tryon_silent.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap" style="color:var(--acc-l);">▶ Silent Clip: <code>videos/01_aarav_ai_styled_and_tryon_silent.mp4</code> (01:08 · 1.90 MB · No AI Voice)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;justify-content:space-between;min-height:0;">
+            <div style="font-size:clamp(7.4px,0.70vw,9.8px);font-weight:800;color:var(--acc-l);letter-spacing:0.05em;">VOICE-OVER STEP CUES (CLICK TO SEEK)</div>
+            <div class="step-cue p" onclick="seekVid('vid1',4.0)"><b>0:04</b> <b>AI Stylist Note</b> — Aarav /for-you: Warm Autumn rationale in plain English</div><div class="step-cue p" onclick="seekVid('vid1',12.5)"><b>0:12</b> <b>1-Tap &#x27;On Me&#x27; ✨</b> — Seamless flip onto Aarav on a San Francisco street!</div><div class="step-cue p" onclick="seekVid('vid1',24.0)"><b>0:24</b> <b>Smart-Batch Button</b> — /lookbook hero: 1-click &#x27;Smart-Batch AI (100)&#x27; trigger</div><div class="step-cue p" onclick="seekVid('vid1',33.5)"><b>0:33</b> <b>Cognac Try-On</b> — 3.1-flash-lite-image (3.71s raw) + 3-model live picker</div><div class="step-cue p" onclick="seekVid('vid1',46.5)"><b>0:46</b> <b>4-Look Gallery</b> — All 4 Aarav renders cached in AlloyDB + GCS (255 ms warm)</div><div class="step-cue p" onclick="seekVid('vid1',57.5)"><b>0:57</b> <b>Olive Field Jacket</b> — Quick-switch (92% match · Banana Republic · zero 2.5!)</div>
+            <div class="card" style="border-color:var(--acc);background:rgba(255,255,255,0.035);">
+              <b style="color:var(--acc-l);">Zero Legacy 2.5 Models:</b> 3.1-flash-lite-image is 3.1× faster than removed 2.5 (3.71s vs 11.4s), with 3.1-flash-image HD &amp; nano-banana-3 selectable right in the modal!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Cat 2 · AI Functions · Live route: http://127.0.0.1:8080/for-you &amp; /lookbook · Press <b>N</b> for speaking script</span><span>2 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 3: CONCEPT & ARCHITECTURE -->
+    <section class="slide">
+      <div class="eyebrow">Concept &amp; Design · The Express Bus &amp; Restaurant Kitchen Patterns</div>
+      <h1 class="stitle">Move AI Into SQL — Batch 100 Items Offline, Serve in 29 ms Online</h1>
+      <div class="ssub">Two breakthroughs make in-database AI both production-fast and 25% cheaper: Smart Batching + Adaptive Tiered Models.</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.58fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--acc);"><img src="images/precompute_vs_realtime_diagram.png" alt="Track Architecture Diagram" /></div>
+            <div class="cap" style="color:var(--acc-l);">▲ Restaurant Kitchen Prep: 100-row Smart Batching (AIFunctionApply) in background -&gt; 29–38.7 ms online reads (~600× faster)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;justify-content:space-between;min-height:0;">
+            <div class="card" style="border-color:#f59e0b;"><h4 style="color:#f59e0b;">Traditional AI Glue Is Painful</h4>Pulling rows from Postgres into Python, looping 100 LLM HTTP calls, parsing flaky JSON, checking retries, and writing back wastes code, network hops &amp; latency.</div><div class="card" style="border-color:#a78bfa;"><h4 style="color:#a78bfa;">Smart Batching = Express Bus!</h4>Row-by-row ai.if() sends 100 tiny taxis (~12.5M planner cost). Turning on enable_ai_function_acceleration puts ALL 100 rows on ONE express bus: Custom Scan (AIFunctionApply) = 500K cost (25× lower!) &amp; flat ~21s from 6 to 50 rows!</div><div class="card" style="border-color:#10b981;"><h4 style="color:#10b981;">Our Adaptive Batching Rule</h4>Because we benchmarked ~20s fixed startup overhead (Friction Log F5), AuraRec chooses automatically: direct scalar SQL (797 ms) for ≤25 interactive rows, and AIFunctionApply for &gt;25 bulk / 100-row Top-100!</div><div class="card" style="border-color:#38bdf8;"><h4 style="color:#38bdf8;">Smart Tiered Gemini 4 Stack</h4>Zero legacy 2.5 anywhere! We discovered GA gemini-4-neon ($3/$15 — 25% cheaper than deprecated argon $4/$20!) works natively in SQL with ZERO create_model(), paired with 3.5-flash-lite (797 ms) &amp; 3.1-flash-lite-image (3.71s, 3.1× faster)!</div>
+          </div>
+        </div>
+        <div class="four"><div class="kpi p"><b>7 / 7</b><span>SQL AI Functions</span><small>No LangChain glue</small></div><div class="kpi g"><b>25×</b><span>Lower EXPLAIN Cost</span><small>500K vs 12.5M @ 100</small></div><div class="kpi a"><b>25%</b><span>Cheaper Gemini 4</span><small>Neon $3/$15 vs Argon</small></div><div class="kpi b"><b>3.71 s</b><span>Live Virtual Try-On</span><small>3.1× faster than 2.5</small></div></div>
+      </div>
+      <div class="sfoot"><span>Cat 2 · AI Functions · Plain-English Design &amp; Architecture · Press <b>N</b> for speaking script</span><span>3 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 4: EXACT FEATURES & SQL -->
+    <section class="slide">
+      <div class="eyebrow">All 7 AlloyDB AI SQL Functions + Tiered Vertex AI Models</div>
+      <h1 class="stitle">Exact SQL AI Function Map — What Each Does &amp; WHERE It Appears</h1>
+      <div class="ssub">Every function uses AlloyDB PG 18&#x27;s native google_ml_integration ai.* syntax — zero external orchestration SDKs.</div>
+      <div class="body" style="gap:9px;">
+        <div style="flex:1;min-height:0;overflow:hidden;border:1px solid var(--border);border-radius:8px;display:flex;flex-direction:column;">
+          <table class="ft tall">
+            <thead><tr><th>AlloyDB Feature</th><th>What It Does (Plain English)</th><th>Everyday Analogy</th><th>EXACT Place Used in AuraRec</th><th>Live Proof</th></tr></thead>
+            <tbody><tr><td style="font-family:var(--mono);color:var(--acc-l);white-space:nowrap;">ai.extract()</td><td>Pulls structured JSON (colors, fabrics, cuisines, allergens) out of messy free text.</td><td style="color:var(--amber-l);">A highlighter organizing a scribbled note.</td><td>/ Studio persona card &amp; AI Enrich JSON table</td><td style="color:var(--blue-l);white-space:nowrap;">4.80 s combined<br>(3 fns in 1 SQL)</td></tr><tr><td style="font-family:var(--mono);color:var(--acc-l);white-space:nowrap;">ai.classify()</td><td>Labels vibe &amp; cuisine into clean categories (Smart Casual, Resort, Spicy/Bold).</td><td style="color:var(--amber-l);">Sorting mail into neat labeled bins.</td><td>Style &amp; Cuisine badges + Catalog Enrich tags</td><td style="color:var(--blue-l);white-space:nowrap;">gemini-4-neon<br>4.38 s in SQL</td></tr><tr><td style="font-family:var(--mono);color:var(--acc-l);white-space:nowrap;"><b>ai.if()</b><br><span style="color:var(--muted);font-size:0.88em;font-family:var(--sans);">(+ Smart Batch!)</span></td><td>Plain-English TRUE/FALSE gate for allergen safety &amp; weather/occasion fit.</td><td style="color:var(--amber-l);">A careful waiter double-checking allergies.</td><td>Green &#x27;ai.if() ✓&#x27; / Red &#x27;flagged&#x27; + 100-row batch</td><td style="color:var(--blue-l);white-space:nowrap;">797 ms scalar · 20.9s<br>50-row flat batch!</td></tr><tr><td style="font-family:var(--mono);color:var(--acc-l);white-space:nowrap;">ai.rank()</td><td>Scores each candidate 1–10 with natural-language nuance &amp; user preferences.</td><td style="color:var(--amber-l);">A personal stylist ranking final picks.</td><td>&#x27;ai.rank 9.5/10&#x27; pill + Hybrid Search checkbox</td><td style="color:var(--blue-l);white-space:nowrap;">gemini-4-neon<br>5.20 s in SQL</td></tr><tr><td style="font-family:var(--mono);color:var(--acc-l);white-space:nowrap;">ai.generate()</td><td>Writes cohesive personalized Day Plan &amp; human stylist explanations in SQL.</td><td style="color:var(--amber-l);">A concierge writing a custom itinerary.</td><td>Personalized Day Plan box + &#x27;Why picked for Aarav&#x27;</td><td style="color:var(--blue-l);white-space:nowrap;">gemini-4-neon<br>5.03 s in SQL</td></tr><tr><td style="font-family:var(--mono);color:var(--acc-l);white-space:nowrap;">ai.analyze_sentiment()</td><td>Instantly tags Like/Save/Skip feedback &amp; comments as positive / neutral / negative.</td><td style="color:var(--amber-l);">A mood ring for customer reactions.</td><td>Live toast on click -&gt; user_feedback table</td><td style="color:var(--blue-l);white-space:nowrap;">771 ms full OLTP<br>write + AI tag</td></tr><tr><td style="font-family:var(--mono);color:var(--acc-l);white-space:nowrap;">ai.summarize()</td><td>Writes crisp editorial marketing taglines for catalog items inside SQL.</td><td style="color:var(--amber-l);">Turning a paragraph into a sharp headline.</td><td>/ AI Enrich tab tagline column (drs-001..003)</td><td style="color:var(--blue-l);white-space:nowrap;">1 SQL query w/<br>classify + extract</td></tr></tbody>
+          </table>
+        </div>
+        <div class="code" style="padding:8px 11px;font-size:clamp(6.7px,0.63vw,8.9px);line-height:1.40;">-- 1) SMART BATCHING 100-ROW PRECOMPUTE (flat single-table WHERE unlocks Custom Scan AIFunctionApply! — see F6):
+SET LOCAL google_ml_integration.enable_ai_function_acceleration = on;
+SELECT item_id FROM catalog_items WHERE item_id = ANY(:ids_100)
+  AND ai.if(&#x27;Suitable for Aarav (Warm Autumn, nut-free, 47F SF smart-casual)? &#x27; || title || &#x27; - &#x27; || subtitle, model_id =&gt; &#x27;gemini-4-neon&#x27;);
+-- 2) 3 AI FUNCTIONS IN ONE SQL QUERY (Catalog Enrichment, 4.80s live):
+SELECT title, ai.classify(description, ARRAY[&#x27;Smart Casual&#x27;,&#x27;Formal Classic&#x27;,&#x27;Minimalist&#x27;,&#x27;Resort&#x27;]) AS style,
+       ai.extract(description, ARRAY[&#x27;primary_fabric&#x27;,&#x27;vibe_adjectives&#x27;,&#x27;best_time_of_day&#x27;]) AS attrs, ai.summarize(description) AS tagline
+FROM catalog_items WHERE item_id = ANY(:ids);</div>
+      </div>
+      <div class="sfoot"><span>Cat 2 · AI Functions · Verified live on AlloyDB Express PG 18.4 (aurarec-express-v2, us-west1)</span><span>4 / 8</span></div>
+    </section>
+
+    
+    <!-- SLIDE 5: 02_seven_sql_ai_functions_silent.mp4 -->
+    <section class="slide">
+      <div class="eyebrow">Live Demo 2 of 3 · All 7 In-SQL Gemini AI Functions (/)</div>
+      <h1 class="stitle">Watch All 7 Native ai.* SQL Functions Run Live — Zero AI Glue</h1>
+      <div class="ssub">From raw messy free text to structured JSON, allergen gating, 1–10 ranking, Day Plan prose, mood scoring &amp; taglines.</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.85fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--acc);border-width:2px;">
+              <video id="vid2" controls preload="metadata" poster="images/09_catalog_enrich_ai.png">
+                <source src="videos/02_seven_sql_ai_functions_silent.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap" style="color:var(--acc-l);">▶ Silent Clip: <code>videos/02_seven_sql_ai_functions_silent.mp4</code> (01:06 · 1.84 MB · No AI Voice)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;justify-content:space-between;min-height:0;">
+            <div style="font-size:clamp(7.4px,0.70vw,9.8px);font-weight:800;color:var(--acc-l);letter-spacing:0.05em;">VOICE-OVER STEP CUES (CLICK TO SEEK)</div>
+            <div class="step-cue a" onclick="seekVid('vid2',4.0)"><b>0:04</b> <b>Messy User Note</b> — Free text: &#x27;love spicy Thai, strictly avoid peanuts!&#x27;</div><div class="step-cue a" onclick="seekVid('vid2',12.5)"><b>0:12</b> <b>extract+classify+gen</b> — ai.extract() JSON · ai.classify() tags · ai.generate() Day Plan</div><div class="step-cue a" onclick="seekVid('vid2',26.0)"><b>0:26</b> <b>if + rank + sentiment</b> — Green &#x27;ai.if() ✓&#x27; vs Red &#x27;flagged&#x27; · ai.rank · mood toast!</div><div class="step-cue a" onclick="seekVid('vid2',38.5)"><b>0:38</b> <b>Allergy Safety Gate</b> — Food cards: ai.if() strict allergen check + ai.rank 9.5/10</div><div class="step-cue a" onclick="seekVid('vid2',50.0)"><b>0:50</b> <b>ai.summarize() Trio</b> — classify + extract JSON + summarize in ONE SQL query!</div>
+            <div class="card" style="border-color:var(--acc);background:rgba(255,255,255,0.035);">
+              <b style="color:var(--acc-l);">Wait — Count Them!</b> 1) extract  2) classify  3) generate  4) if  5) rank  6) analyze_sentiment  7) summarize — ALL 7 live on AlloyDB Express PG 18.4!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Cat 2 · AI Functions · Live route: http://127.0.0.1:8080/ (Studio &amp; AI Enrichment Tab) · Press <b>N</b> for speaking script</span><span>5 / 8</span></div>
+    </section>
+
+    
+    <!-- SLIDE 6: 03_smart_batching_25x_bonus_silent.mp4 -->
+    <section class="slide">
+      <div class="eyebrow">Live Demo 3 of 3 · BONUS: Smart Batching (AIFunctionApply)</div>
+      <h1 class="stitle">Side-by-Side Smart Batching Lab: Flat O(1) Scaling &amp; 25× Lower Cost</h1>
+      <div class="ssub">Proof that toggling one PostgreSQL flag turns row-by-row LLM loops into a single batched Custom Scan operator.</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.85fr 1fr;gap:11px;">
+          <div class="col">
+            <div class="img-fit" style="border-color:var(--acc);border-width:2px;">
+              <video id="vid3" controls preload="metadata" poster="images/08_smart_batching_explain.png">
+                <source src="videos/03_smart_batching_25x_bonus_silent.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap" style="color:var(--acc-l);">▶ Silent Clip: <code>videos/03_smart_batching_25x_bonus_silent.mp4</code> (01:06 · 3.10 MB · No AI Voice)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;justify-content:space-between;min-height:0;">
+            <div style="font-size:clamp(7.4px,0.70vw,9.8px);font-weight:800;color:var(--acc-l);letter-spacing:0.05em;">VOICE-OVER STEP CUES (CLICK TO SEEK)</div>
+            <div class="step-cue " onclick="seekVid('vid3',4.0)"><b>0:04</b> <b>Live 50-Row Bench</b> — Smooth scroll: Smart Batching ON vs OFF + 19 matched pills</div><div class="step-cue " onclick="seekVid('vid3',20.5)"><b>0:20</b> <b>EXPLAIN Proof</b> — cost=500,029 (ON) vs 6,250,111 (OFF) — 12.5× @ 50, 25× @ 100</div><div class="step-cue " onclick="seekVid('vid3',32.5)"><b>0:32</b> <b>Kitchen Prep Pattern</b> — Offline 100-row batch -&gt; 29–38.7 ms online reads (~600×!)</div><div class="step-cue " onclick="seekVid('vid3',42.0)"><b>0:42</b> <b>Aarav Batch Audit</b> — 20 ms DB: every batch job + EXPLAIN stored in AlloyDB</div><div class="step-cue " onclick="seekVid('vid3',53.0)"><b>0:53</b> <b>O(1) Scaling Curve</b> — 6/12/36/50 rows = 20.9s flat! Crossover at ~33 rows</div>
+            <div class="card" style="border-color:var(--acc);background:rgba(255,255,255,0.035);">
+              <b style="color:var(--acc-l);">Critical Discovery (F6):</b> Wrapping rows in FROM (SELECT ... LIMIT n) silently disables AIFunctionApply! Flat WHERE item_id = ANY(ARRAY[...]) unlocks it reliably.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Cat 2 · AI Functions · Live route: http://127.0.0.1:8080/ · Smart Batching Lab &amp; /lookbook Audit · Press <b>N</b> for speaking script</span><span>6 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 7: BENCHMARKS & FRICTION LOG -->
+    <section class="slide">
+      <div class="eyebrow">Proof &amp; Category 5 Friction Log · Tiered Gemini 4 + Smart Batching</div>
+      <h1 class="stitle">O(1) Scaling Curve, Global Pricing Matrix &amp; 5 High-Value Findings</h1>
+      <div class="ssub">Zero guessing — we benchmarked 6, 12, 36, 50 &amp; 100 rows plus every Gemini 4 &amp; 3.1 image model live in SQL &amp; Vertex AI.</div>
+      <div class="body">
+        <div class="two" style="grid-template-columns:0.94fr 1.06fr;gap:12px;">
+          <div class="col" style="gap:7px;">
+            <div style="font-size:clamp(7.2px,0.68vw,9.4px);font-weight:800;color:var(--acc-l);letter-spacing:0.05em;flex-shrink:0;">VERIFIED LIVE MEASUREMENTS (CLOUD RUN us-west1)</div>
+            <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;flex:1.15;min-height:0;">
+              <table class="ft tall" style="font-size:clamp(7.0px,0.68vw,9.6px);">
+                <thead><tr><th>Operation / Model</th><th>Measured</th><th>Notes</th></tr></thead>
+                <tbody><tr><td><b>gemini-4-neon (ACTIVE)</b></td><td style="font-family:var(--mono);color:var(--acc-l);font-weight:800;white-space:nowrap;">$3 / $15</td><td style="color:var(--muted);">3.52 s SQL · 25% &lt; Argon!</td></tr><tr><td><b>gemini-4-hydrogen (GA alt)</b></td><td style="font-family:var(--mono);color:var(--acc-l);font-weight:800;white-space:nowrap;">$1.50 / $7.50</td><td style="color:var(--muted);">4.02 s SQL · free tier avail</td></tr><tr><td><b>gemini-4-argon (DEPRECATED)</b></td><td style="font-family:var(--mono);color:var(--acc-l);font-weight:800;white-space:nowrap;">$4 / $20</td><td style="color:var(--muted);">2.05 s SQL -&gt; Carbon</td></tr><tr><td><b>gemini-3.5-flash-lite (ACTIVE)</b></td><td style="font-family:var(--mono);color:var(--acc-l);font-weight:800;white-space:nowrap;">Low-cost</td><td style="color:var(--muted);">797 ms interactive scalar SQL</td></tr><tr><td><b>3.1-flash-lite-image (ACTIVE)</b></td><td style="font-family:var(--mono);color:var(--acc-l);font-weight:800;white-space:nowrap;">Image tier</td><td style="color:var(--muted);">3.71 s raw (3.1× &lt; old 2.5!)</td></tr><tr><td><b>Smart Batch (6/12/36/50 rows)</b></td><td style="font-family:var(--mono);color:var(--acc-l);font-weight:800;white-space:nowrap;">Flat O(1)!</td><td style="color:var(--muted);">20.9 / 20.8 / 21.0 / 20.97 s</td></tr><tr><td><b>50-Row Warm Speedup</b></td><td style="font-family:var(--mono);color:var(--acc-l);font-weight:800;white-space:nowrap;">1.51× faster</td><td style="color:var(--muted);">20.97 s vs 31.7 s scalar</td></tr><tr><td><b>100-Row Smart-Batch Precompute</b></td><td style="font-family:var(--mono);color:var(--acc-l);font-weight:800;white-space:nowrap;">25× cost ↓</td><td style="color:var(--muted);">42.7 s cold · 500K vs 12.5M</td></tr></tbody>
+              </table>
+            </div>
+            <div class="code" style="border-color:var(--acc2);font-size:clamp(6.4px,0.60vw,8.5px);line-height:1.42;padding:9px 11px;flex:0.85;display:flex;align-items:center;">-- VERIFIED EXPLAIN: 100-ROW SMART BATCHING (recommendation_batch_jobs)
+ON:  Custom Scan (AIFunctionApply)  (cost=500044.06..500045.05 rows=33)
+       Filter: ai.if(..., model_id =&gt; &#x27;gemini-4-neon&#x27;)  [100 rows]
+OFF: Index Scan + Filter: ai.if()   (cost=~12,500,000)  =&gt; 25× LOWER!
+
+-- 50-ROW LIVE LAB (08_smart_batching_explain.png):
+ON:  Custom Scan (AIFunctionApply)  (cost=500028.86..500029.39)  [12.5× ↓]
+OFF: Index Scan (item_id = ANY(..)) (cost=0.14..6250111.94)</div>
+          </div>
+          <div class="col" style="gap:7px;">
+            <div style="font-size:clamp(7.2px,0.68vw,9.4px);font-weight:800;color:var(--amber-l);letter-spacing:0.05em;flex-shrink:0;">TRACK-SPECIFIC FRICTION LOG HIGHLIGHTS (CAT. 5 BONUS)</div>
+            <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;flex:1;min-height:0;">
+              <table class="ft tall" style="font-size:clamp(7.2px,0.70vw,9.8px);">
+                <thead><tr><th>ID</th><th>Sev</th><th>What We Hit (Verified Live)</th><th>Workaround Applied</th></tr></thead>
+                <tbody><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F16</td><td><span class="sev high">HIGH</span></td><td>model_info_view ONLY listed deprecated gemini-4-argon ($4/$20), hiding cheaper GA neon ($3/$15) &amp; hydrogen.</td><td style="color:var(--green-l);">Passed model_id=&gt;&#x27;gemini-4-neon&#x27; directly — zero setup, saved 25%!</td></tr><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F5</td><td><span class="sev high">HIGH</span></td><td>AIFunctionApply incurs ~20.0s fixed setup overhead (6 rows=20.9s, 50 rows=20.97s; &lt;1s actual inference).</td><td style="color:var(--green-l);">Built Adaptive Batching: scalar ≤25 rows, AIFunctionApply &gt;25 rows.</td></tr><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F6</td><td><span class="sev high">HIGH</span></td><td>Subquery FROM (SELECT ... LIMIT n) silently disables AIFunctionApply and falls back to scalar scan.</td><td style="color:var(--green-l);">Rewrote as flat single-table WHERE item_id = ANY(ARRAY[...]).</td></tr><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F3</td><td><span class="sev high">HIGH</span></td><td>Retired gemini-2.5-flash still shown as GOOGLE_AVAILABLE in model_info_view -&gt; HTTP 404.</td><td style="color:var(--green-l);">Removed all 2.5 references; standardized on 4-neon + 3.5-flash-lite.</td></tr><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F17</td><td><span class="sev med">MEDIUM</span></td><td>Gemini 4 rejects thinking_level=MINIMAL/NONE &amp; returns empty text on small max_output_tokens; NB3 rejects temp.</td><td style="color:var(--green-l);">Set thinking_level=LOW + 1536 tokens; omitted temperature on NB3.</td></tr></tbody>
+              </table>
+            </div>
+            <div class="card" style="border-color:var(--amber);background:rgba(245,158,11,0.08);color:var(--amber-l);font-weight:700;flex-shrink:0;padding:8px 11px;">
+              📝 Full 18-item Friction Log (1 Critical · 6 High · 7 Medium · 4 Low) with exact repro SQL, C++ logs &amp; GCP op IDs in repo root <code><a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a></code> — attach for Category 5!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><span>Cat 2 · AI Functions · Full evidence in <a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a> · 5/5 pytest passed on rev 00006-jb4</span><span>7 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 8: BUSINESS VALUE & CHECKLIST -->
+    <section class="slide">
+      <div class="eyebrow">Customer Value &amp; Category 2 Submission Summary</div>
+      <h1 class="stitle">Write SQL, Not AI Glue — 25× Lower Planner Cost, 25% Lower Token Spend</h1>
+      <div class="ssub">Every SQL analyst can safely run allergy filtering, tagging, ranking &amp; batch enrichment directly inside PostgreSQL governance.</div>
+      <div class="body">
+        <div class="three" style="grid-template-columns:1.05fr 0.96fr 0.99fr;gap:11px;">
+          <div class="card" style="border-color:var(--acc);padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
+            <h4 style="color:var(--acc-l);letter-spacing:0.04em;">🏢 ENTERPRISE &amp; CUSTOMER VALUE</h4>
+            <div class="card" style="background:var(--card2);padding:7px 10px;"><b style="color:#fff;font-size:1.01em;">Nightly Catalog Enrichment at Scale</b><div style="color:var(--muted);margin-top:2px;line-height:1.36;">Run ai.classify() + ai.extract() + ai.summarize() over thousands of SKUs in ONE SQL job — no Airflow + Python LLM workers to patch.</div></div><div class="card" style="background:var(--card2);padding:7px 10px;"><b style="color:#fff;font-size:1.01em;">Safety-Critical Semantic Filtering</b><div style="color:var(--muted);margin-top:2px;line-height:1.36;">Enforce dietary, compliance, or policy rules via Smart-Batched ai.if() with full SQL EXPLAIN &amp; auditability inside recommendation_batch_jobs.</div></div><div class="card" style="background:var(--card2);padding:7px 10px;"><b style="color:#fff;font-size:1.01em;">Closed-Loop Customer Sentiment</b><div style="color:var(--muted);margin-top:2px;line-height:1.36;">Every Like, Save, review, or support note auto-scores with ai.analyze_sentiment() inside the same OLTP transaction.</div></div><div class="card" style="background:var(--card2);padding:7px 10px;"><b style="color:#fff;font-size:1.01em;">Why AlloyDB Express Wins</b><div style="color:var(--muted);margin-top:2px;line-height:1.36;">All 7 ai.* functions built in · Smart Batching bonus proven · direct Gemini 4 Neon support · 6s setup &amp; $0 idle auto-pause.</div></div>
+          </div>
+          <div class="col" style="gap:6px;">
+            <div class="col" style="flex:1;">
+              <div class="img-fit" style="border-color:var(--acc2);"><img src="images/live-benchmarks-chart.png" alt="Measured O(1) Smart Batching Curve (Crossover ~33 Rows)" /></div>
+              <div class="cap">▲ Measured O(1) Smart Batching Curve (Crossover ~33 Rows)</div>
+            </div>
+            <div class="col" style="flex:1;">
+              <div class="img-fit"><img src="images/aarav_lb_06_gallery.png" alt="Aarav&#x27;s 4-Look Cached Try-On Gallery (3.1-flash-lite-image)" /></div>
+              <div class="cap" style="color:var(--muted);">▲ Aarav&#x27;s 4-Look Cached Try-On Gallery (3.1-flash-lite-image)</div>
+            </div>
+          </div>
+          <div class="card" style="border-color:var(--acc2);padding:10px 12px;display:flex;flex-direction:column;gap:6px;">
+            <h4 style="color:var(--acc2-l);letter-spacing:0.04em;">📦 STANDALONE SUBMISSION KIT</h4>
+            <div class="card" style="background:var(--card2);padding:6px 9px;">✅ Silent Full Video (03:20 — inside 3–5 min rule!): videos/00_cat2_ai_functions_full_silent.mp4</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ 3 Modular Silent Clips: 01_aarav_tryon (1:08) · 02_seven_sql_fns (1:06) · 03_smart_batching_25x (1:06)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Focused 8-Slide Decks: AuraRec_Cat2_AI_Functions.pptx + interactive HTML (Press-N notes)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Plain-English Voice-Over Script: SPEAKER_NOTES_VOICEOVER.md (with Express Bus analogy!)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Bonus Cat. 5 Friction Log: bundled <a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a> (F3, F5, F6, F16, F17 + 13 more)</div>
+            <button class="tbtn master" style="padding:6px;margin-top:auto;" onclick="openMaster()">▶ Play Full Combined Video (03:20 · 6.84 MB)</button>
+          </div>
+        </div>
+        <div class="card" style="background:var(--card2);border-color:var(--acc);text-align:center;font-family:var(--mono);color:var(--acc-l);font-size:clamp(6.8px,0.66vw,9.2px);padding:5px;">
+          Thank You! · Live Online Demo: .venv/bin/python scripts/local_proxy.py → http://127.0.0.1:8080/for-you | /lookbook | / | /docs
+        </div>
+      </div>
+      <div class="sfoot"><span>Cat 2 · AI Functions · Standalone Google-Drive-ready folder: docs/category-submissions/02-ai-functions/</span><span>8 / 8</span></div>
+    </section>
+  </div>
+
+  <!-- COLLAPSIBLE PRESS-N SPEAKER NOTES TELEPROMPTER -->
+  <div class="notes-drawer" id="notesDrawer">
+    <div class="nh" id="notesTitle">🗣 Plain-English Voice-Over Notes — Slide 1 of 8</div>
+    <div id="notesBody"></div>
+  </div>
+
+  <!-- FULL COMBINED SILENT MASTER VIDEO MODAL -->
+  <div class="modal" id="masterModal" onclick="if(event.target===this)closeMaster()">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <b style="color:var(--acc-l);font-size:13px;">▶ Full Combined Silent Demo (03:20 · 6.84 MB) — <code>videos/00_cat2_ai_functions_full_silent.mp4</code></b>
+        <button class="tbtn" onclick="closeMaster()">✕ Close (Esc)</button>
+      </div>
+      <video id="vidMaster" controls preload="metadata" poster="images/aarav_lb_04_tryon_cognac.png">
+        <source src="videos/00_cat2_ai_functions_full_silent.mp4" type="video/mp4" />
+      </video>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:11px;color:var(--muted);font-weight:700;">Jump to chapter:</span>
+        <button class="tbtn" onclick="seekVid('vidMaster',0.0)">00:00 · Part 1 (01:08)</button><button class="tbtn" onclick="seekVid('vidMaster',68.0)">01:08 · Part 2 (01:06)</button><button class="tbtn" onclick="seekVid('vidMaster',134.0)">02:14 · Part 3 (01:06)</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- NARRATED_MODAL_START -->
+  <div id="narratedModal" style="display:none;position:fixed;inset:0;background:rgba(4,7,14,0.90);z-index:120;align-items:center;justify-content:center;padding:18px;" onclick="if(event.target===this)closeNarrated()">
+    <div style="width:min(1040px,95vw);background:#121826;border:2px solid #a78bfa;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <b style="color:#ddd6fe;font-size:12.8px;">🔊 Cut-Short Narrated Presentation (02:03 · 5.77 MB) — Presented &amp; Voiced by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)</b>
+        <button class="tbtn" onclick="closeNarrated()">✕ Close (Esc)</button>
+      </div>
+      <video id="vidNarrated" controls preload="metadata" poster="images/02-ai-functions_narrated_poster.png" style="width:100%;max-height:68vh;border-radius:8px;background:#000;">
+        <source src="AuraRec_Cat2_AI_Functions_Narrated_Presentation.mp4" type="video/mp4" />
+      </video>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:10.5px;color:#93a2bd;font-weight:700;">Jump:</span>
+        <button class="tbtn" onclick="seekNarrated(0.0)">00:00 · PART 1 · INTRO</button><button class="tbtn" onclick="seekNarrated(12.6)">00:13 · PART 1 · LIVE DEMO</button><button class="tbtn" onclick="seekNarrated(53.0)">00:53 · PART 2 · ARCHITECTURE</button><button class="tbtn" onclick="seekNarrated(83.4)">01:23 · PART 3 · 7 AI FUNCTIONS</button><button class="tbtn" onclick="seekNarrated(119.7)">01:00 · PART 4 · THANK YOU</button>
+        <span style="margin-left:auto;font-family:monospace;font-size:10.5px;color:#7dd3fc;">https://github.com/ramgopisetty/AuraRec.git</span>
+      </div>
+    </div>
+  </div>
+  <!-- NARRATED_MODAL_END -->
+
+  <script>
+    const NOTES = ["Hello! I'm submitting AuraRec's SQL AI Brain for Category 2: AI Functions \u2014 including the Smart Batching bonus! Most apps pull data out of PostgreSQL, loop through slow Python LLM calls, and try to write results back. We did the exact opposite: we run ALL SEVEN native Gemini AI functions directly inside AlloyDB Express PostgreSQL 18.4 SQL, accelerate 100-row batches with Smart Batching (25\u00d7 lower planner cost!), and upgraded cleanly to GA Gemini 4 Neon (25% cheaper than deprecated Argon, zero legacy 2.5!). Let's start by seeing what it feels like for Aarav.", "[PLAY VIDEO 1 \u2014 01:08] Meet Aarav in San Francisco (47\u00b0F). On '/for-you', AI wrote a clean one-sentence stylist note tailored to his Warm Autumn palette. He taps 'On Me' \u2014 and Gemini 3.1 Flash-Lite Image renders Aarav wearing the Cognac Suede jacket right on a San Francisco street! On '/lookbook', notice the 'Smart-Batch AI (100)' button \u2014 one click validates 100 catalog rows with ai.if() in SQL. Open the Try-On modal: 3.1-flash-lite-image generates fresh looks in 3.71 seconds (3.1\u00d7 faster than old 2.5!), with a 3-model live picker right inside the dialog. All 4 of Aarav's looks stay cached in AlloyDB + Cloud Storage for 255 ms warm reloads.", "Here are the two big design ideas that make in-SQL AI genuinely practical for real apps. First, Smart Batching \u2014 think of the 'Express Bus' analogy. Checking 100 items row-by-row sends 100 tiny taxis to the AI endpoint (~12.5 million planner cost). Turning on one AlloyDB flag puts all 100 items on ONE express bus: Custom Scan (AIFunctionApply) \u2014 dropping planner cost 25\u00d7 and running 6, 12, 36, or 50 rows in a flat ~21 seconds! Second, we combine that with the 'Restaurant Kitchen Prep' pattern (above) and Adaptive Batching: direct scalar SQL (797 ms) for \u226425 interactive rows, Smart Batching for bulk 100-row Top-100 prep offline, so Aarav's clicks take just 29 ms!", "Here is every single one of our 7 SQL AI functions and exactly WHERE it powers the UI: (1) ai.extract() pulls structured JSON (colors, fabrics, allergens) from messy user notes; (2) ai.classify() tags Smart Casual / Spicy-Bold; (3) ai.if() is our allergy & weather safety gate (and runs in 100-row Smart Batching!); (4) ai.rank() scores picks 1\u201310; (5) ai.generate() writes the full personalized Day Plan; (6) ai.analyze_sentiment() tags every Like/Save/Skip right inside the OLTP feedback write; and (7) ai.summarize() writes editorial taglines! Look at the bottom SQL \u2014 zero LangChain, zero JSON parsing boilerplate, pure PostgreSQL 18.", "[PLAY VIDEO 2 \u2014 01:06] Let's watch all 7 SQL AI functions execute live on Google Cloud. First, we upload a photo and a messy note: 'love spicy Thai, strictly avoid peanuts!'. Right away you see ai.extract() JSON pills, ai.classify() Style & Cuisine tags, and ai.generate() writing a cohesive personalized Day Plan. Scroll down to outfits: ai.if() passes matching items in green and FLAGS an unsuitable outfit in red, ai.rank() scores 7.5/10, and clicking Like fires ai.analyze_sentiment() = 'positive' live! Scroll to food: strict allergen gating + ai.rank() 9.5/10. Finally, open AI Enrichment: ai.classify() + ai.extract() JSON + ai.summarize() tagline \u2014 three Gemini functions in ONE single SQL SELECT!", "[PLAY VIDEO 3 \u2014 01:06] Now for the Smart Batching bonus! On our Smart Batching Lab, we evaluate 50 catalog rows with enable_ai_function_acceleration ON versus OFF \u2014 exact same SQL! Look at the side-by-side EXPLAIN: ON uses Custom Scan (AIFunctionApply) at cost 500,029; OFF uses row-by-row Index Scan at 6,250,111 \u2014 12.5\u00d7 lower at 50 rows, and 25\u00d7 lower at 100 rows! Combined with Kitchen Prep, offline batching gives Aarav 29 ms storefront reads, and every batch job + EXPLAIN plan is audited inside AlloyDB (20 ms query). Look at our measured scaling curve: 6, 12, 36, and 50 rows are completely flat at ~20.9 seconds, crossing over scalar around 33 rows!", "Here's the full empirical matrix we verified live on Dec 14, 2026 \u2014 including every Gemini 4 tier (`neon` at $3/$15 is 25% cheaper than deprecated `argon` at $4/$20, and `hydrogen` is $1.50/$7.50!). Notice our 5 biggest AI-function Friction Log discoveries on the right: F16 (model_info_view only listed deprecated Argon, hiding cheaper GA Neon \u2014 yet Neon worked directly in SQL with zero create_model()!), F5 (~20s fixed batch startup overhead -> Adaptive Batching), F6 (subquery LIMIT silently kills AIFunctionApply!), F3 (retired 2.5-flash still listed -> 404), and F17 (Gemini 4 thinking_level=LOW + 1536 token floor). That's real engineering telemetry for the AlloyDB AI team.", "Bottom line: AlloyDB Express turns every SQL engineer into an AI engineer \u2014 no glue pipelines, full governance, 25\u00d7 lower batch planner cost, 25% cheaper Gemini 4 Neon tokens, and $0 idle auto-pause. Inside this folder you have the 3-minute-20-second silent video, 3 short focused clips, this deck, plain-English voice-over script, and our Friction Log. Thank you \u2014 happy to toggle Smart Batching live!"];
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const abtns = Array.from(document.querySelectorAll(".abtn"));
+    let idx = 0;
+    function pauseAll() { document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch(e) {} }); }
+    function show(n) {
+      pauseAll();
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+      document.getElementById("counter").textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById("pbar").style.width = `${((idx + 1) / slides.length) * 100}%`;
+      document.getElementById("notesTitle").textContent = `🗣 Plain-English Voice-Over Notes — Slide ${idx + 1} of ${slides.length}`;
+      document.getElementById("notesBody").textContent = NOTES[idx] || "";
+      abtns.forEach(b => {
+        const [a, z] = b.dataset.range.split(",").map(Number);
+        b.classList.toggle("cur", idx >= a && idx <= z);
+      });
+    }
+    function go(d) { show(idx + d); }
+    function toggleNotes() {
+      const on = document.body.classList.toggle("notes-open");
+      document.getElementById("notesBtn").classList.toggle("on", on);
+    }
+    function seekVid(id, sec) {
+      const v = document.getElementById(id);
+      if (!v) return;
+      v.currentTime = sec;
+      v.play().catch(() => {});
+    }
+    function openMaster() { pauseAll(); document.getElementById("masterModal").classList.add("open"); }
+    function closeMaster() { pauseAll(); document.getElementById("masterModal").classList.remove("open"); }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeMaster(); return; }
+      if (e.target.tagName === "VIDEO") return;
+      if (["ArrowRight","PageDown"," "].includes(e.key)) { e.preventDefault(); go(1); }
+      else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
+      else if (e.key === "Home") show(0);
+      else if (e.key === "End") show(slides.length - 1);
+      else if (e.key === "n" || e.key === "N") toggleNotes();
+    });
+
+
+    // NARRATED_JS_START
+    function openNarrated() {
+      document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch(e) {} });
+      const m = document.getElementById("narratedModal");
+      if (m) m.style.display = "flex";
+    }
+    function closeNarrated() {
+      document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch(e) {} });
+      const m = document.getElementById("narratedModal");
+      if (m) m.style.display = "none";
+    }
+    function seekNarrated(sec) {
+      const v = document.getElementById("vidNarrated");
+      if (!v) return;
+      v.currentTime = sec;
+      v.play().catch(() => {});
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeNarrated(); });
+    // NARRATED_JS_END
+
+    show(0);
+  </script>
+</body>
+</html>

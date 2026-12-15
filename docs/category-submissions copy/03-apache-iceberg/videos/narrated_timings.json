@@ -1,0 +1,64 @@
+{
+  "track": "03-apache-iceberg",
+  "category": "CATEGORY 3 \u00b7 DIRECT APACHE ICEBERG ACCESS",
+  "title": "AuraRec AI \u00b7 Zero-ETL Iceberg HTAP",
+  "presenter": "Ramesh Gopisetty (PSO \u2013 Strategic Cloud Engineer)",
+  "github": "https://github.com/ramgopisetty/AuraRec.git",
+  "voice_engine": "Ramesh Gopisetty Voice (Real AI Search.mp4 + Local MLX Qwen3-TTS-1.7B-Base ICL)",
+  "filename": "AuraRec_Cat3_Apache_Iceberg_Narrated_Presentation.mp4",
+  "duration": "01:59",
+  "duration_s": 119.25,
+  "size_mb": 5.33,
+  "chapters": [
+    {
+      "id": "01_intro",
+      "part": "PART 1 \u00b7 INTRO",
+      "start_s": 0.0,
+      "end_s": 12.8,
+      "start": "00:00",
+      "end": "00:13",
+      "duration_s": 12.8,
+      "narration": "Hi everyone, this is Ramesh Gopisetty from Google Cloud PSO, Strategic Cloud Engineer. Today I'm presenting AuraRec AI for Category Three: Direct Apache Iceberg Access with zero ETL."
+    },
+    {
+      "id": "02_live_demo_concept",
+      "part": "PART 1 \u00b7 LIVE DEMO",
+      "start_s": 12.8,
+      "end_s": 48.0,
+      "start": "00:13",
+      "end": "00:48",
+      "duration_s": 35.2,
+      "narration": "See that green badge on Aarav's jacket \u2014 Trending in San Francisco? In our Lookbook, every card displays live trend surge percentages, click-through rates, and 797 local cohort events \u2014 all computed over 50,000 historical rows sitting in Cloud Storage, without copying a single byte into Postgres. Think of a public library. Traditional ETL photocopies 50,000 books onto your desk every night. Direct Iceberg lets AlloyDB read open Parquet straight off the shelf and mix it live with clicks from seconds ago."
+    },
+    {
+      "id": "03_architecture",
+      "part": "PART 2 \u00b7 ARCHITECTURE",
+      "start_s": 48.0,
+      "end_s": 74.1,
+      "start": "00:48",
+      "end": "01:14",
+      "duration_s": 26.1,
+      "narration": "Everything runs serverless in US west one, so there is zero cross-region egress. Our private Cloud Storage bucket holds open Apache Iceberg v2 Parquet files \u2014 shared easily with BigQuery and Spark. AlloyDB Express mounts those tables read-only using its per-cluster service account, and its 400-megabyte Columnar Engine joins cold lakehouse history straight with hot operational tables."
+    },
+    {
+      "id": "04_methods_and_proof",
+      "part": "PART 3 \u00b7 LIVE HTAP PROOF",
+      "start_s": 74.1,
+      "end_s": 116.0,
+      "start": "01:14",
+      "end": "01:56",
+      "duration_s": 41.9,
+      "narration": "Setup takes just one statement: CREATE TABLE USING iceberg pointing to our GCS metadata URI \u2014 mounting 50,000 user interaction rows and 1,560 regional trend rows. With the Columnar Engine and predicate pushdown flags enabled, AlloyDB skips unrelated cities automatically. Live in the app, a three-way HTAP join across GCS Iceberg, our product catalog, and real-time feedback finishes in 583 milliseconds \u2014 with Aarav's Espresso Overshirt ranked number one at 81.6 percent click-through rate. and switching to Aarav's Austin trip refreshes 890 Austin events in just one second!"
+    },
+    {
+      "id": "06_thank_you",
+      "part": "PART 4 \u00b7 THANK YOU",
+      "start_s": 116.0,
+      "end_s": 119.2,
+      "start": "01:56",
+      "end": "01:59",
+      "duration_s": 3.2,
+      "narration": "Thank you."
+    }
+  ]
+}

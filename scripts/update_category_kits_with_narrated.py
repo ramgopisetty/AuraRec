@@ -73,7 +73,7 @@ def update_html_deck(slug: str, meta: dict, base_name: str, acc: str, acc_l: str
   <div id="narratedModal" style="display:none;position:fixed;inset:0;background:rgba(4,7,14,0.90);z-index:120;align-items:center;justify-content:center;padding:18px;" onclick="if(event.target===this)closeNarrated()">
     <div style="width:min(1040px,95vw);background:#121826;border:2px solid {acc};border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <b style="color:{acc_l};font-size:12.8px;">🔊 Full Narrated Presentation ({dur} · {mb:.2f} MB) — Presented by {PRESENTER}</b>
+        <b style="color:{acc_l};font-size:12.8px;">🔊 Narrated Feature Presentation ({dur} · {mb:.2f} MB) — Presented &amp; Voiced by {PRESENTER}</b>
         <button class="tbtn" onclick="closeNarrated()">✕ Close (Esc)</button>
       </div>
       <video id="vidNarrated" controls preload="metadata" poster="{poster_rel}" style="width:100%;max-height:68vh;border-radius:8px;background:#000;">
@@ -174,7 +174,7 @@ def update_pptx_deck(slug: str, meta: dict, base_name: str) -> tuple[int, float]
 
     mb = round(pp.stat().st_size / (1024 * 1024), 2)
     ns = len(prs.slides)
-    print(f"  [PPTX OK] {pp.relative_to(ROOT)} ({ns} slides, {mb:.2f} MB — incl. Pros/Cons/Future & Thank You + GitHub)")
+    print(f"  [PPTX OK] {pp.relative_to(ROOT)} ({ns} slides, {mb:.2f} MB — incl. Thank You + GitHub)")
     return ns, mb
 
 
@@ -188,16 +188,22 @@ def update_track_readme(slug: str, meta: dict, base_name: str, ns: int, pptx_mb:
         f"| `{c['start']}–{c['end']}` | **{c['part']}** |"
         for c in meta["chapters"]
     )
+    extra_real = (
+        "\n> **🎙️ Pure Verbatim Live-Demo Cut:** **[`AuraRec_Cat1_AI_Search_Ramesh_LiveDemo_Cut.mp4`](AuraRec_Cat1_AI_Search_Ramesh_LiveDemo_Cut.mp4)** "
+        "(`01:39` · `2.77 MB` · 100% original cleaned microphone audio + cleanly cropped live `/for-you` demo from `AI Search.mp4`)  "
+        if slug == "01-ai-search"
+        else ""
+    )
     block = f"""<!-- NARRATED_BLOCK_START -->
-## 🔊 Full Recorded Presentation Video With Voice-Over (Ready to Submit!)
+## 🔊 Recorded Feature Presentation Video With Ramesh's Voice (~4 min · Ready to Submit!)
 
-> **🎬 Watch / Submit:** **[`{meta['filename']}`]({meta['filename']})** (`{meta['duration']}` · `{meta['size_mb']:.2f} MB` · `1280×720 @ 24fps` · H.264 High + 128 kbps AAC `-16 LUFS` · `{meta['voice_engine']}`)  
+> **🎬 Watch / Submit:** **[`{meta['filename']}`]({meta['filename']})** (`{meta['duration']}` · `{meta['size_mb']:.2f} MB` · `1280×720 @ 24fps` · H.264 High + 128 kbps AAC `-16 LUFS` · `{meta['voice_engine']}`)  {extra_real}
 > **👤 Presented By:** **{PRESENTER}**  
-> **🔗 GitHub Repository:** {GITHUB}  
+> **🔗 GitHub Repository:** {GITHUB} · **📝 Friction Log:** [`FRICTION_LOG.md`](FRICTION_LOG.md)  
 > **📄 Full Spoken Transcript:** [`NARRATED_TRANSCRIPT.md`](NARRATED_TRANSCRIPT.md)  
-> **📊 Editable Deck:** [`{base_name}.pptx`]({base_name}.pptx) (`{ns} slides`, `{pptx_mb:.2f} MB` — includes Pros/Cons/Future Scope & Thank-You/GitHub slides)
+> **📊 Editable Deck:** [`{base_name}.pptx`]({base_name}.pptx) (`{ns} slides`, `{pptx_mb:.2f} MB` — includes Thank-You & GitHub slide)
 
-| Timestamp | 5-Part Presentation Flow |
+| Timestamp | 4-Part Plain-English Presentation Flow |
 | :---: | :--- |
 {chap_rows}
 
@@ -218,39 +224,57 @@ def update_track_readme(slug: str, meta: dict, base_name: str, ns: int, pptx_mb:
 
 def update_master_readme(summary_rows: list[dict]) -> None:
     mp = SUB / "README.md"
+    fl_tags = {
+        "01-ai-search": "`F4·F8·F7·F18`",
+        "02-ai-functions": "`F16·F5·F6·F3·F17`",
+        "03-apache-iceberg": "**`F14 CRIT`** `· F12·F13·F15`",
+        "04-best-combo": "`All F1–F18`",
+    }
+    label_extras = {
+        "02-ai-functions": " *(Bonus!)*",
+        "04-best-combo": " *(Flagship)*",
+    }
     table_lines = []
     for r in summary_rows:
+        slug = r["slug"]
+        base_lbl = r["label"].replace(" (Flagship)", "")
+        extra_clip = (
+            " · [🎙️ Verbatim `01:39`](01-ai-search/AuraRec_Cat1_AI_Search_Ramesh_LiveDemo_Cut.mp4)"
+            if slug == "01-ai-search" else ""
+        )
         table_lines.append(
-            f"| **{r['num']}** | **[{r['label']}]({r['slug']}/README.md)** | {r['strength']} | "
-            f"**[🔊 `{r['nar_dur']}`]({r['slug']}/{r['nar_file']})** (`{r['nar_mb']:.2f} MB`) · [Transcript]({r['slug']}/NARRATED_TRANSCRIPT.md) | "
-            f"[{r['ns']} slides]({r['slug']}/{r['base']}.pptx) (`{r['pptx_mb']:.2f} MB`) · [HTML]({r['slug']}/{r['base']}.html) | "
-            f"[`{r['sil_dur']}`]({r['slug']}/videos/{r['sil_file']}) |"
+            f"| **{r['num']}** | **[{base_lbl}]({slug}/README.md)**{label_extras.get(slug, '')} | "
+            f"**[🔊 `{r['nar_dur']}`]({slug}/{r['nar_file']})** (`{r['nar_mb']:.2f} MB`) · [Transcript]({slug}/NARRATED_TRANSCRIPT.md){extra_clip} | "
+            f"[{r['ns']}s PPTX]({slug}/{r['base']}.pptx) (`{r['pptx_mb']:.2f} MB`) · [HTML]({slug}/{r['base']}.html) | "
+            f"**[FRICTION_LOG.md]({slug}/FRICTION_LOG.md)** ({fl_tags[slug]}) | "
+            f"[`{r['sil_dur']}`]({slug}/videos/{r['sil_file']}) |"
         )
     doc = f"""# AuraRec AI — Per-Category Hackathon Submission Kits
 
-> **Presented By:** **{PRESENTER}**  
-> **GitHub Reference:** {GITHUB}  
+> **Presented & Voiced By:** **{PRESENTER}**  
+> **GitHub Reference:** {GITHUB} · **Friction Log (18 Findings):** [`FRICTION_LOG.md`](../../FRICTION_LOG.md) ([GitHub](https://github.com/ramgopisetty/AuraRec/blob/main/FRICTION_LOG.md))  
 > **Deadline:** **Monday, Dec 14, 2026 at 11:59 PM PT**  
-> **Every folder is 100% self-contained & Drive-ready** — now including a **complete 3–4 minute voice-over narrated presentation video** (Intro & Simple App Concept → Architecture → Detailed Methods/Functions & Live SQL → Pros, Cons & Future Scope → Thank You & GitHub Repo), plus editable PPTX, interactive HTML (`🔊 Narrated` modal + Press-`N` teleprompter), full transcripts, AND optional silent clips!
+> **Every folder is 100% self-contained & Drive-ready** — featuring **~4-minute feature-rich, plain-English narrated presentation videos** voiced in **Ramesh Gopisetty's voice** (from `AI Search.mp4`, with real cropped live `/for-you` trip-switch & Try-On footage embedded in Cat 1 & Cat 4!), plus editable PPTX, interactive HTML (`🔊 Narrated` modal + Press-`N` teleprompter), bundled `FRICTION_LOG.md`, transcripts, and optional silent clips.
 
 ---
 
 ## All 4 Standalone Submission Kits (+ Category 5 Bonus)
 
-| # | Category Folder | Strength | 🔊 Full Narrated Video (3–4 min · Ready!) | Decks (PPTX + HTML) | Optional Silent Master |
-| :-: | :--- | :---: | :--- | :--- | :---: |
+| # | Category Folder | 🔊 Narrated Video (~4 min · Ramesh's Voice) | Decks (PPTX + HTML) | 📝 Friction Log (Bundled) | Silent |
+| :-: | :--- | :--- | :--- | :--- | :---: |
 {chr(10).join(table_lines)}
-| **5** | **[Best Friction Log](../../FRICTION_LOG.md)** | **10/10** | *(No video required — attach markdown!)* | **18 verified findings** (`1 Crit · 6 High · 7 Med · 4 Low`) | — |
+| **5** | **[Best Friction Log](../../FRICTION_LOG.md)** *(Open to all)* | *(No video required — markdown report)* | **18 verified findings** (`1 Crit · 6 High · 7 Med · 4 Low`) | **[Master Doc](../../FRICTION_LOG.md)** · [GitHub](https://github.com/ramgopisetty/AuraRec/blob/main/FRICTION_LOG.md) | — |
 
 ---
 
-## 5-Part Structure Inside Every Narrated Presentation Video
+## 4-Part Structure Inside Every Narrated Video (~4 min)
 
-1. **Part 1 · Intro, Presenter, Live App & Simple Concept:** Title, **Ramesh Gopisetty (PSO – Strategic Cloud Engineer)**, live **Aarav Sharma** walkthrough (`/for-you` `47°F` SF, `✨ On Me` Try-On, `/lookbook` `29 ms DB`), and plain-English everyday analogy.
-2. **Part 2 · Architecture:** 4 serverless building blocks co-located in `us-west1` (Cloud Run → AlloyDB Express PG 18.4 [`6s` setup, `1.2 ms` mTLS, `$0` idle] → GCS Apache Iceberg → Vertex AI Gemini).
-3. **Part 3 · Detailed Methods, Functions & Live SQL Proof:** Full table + real SQL + live app/smooth-scroll/EXPLAIN proof for every method & function in that exact category.
-4. **Part 4 · Pros, Cons & Future Scope:** Honest engineering evaluation grounded in live benchmarks & real `FRICTION_LOG.md` findings (incl. CRITICAL `F14`, `F16`, `F5/F6`, `F4/F8`, `F12`) + production roadmap.
-5. **Part 5 · Thank You & GitHub Reference:** Closing attribution + prominent **`{GITHUB}`** repository guide.
+1. **Part 1 · Intro & Live Demo:** Title, **Ramesh Gopisetty (Google Cloud PSO – Strategic Cloud Engineer)**, and straight into the real **Aarav Sharma** app (live cropped SF `47°F` → Austin `66°F` trip switch → `✨ On Me` Try-On → `Save` in Cat 1 & Cat 4!).
+2. **Part 2 · Simple Concept & Serverless Architecture:** Plain-English analogy + 4 serverless blocks in `us-west1` (Cloud Run → AlloyDB Express PG 18.4 [`6s` setup, `1.2 ms` mTLS, `$0` idle] → GCS Apache Iceberg → Vertex AI Gemini).
+3. **Part 3 · AlloyDB Features Deep Dive & Live SQL Proof:** Feature-by-feature plain-English breakdown + full live walkthrough across Shopper UI, Admin Lookbook, Dev SQL Studio, smooth scrolls & `EXPLAIN` (`268.7 ms` Hybrid Bench, all `7 ai.*` + `25×` Smart Batching, `583.7 ms` 50K Iceberg HTAP join).
+4. **Part 4 · Thank You & GitHub Reference:** Displays the Thank You & **`{GITHUB}`** card cleanly with a brief *"Thank you."* sign-off.
+
+> **Voice Transparency Note:** `01-ai-search/AuraRec_Cat1_AI_Search_Ramesh_LiveDemo_Cut.mp4` (`01:39`) is 100% verbatim cleaned microphone audio from Ramesh's `AI Search.mp4`. The 4 full category videos use Ramesh's verbatim opening (Cat 1) plus local Apple Silicon voice-matched narration (`Qwen3-TTS-12Hz-1.7B-Base` ICL) generated from his own reference clip — nothing sent to any external voice service.
 
 ---
 
@@ -260,24 +284,24 @@ def update_master_readme(summary_rows: list[dict]) -> None:
 
 | If Organizers Allow... | Recommended Folder(s) | Why |
 | :--- | :--- | :--- |
-| **1 Demo Track + Cat 5** | **`04-best-combo/`** + `FRICTION_LOG.md` | All 3 pillars + 16 features in one cohesive flagship narrated video. |
+| **1 Demo Track + Cat 5** | **`04-best-combo/`** + `FRICTION_LOG.md` | All 3 pillars in one crisp flagship demo. |
 | **2 Demo Tracks + Cat 5** | **`02-ai-functions/`** + **`04-best-combo/`** | Cat 2 nails all 7 `ai.*` functions + **Smart Batching 25× bonus** + Gemini 4 Neon. |
-| **3 Demo Tracks + Cat 5** | **`01-ai-search/`** + **`02-ai-functions/`** + **`03-apache-iceberg/`** | Each track judge gets a laser-focused 3–4 min narrated demo (or swap `01` → `04`). |
-| **All 4 Demo Tracks + Cat 5** | **All 4 folders** + `FRICTION_LOG.md` | Every folder is already completely separated and Drive-ready. |
+| **3 Demo Tracks + Cat 5** | **`01-ai-search/`** + **`02-ai-functions/`** + **`03-apache-iceberg/`** | Each track judge gets a laser-focused ~4 min feature-rich narrated demo. |
+| **All 4 Demo Tracks + Cat 5** | **All 4 folders** + `FRICTION_LOG.md` | Every folder is completely self-contained and Drive-ready. |
 
 ---
 
 ## 1-Step Google Drive Upload
 
 1. Drag your chosen folder(s) (`01-ai-search/`, `02-ai-functions/`, `03-apache-iceberg/`, `04-best-combo/`) into the **Hackathon Submissions Drive folder**.
-2. Each folder's **`AuraRec_Cat*_Narrated_Presentation.mp4`** is right at the top level — ready to watch immediately with voice-over! *(Optional silent clips remain inside `videos/` if you ever want to record with your own microphone.)*
-3. Attach repo root [`FRICTION_LOG.md`](../../FRICTION_LOG.md) for **Category 5: Best Friction Log**.
+2. Each folder's **`AuraRec_Cat*_Narrated_Presentation.mp4`** is right at the top level — ready to play immediately!
+3. Every folder **already includes a standalone copy of `FRICTION_LOG.md`** (18 verified findings) for **Category 5: Best Friction Log**.
 
 ## Rebuild Commands
 ```bash
-# Voice-over narrated videos (all 4 tracks)
-.venv/bin/python scripts/synthesize_narrated_audio.py --voice Rishi --rate 172
-.venv/bin/python scripts/build_narrated_category_videos.py
+# Cut-short narrated videos in Ramesh's voice (local Apple Silicon MLX Qwen3-TTS)
+<voice_venv>/bin/python scripts/synthesize_ramesh_voice.py
+.venv/bin/python scripts/build_narrated_category_videos.py --specs _narrated_specs_ramesh --manifest <synth_audio>/audio_manifest.json
 .venv/bin/python scripts/update_category_kits_with_narrated.py
 ```
 """

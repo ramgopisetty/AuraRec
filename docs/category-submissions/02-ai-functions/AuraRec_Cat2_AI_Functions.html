@@ -173,7 +173,7 @@
       <button class="abtn" data-range="7,7" onclick="show(7)">Summary</button>
     </div>
     <div class="controls">
-      <!-- NARRATED_BTN_START --><button class="tbtn" style="background:linear-gradient(135deg,#a78bfa,#0ea5e9);color:#04131a;border-color:#a78bfa;font-weight:800;" onclick="openNarrated()" title="Watch full voice-over presentation by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)">🔊 Narrated 03:46</button><!-- NARRATED_BTN_END -->
+      <!-- NARRATED_BTN_START --><button class="tbtn" style="background:linear-gradient(135deg,#a78bfa,#0ea5e9);color:#04131a;border-color:#a78bfa;font-weight:800;" onclick="openNarrated()" title="Watch full voice-over presentation by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)">🔊 Narrated 04:06</button><!-- NARRATED_BTN_END -->
       <button class="tbtn master" onclick="openMaster()" title="Play combined full silent master video">▶ Silent 03:20</button>
       <button class="tbtn" onclick="go(-1)">←</button>
       <span id="counter" style="font-family:var(--mono);color:var(--acc-l);min-width:42px;text-align:center;">1 / 8</span>
@@ -444,7 +444,7 @@ OFF: Index Scan (item_id = ANY(..)) (cost=0.14..6250111.94)</div>
   <div id="narratedModal" style="display:none;position:fixed;inset:0;background:rgba(4,7,14,0.90);z-index:120;align-items:center;justify-content:center;padding:18px;" onclick="if(event.target===this)closeNarrated()">
     <div style="width:min(1040px,95vw);background:#121826;border:2px solid #a78bfa;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <b style="color:#ddd6fe;font-size:12.8px;">🔊 Full Narrated Presentation (03:46 · 9.83 MB) — Presented by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)</b>
+        <b style="color:#ddd6fe;font-size:12.8px;">🔊 Narrated Feature Presentation (04:06 · 11.11 MB) — Presented &amp; Voiced by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)</b>
         <button class="tbtn" onclick="closeNarrated()">✕ Close (Esc)</button>
       </div>
       <video id="vidNarrated" controls preload="metadata" poster="images/02-ai-functions_narrated_poster.png" style="width:100%;max-height:68vh;border-radius:8px;background:#000;">
@@ -452,7 +452,7 @@ OFF: Index Scan (item_id = ANY(..)) (cost=0.14..6250111.94)</div>
       </video>
       <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
         <span style="font-size:10.5px;color:#93a2bd;font-weight:700;">Jump:</span>
-        <button class="tbtn" onclick="seekNarrated(0.0)">00:00 · PART 1 · INTRO</button><button class="tbtn" onclick="seekNarrated(20.5)">00:21 · PART 1 · CONCEPT</button><button class="tbtn" onclick="seekNarrated(56.0)">00:56 · PART 2 · ARCHITECTURE</button><button class="tbtn" onclick="seekNarrated(90.2)">01:30 · PART 3 · 7 AI FNS</button><button class="tbtn" onclick="seekNarrated(123.5)">02:03 · PART 3 · LIVE PROOF</button><button class="tbtn" onclick="seekNarrated(168.0)">02:48 · PART 4 · ANALYSIS</button><button class="tbtn" onclick="seekNarrated(210.5)">03:31 · PART 5 · THANK YOU</button>
+        <button class="tbtn" onclick="seekNarrated(0.0)">00:00 · PART 1 · INTRO</button><button class="tbtn" onclick="seekNarrated(12.6)">00:13 · PART 1 · LIVE DEMO</button><button class="tbtn" onclick="seekNarrated(53.0)">00:53 · PART 2 · ARCHITECTURE</button><button class="tbtn" onclick="seekNarrated(104.9)">01:45 · PART 3 · 7 AI FUNCTIONS</button><button class="tbtn" onclick="seekNarrated(173.1)">02:53 · PART 3 · SMART BATCH PROOF</button><button class="tbtn" onclick="seekNarrated(242.8)">04:03 · PART 4 · THANK YOU</button>
         <span style="margin-left:auto;font-family:monospace;font-size:10.5px;color:#7dd3fc;">https://github.com/ramgopisetty/AuraRec.git</span>
       </div>
     </div>
@@ -501,6 +501,7 @@ OFF: Index Scan (item_id = ANY(..)) (cost=0.14..6250111.94)</div>
       else if (e.key === "End") show(slides.length - 1);
       else if (e.key === "n" || e.key === "N") toggleNotes();
     });
+
 
     // NARRATED_JS_START
     function openNarrated() {

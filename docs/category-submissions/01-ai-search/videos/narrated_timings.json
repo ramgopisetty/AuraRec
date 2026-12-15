@@ -4,81 +4,71 @@
   "title": "AuraRec AI \u00b7 Multimodal Hybrid Search",
   "presenter": "Ramesh Gopisetty (PSO \u2013 Strategic Cloud Engineer)",
   "github": "https://github.com/ramgopisetty/AuraRec.git",
-  "voice_engine": "macos_say:Rishi@172",
+  "voice_engine": "Ramesh Gopisetty Voice (Real AI Search.mp4 + Local MLX Qwen3-TTS-1.7B-Base ICL)",
   "filename": "AuraRec_Cat1_AI_Search_Narrated_Presentation.mp4",
-  "duration": "03:46",
-  "duration_s": 225.88,
-  "size_mb": 9.42,
+  "duration": "03:58",
+  "duration_s": 238.38,
+  "size_mb": 10.35,
   "chapters": [
     {
       "id": "01_intro",
       "part": "PART 1 \u00b7 INTRO",
       "start_s": 0.0,
-      "end_s": 18.1,
+      "end_s": 11.1,
       "start": "00:00",
-      "end": "00:18",
-      "duration_s": 18.1,
-      "narration": "Hello! I am Ramesh Gopisetty, Strategic Cloud Engineer in Google Cloud P S O. Welcome to AuraRec A I for Category One of the AlloyDB Express Hackathon: A I Search. In the next three and a half minutes, we will explore the live app and simple concept, our architecture, every search method used, pros, cons, future scope, and our GitHub repo."
+      "end": "00:11",
+      "duration_s": 11.1,
+      "narration": "Hi everyone, this is Ramesh Gopisetty. I'm from Google Cloud PSO, Strategic Cloud Engineer. Today I'm going to present you on AuraRec AI Search."
     },
     {
-      "id": "02_app_and_concept",
-      "part": "PART 1 \u00b7 CONCEPT",
-      "start_s": 18.1,
-      "end_s": 54.0,
-      "start": "00:18",
-      "end": "00:54",
-      "duration_s": 35.9,
-      "narration": "Meet Aarav on a cool 47-degree morning in San Francisco. Instead of juggling four apps for outfits, dining, and activities, he opens AuraRec: one calm page showing a Cognac Suede Jacket at 89 percent match \u2014 and one tap on 'On Me' shows him wearing it! Today's Plan adds Saffron Cypress, 1.7 kilometers away, and Lands End trail. His full 100-item Lookbook loads in just 29 milliseconds! The simple concept: single-method search always has a blind spot. Keywords miss vibes, vectors miss strict allergy words like nut-free, and neither knows distance. AuraRec combines three judges plus a GPS tape measure \u2014 meaning, photo, exact words, and kilometers \u2014 inside one database."
+      "id": "02_live_demo_trip",
+      "part": "PART 1 \u00b7 LIVE DEMO",
+      "start_s": 11.1,
+      "end_s": 51.4,
+      "start": "00:11",
+      "end": "00:51",
+      "duration_s": 40.3,
+      "narration": "AuraRec helps users pick the right outfits, restaurants, and local places using their profile and trips. Let's jump right into the live app. Meet Aarav, currently in cool 47-degree San Francisco, with a Warm Autumn palette and a nut-free diet. Now suppose Aarav switches to his upcoming Austin trip at 66 degrees. Instantly, his recommendations update to an Espresso Overshirt matched at 88 percent for Austin weather. He taps On Me to preview the outfit on himself, saves it with one click, and checks Today's Plan for nearby food and activities, all loading from AlloyDB in 29 milliseconds."
     },
     {
-      "id": "03_architecture",
+      "id": "03_architecture_deep",
       "part": "PART 2 \u00b7 ARCHITECTURE",
-      "start_s": 54.0,
-      "end_s": 84.2,
-      "start": "00:54",
-      "end": "01:24",
-      "duration_s": 30.1,
-      "narration": "Our architecture is 100 percent serverless in U S west one. Cloud Run hosts three web apps and 24 APIs, connecting over a 1.2-millisecond mTLS pool to AlloyDB Express PostgreSQL 18.4 \u2014 created in 6 seconds, auto-pausing to zero dollars idle. One single table, catalog_items, holds all four indexes: ScaNN vectors, native B M 25, PostGIS geography, and GIN tags. Vertex A I provides gemini-embedding-2 from SQL, while Cloud Storage stores optional media and history \u2014 zero external sync pipelines!"
+      "start_s": 51.4,
+      "end_s": 95.7,
+      "start": "00:51",
+      "end": "01:36",
+      "duration_s": 44.3,
+      "narration": "First, let's look at the simple concept. Single-method search always has a blind spot: keywords miss style vibes, vectors miss strict allergy words like nut-free, and neither knows street distance. Normally, teams stitch together four tools \u2014 Pinecone for vectors, Elasticsearch for keywords, a map server for GPS, and Postgres for app data \u2014 plus brittle sync jobs. AuraRec replaces all four with one serverless AlloyDB Express PG 18.4 database in US west one. It starts in six seconds, connects over 1.2-millisecond mTLS, includes a free tier, and auto-pauses to zero dollars when idle."
     },
     {
-      "id": "04_methods_overview",
-      "part": "PART 3 \u00b7 METHODS",
-      "start_s": 84.2,
-      "end_s": 125.5,
-      "start": "01:24",
-      "end": "02:06",
-      "duration_s": 41.4,
-      "narration": "Here are the six native search methods inside our SQL query. First, A I dot text_embedding and A I dot image_embedding call gemini-embedding-2 into one shared vector space, so raw photos search text directly! Our SQL helpers embed_text_768 and embed_image_768 L2-normalize to 768 Matryoshka dimensions. Second, alloydb_scann builds our cosine index with inline filtering enabled for high recall. Third, native pg_textsearch builds a B M 25 index queried via to_bm25query for exact words. Fourth, PostGIS S T D Within and S T Distance enforce radius and compute exact kilometers. Finally, 3-Way Reciprocal Rank Fusion sums weighted one-over-sixty-plus-rank scores, with optional A I dot rank reranking on top!"
+      "id": "04_features_deep_dive",
+      "part": "PART 3 \u00b7 FEATURES",
+      "start_s": 95.7,
+      "end_s": 160.8,
+      "start": "01:36",
+      "end": "02:41",
+      "duration_s": 65.0,
+      "narration": "Now let's review all six AI Search features on one ACID table, catalog_items. One: shared multimodal embeddings with ai.text_embedding and ai.image_embedding using Gemini Embedding 2. Text and raw photos share the same vector space, so pictures search product text directly, sliced and L2-normalized to 768 Matryoshka dimensions in 207 milliseconds. Two: the alloydb_scann cosine index for fast meaning search, with inline filtering keeping high recall across city or category filters. Three: native pg_textsearch BM25 indexing for exact words like peanut-free, gluten-free, or suede. Four: PostGIS 3.6 geography using ST_DWithin for radius and ST_Distance for exact kilometers. Five: four GIN array indexes filtering dietary rules, colors, tags, and climate instantly. Six: three-way Reciprocal Rank Fusion blending every list fairly in SQL, plus optional ai.rank reranking."
     },
     {
-      "id": "05_live_photo_and_bench",
-      "part": "PART 3 \u00b7 LIVE PROOF",
-      "start_s": 125.5,
-      "end_s": 171.4,
-      "start": "02:06",
-      "end": "02:51",
-      "duration_s": 45.9,
-      "narration": "Let us see this live! Uploading a raw flatlay runs A I dot image_embedding in SQL, returning outfit hits with 59.9 percent ScaNN cosine and 16.84 B M 25 in 5.76 seconds. Food cards show PostGIS distances \u2014 1.51 kilometers East Austin, 4.96 kilometers Mueller \u2014 with 75.5 percent ScaNN and A I dot rank 9.5 out of 10. Now look at our live Hybrid Search Bench for 'spicy gluten-free peanut-free Thai Indian curry': 268.7 milliseconds! Siam Ember Rooftop hits 72.5 percent ScaNN and 20.861 B M 25, with one checkbox for A I dot rank! Our PostgreSQL EXPLAIN proves the exact 3-way R R F formula in SQL, and Aarav's Ranked Top-100 shows all 100 picks with km and cosine scores in 45 milliseconds."
+      "id": "05_live_demo_and_sql",
+      "part": "PART 3 \u00b7 LIVE SQL PROOF",
+      "start_s": 160.8,
+      "end_s": 235.2,
+      "start": "02:41",
+      "end": "03:55",
+      "duration_s": 74.4,
+      "narration": "Now let's see every feature running live in two smart modes. First, in our Admin Lookbook, Aarav's pre-calculated top-100 picks load in 29 milliseconds, and the full ranked table lists cosine scores, kilometers, and online shopping links in 45 milliseconds. Switching future trips like Chicago or Austin refreshes the full ranked set on demand. Second, in Developer Studio for real-time search: uploading a raw outfit flatlay runs ai.image_embedding in SQL, matching outfits at 59.9 percent ScaNN similarity and 16.84 BM25. Dining cards show PostGIS distances \u2014 1.51 kilometers in East Austin and 4.96 kilometers in Mueller \u2014 with ai.rank 9.5 out of 10. In our live Hybrid Search Bench, spicy gluten-free peanut-free Thai Indian curry completes in 268.7 milliseconds, scoring Siam Ember Rooftop at 72.5 percent ScaNN and 20.86 BM25. Dress hybrid search runs the same way, and live EXPLAIN proves the entire three-way RRF fusion executes in one SQL query."
     },
     {
-      "id": "06_pros_cons_future",
-      "part": "PART 4 \u00b7 ANALYSIS",
-      "start_s": 171.4,
-      "end_s": 210.6,
-      "start": "02:51",
-      "end": "03:31",
-      "duration_s": 39.2,
-      "narration": "Here is our honest review. Pros: four indexes on one ACID table eliminate Pinecone and Elasticsearch sync lag; live hybrid SQL takes 268.7 milliseconds, stored Top-100 takes 29 milliseconds, and Express auto-pauses to zero dollars. Cons, logged in our Friction Log: gemini-embedding-2 ignored out_dimensions 768 and returned 3072 dims, timing out ScaNN on 1 vCPU until we wrote our MRL helper; auto-pause wake-up takes ~20 seconds; and 120 demo items will need HA AlloyDB for million-SKU scale. Future scope: learned R R F weights from clicks, multi-photo closet search, multilingual voice queries, and live retailer stock webhooks."
-    },
-    {
-      "id": "07_thank_you",
-      "part": "PART 5 \u00b7 THANK YOU",
-      "start_s": 210.6,
-      "end_s": 225.9,
-      "start": "03:31",
-      "end": "03:46",
-      "duration_s": 15.3,
-      "narration": "Thank you for watching! Explore all source code, SQL scripts, presentations, and our 18-item Friction Log on GitHub at github dot com slash ram gopisetty slash AuraRec dot git for your reference. I am Ramesh Gopisetty, Strategic Cloud Engineer in P S O. Have a great day!"
+      "id": "06_thank_you",
+      "part": "PART 4 \u00b7 THANK YOU",
+      "start_s": 235.2,
+      "end_s": 238.4,
+      "start": "03:55",
+      "end": "03:58",
+      "duration_s": 3.2,
+      "narration": "Thank you."
     }
   ]
 }

@@ -1,0 +1,261 @@
+{
+  "track": "02-ai-functions",
+  "track_name": "Category 2 \u00b7 AI Functions (+ Smart Batching Bonus)",
+  "master": {
+    "filename": "00_cat2_ai_functions_full_silent.mp4",
+    "duration_s": 200.0,
+    "duration": "03:20",
+    "size_mb": 6.84,
+    "chapters": [
+      {
+        "filename": "01_aarav_ai_styled_and_tryon_silent.mp4",
+        "title": "Demo 1 \u2014 Aarav's AI-Styled Picks & Virtual Try-On (/for-you, /lookbook)",
+        "start_s": 0.0,
+        "end_s": 68.0,
+        "start": "00:00",
+        "end": "01:08",
+        "duration": "01:08"
+      },
+      {
+        "filename": "02_seven_sql_ai_functions_silent.mp4",
+        "title": "Demo 2 \u2014 All 7 Live SQL AI Functions in Action (/)",
+        "start_s": 68.0,
+        "end_s": 134.0,
+        "start": "01:08",
+        "end": "02:14",
+        "duration": "01:06"
+      },
+      {
+        "filename": "03_smart_batching_25x_bonus_silent.mp4",
+        "title": "Demo 3 \u2014 Smart Batching Bonus: AIFunctionApply (25x Lower Cost & O(1) Curve)",
+        "start_s": 134.0,
+        "end_s": 200.0,
+        "start": "02:14",
+        "end": "03:20",
+        "duration": "01:06"
+      }
+    ]
+  },
+  "clips": [
+    {
+      "filename": "01_aarav_ai_styled_and_tryon_silent.mp4",
+      "title": "Demo 1 \u2014 Aarav's AI-Styled Picks & Virtual Try-On (/for-you, /lookbook)",
+      "act": "Part 1 \u00b7 Consumer & Try-On Experience",
+      "duration_s": 68.0,
+      "duration": "01:08",
+      "size_mb": 1.9,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Meet Aarav: AI Stylist Inside the DB",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 6",
+          "caption": "Aarav (SF 47\u00b0F \u00b7 Warm Autumn): AI-written stylist note explains why camel & rust fit him",
+          "route": "/for-you",
+          "start_s": 3.5,
+          "end_s": 12.5,
+          "start": "00:04",
+          "end": "00:12",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 2 / 6",
+          "caption": "1-tap 'On Me' flip: gemini-3.1-flash-lite-image renders Aarav on a San Francisco street!",
+          "route": "/for-you",
+          "start_s": 12.5,
+          "end_s": 23.5,
+          "start": "00:12",
+          "end": "00:24",
+          "dur_s": 11.0
+        },
+        {
+          "tag": "STEP 3 / 6",
+          "caption": "Admin Lookbook: 1-click 'Smart-Batch AI (100)' button runs 100-row ai.if() in AlloyDB SQL",
+          "route": "/lookbook",
+          "start_s": 23.5,
+          "end_s": 33.0,
+          "start": "00:24",
+          "end": "00:33",
+          "dur_s": 9.5
+        },
+        {
+          "tag": "STEP 4 / 6",
+          "caption": "Before/After Try-On: 3.1-flash-lite-image (3.71s raw, 3.1x faster than 2.5) + 3-model picker",
+          "route": "/lookbook",
+          "start_s": 33.0,
+          "end_s": 46.0,
+          "start": "00:33",
+          "end": "00:46",
+          "dur_s": 13.0
+        },
+        {
+          "tag": "STEP 5 / 6",
+          "caption": "Aarav's 4-Look Cached Gallery: all renders persisted in AlloyDB + GCS (255 ms warm cache)",
+          "route": "/lookbook",
+          "start_s": 46.0,
+          "end_s": 57.0,
+          "start": "00:46",
+          "end": "00:57",
+          "dur_s": 11.0
+        },
+        {
+          "tag": "STEP 6 / 6",
+          "caption": "Quick-switch to Olive Waxed Field Jacket (92% match \u00b7 Banana Republic \u00b7 zero legacy 2.5 models)",
+          "route": "/lookbook",
+          "start_s": 57.0,
+          "end_s": 68.0,
+          "start": "00:57",
+          "end": "01:08",
+          "dur_s": 11.0
+        }
+      ]
+    },
+    {
+      "filename": "02_seven_sql_ai_functions_silent.mp4",
+      "title": "Demo 2 \u2014 All 7 Live SQL AI Functions in Action (/)",
+      "act": "Part 2 \u00b7 Extract, Classify, If, Rank, Generate, Sentiment, Summarize",
+      "duration_s": 66.0,
+      "duration": "01:06",
+      "size_mb": 1.84,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "All 7 Built-In Gemini AI SQL Functions",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 5",
+          "caption": "Input: fashion flatlay + messy free-text note ('love spicy Thai, strictly avoid peanuts!')",
+          "route": "/",
+          "start_s": 3.5,
+          "end_s": 12.5,
+          "start": "00:04",
+          "end": "00:12",
+          "dur_s": 9.0
+        },
+        {
+          "tag": "STEP 2 / 5",
+          "caption": "1) ai.extract() JSON + 2) ai.classify() Style/Cuisine + 3) ai.generate() Day Plan in SQL!",
+          "route": "/",
+          "start_s": 12.5,
+          "end_s": 26.0,
+          "start": "00:12",
+          "end": "00:26",
+          "dur_s": 13.5
+        },
+        {
+          "tag": "STEP 3 / 5",
+          "caption": "4) ai.if() passed vs FLAGGED + 5) ai.rank() 7.5/10 + 6) ai.analyze_sentiment() = 'positive'!",
+          "route": "/",
+          "start_s": 26.0,
+          "end_s": 38.5,
+          "start": "00:26",
+          "end": "00:38",
+          "dur_s": 12.5
+        },
+        {
+          "tag": "STEP 4 / 5",
+          "caption": "Food safety in SQL: ai.if() enforces strict allergen rules + ai.rank() scores 9.5/10",
+          "route": "/",
+          "start_s": 38.5,
+          "end_s": 50.0,
+          "start": "00:38",
+          "end": "00:50",
+          "dur_s": 11.5
+        },
+        {
+          "tag": "STEP 5 / 5",
+          "caption": "7) ai.summarize() + ai.classify() + ai.extract() JSON \u2014 3 AI functions in ONE SQL query!",
+          "route": "/ \u00b7 AI Enrich",
+          "start_s": 50.0,
+          "end_s": 66.0,
+          "start": "00:50",
+          "end": "01:06",
+          "dur_s": 16.0
+        }
+      ]
+    },
+    {
+      "filename": "03_smart_batching_25x_bonus_silent.mp4",
+      "title": "Demo 3 \u2014 Smart Batching Bonus: AIFunctionApply (25x Lower Cost & O(1) Curve)",
+      "act": "Part 3 \u00b7 Smart Batching Proof & Audit",
+      "duration_s": 66.0,
+      "duration": "01:06",
+      "size_mb": 3.1,
+      "steps": [
+        {
+          "tag": "INTRO",
+          "caption": "Smart Batching: 25x Lower Planner Cost",
+          "route": "",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "start": "00:00",
+          "end": "00:04",
+          "dur_s": 3.5
+        },
+        {
+          "tag": "STEP 1 / 5",
+          "caption": "Live ON vs OFF bench (50 rows): AIFunctionApply evaluates all 50 items in one batched ML op!",
+          "route": "/ \u00b7 Smart Batch",
+          "start_s": 3.5,
+          "end_s": 20.5,
+          "start": "00:04",
+          "end": "00:20",
+          "dur_s": 17.0
+        },
+        {
+          "tag": "STEP 2 / 5",
+          "caption": "EXPLAIN proof: cost=500,029 (ON) vs 6,250,111 (OFF) \u2014 12.5x lower @ 50 rows, 25x @ 100 rows!",
+          "route": "/ \u00b7 EXPLAIN",
+          "start_s": 20.5,
+          "end_s": 32.5,
+          "start": "00:20",
+          "end": "00:32",
+          "dur_s": 12.0
+        },
+        {
+          "tag": "STEP 3 / 5",
+          "caption": "Kitchen Prep pattern: Smart-Batch 100 rows offline -> serve Aarav in 29\u201338.7 ms (~600x faster)",
+          "route": "Design Pattern",
+          "start_s": 32.5,
+          "end_s": 42.0,
+          "start": "00:32",
+          "end": "00:42",
+          "dur_s": 9.5
+        },
+        {
+          "tag": "STEP 4 / 5",
+          "caption": "Full Audit Log (20 ms DB): every batch job, SQL EXPLAIN & Try-On model recorded in AlloyDB",
+          "route": "/lookbook \u00b7 Audit",
+          "start_s": 42.0,
+          "end_s": 53.0,
+          "start": "00:42",
+          "end": "00:53",
+          "dur_s": 11.0
+        },
+        {
+          "tag": "STEP 5 / 5",
+          "caption": "Measured O(1) curve: 6/12/36/50 rows = 20.9s flat! Crossover ~33 rows -> 100 rows 42.7s cold",
+          "route": "O(1) Curve",
+          "start_s": 53.0,
+          "end_s": 66.0,
+          "start": "00:53",
+          "end": "01:06",
+          "dur_s": 13.0
+        }
+      ]
+    }
+  ]
+}
