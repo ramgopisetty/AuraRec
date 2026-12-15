@@ -1,61 +1,57 @@
 # AuraRec AI — Per-Category Hackathon Submission Kits
 
+> **Presented By:** **Ramesh Gopisetty (PSO – Strategic Cloud Engineer)**  
+> **GitHub Reference:** https://github.com/ramgopisetty/AuraRec.git · **Friction Log (18 Findings):** [`FRICTION_LOG.md`](../../FRICTION_LOG.md) ([GitHub](https://github.com/ramgopisetty/AuraRec/blob/main/FRICTION_LOG.md))  
 > **Deadline:** **Monday, Dec 14, 2026 at 11:59 PM PT**  
-> **All 4 demo tracks split into 100% self-contained, Google-Drive-ready folders** — every deck, diagram, silent video (`-91.0 dB`, **3–4 min** right inside the official **3–5 min** video window), and plain-English voice-over script features **Aarav Sharma** (`San Francisco 47°F · Warm Autumn · nut-free`).
-
----
-
-## Can You Submit to 2, 3, or All 4 Categories? (Feasibility & Rules Check)
-
-- **Official Requirements Check** ([`alloydb-express-hackathon-requirements.md`](../../alloydb-express-hackathon-requirements.md)): The Participant Guide does **not** prohibit entering multiple tracks, and **Category 5 (Best Friction Log)** is explicitly open to all alongside any demo category.
-- **Recommended Quick Check:** Before uploading multiple folders, drop a 1-line note in the **AlloyDB Express Hackathon Chat space** (organizers: `@shambhuhegde`, `@vinks`, `@darshanasivak`) confirming whether one codebase can be judged across multiple demo tracks (1–4) or if each project selects one primary demo track.
-- **Technical Readiness:** AuraRec AI genuinely implements deep, production-verified capabilities in **all 4 tracks** — nothing is padded or bolted on.
+> **Every folder is 100% self-contained & Drive-ready** — now including a **complete 3–4 minute voice-over narrated presentation video** (Intro & Simple App Concept → Architecture → Detailed Methods/Functions & Live SQL → Pros, Cons & Future Scope → Thank You & GitHub Repo), plus editable PPTX, interactive HTML (`🔊 Narrated` modal + Press-`N` teleprompter), full transcripts, AND optional silent clips!
 
 ---
 
 ## All 4 Standalone Submission Kits (+ Category 5 Bonus)
 
-| # | Category Folder | Strength | Presentation Decks | Silent Demo Video (3–5 min rule) | Layman Voice-Over |
-| :-: | :--- | :---: | :--- | :--- | :---: |
-| **1** | **[Cat 1 · AI Search](01-ai-search/README.md)** | 9.5/10 | [8 slides](01-ai-search/AuraRec_Cat1_AI_Search.pptx) (`1.94 MB`) · [HTML](01-ai-search/AuraRec_Cat1_AI_Search.html) | **[`03:15`](01-ai-search/videos/00_cat1_ai_search_full_silent.mp4)** (`6.56 MB`) + 3 clips | [Script](01-ai-search/SPEAKER_NOTES_VOICEOVER.md) |
-| **2** | **[Cat 2 · AI Functions](02-ai-functions/README.md)** | 10/10 (Bonus!) | [8 slides](02-ai-functions/AuraRec_Cat2_AI_Functions.pptx) (`2.13 MB`) · [HTML](02-ai-functions/AuraRec_Cat2_AI_Functions.html) | **[`03:20`](02-ai-functions/videos/00_cat2_ai_functions_full_silent.mp4)** (`6.84 MB`) + 3 clips | [Script](02-ai-functions/SPEAKER_NOTES_VOICEOVER.md) |
-| **3** | **[Cat 3 · Apache Iceberg](03-apache-iceberg/README.md)** | 9/10 | [8 slides](03-apache-iceberg/AuraRec_Cat3_Apache_Iceberg.pptx) (`2.49 MB`) · [HTML](03-apache-iceberg/AuraRec_Cat3_Apache_Iceberg.html) | **[`03:10`](03-apache-iceberg/videos/00_cat3_apache_iceberg_full_silent.mp4)** (`6.07 MB`) + 3 clips | [Script](03-apache-iceberg/SPEAKER_NOTES_VOICEOVER.md) |
-| **4** | **[Cat 4 · Best Combo (Flagship)](04-best-combo/README.md)** | 10/10 | [15 slides](04-best-combo/AuraRec_Cat4_Best_Combo.pptx) (`9.00 MB`) · [HTML](04-best-combo/AuraRec_Cat4_Best_Combo.html) | **[`04:08`](04-best-combo/videos/00_cat4_best_combo_full_silent.mp4)** (`9.25 MB`) + 5 clips | [Script](04-best-combo/SPEAKER_NOTES_VOICEOVER.md) |
-| **5** | **[Best Friction Log](../../FRICTION_LOG.md)** | **10/10** | *(No demo required — markdown report)* | **18 verified findings** (`1 Critical · 6 High · 7 Medium · 4 Low`) w/ repro SQL, C++ logs & GCP op IDs | Attach to every track! |
+| # | Category Folder | 🔊 Full Narrated Video (3–4 min) | Decks (PPTX + HTML) | 📝 Friction Log (Bundled) | Silent |
+| :-: | :--- | :--- | :--- | :--- | :---: |
+| **1** | **[Cat 1 · AI Search](01-ai-search/README.md)** | **[🔊 `03:46`](01-ai-search/AuraRec_Cat1_AI_Search_Narrated_Presentation.mp4)** (`9.42 MB`) · [Transcript](01-ai-search/NARRATED_TRANSCRIPT.md) | [10s PPTX](01-ai-search/AuraRec_Cat1_AI_Search.pptx) (`2.10 MB`) · [HTML](01-ai-search/AuraRec_Cat1_AI_Search.html) | **[FRICTION_LOG.md](01-ai-search/FRICTION_LOG.md)** (`F4·F8·F7·F18`) | [`03:15`](01-ai-search/videos/00_cat1_ai_search_full_silent.mp4) |
+| **2** | **[Cat 2 · AI Functions](02-ai-functions/README.md)** *(Bonus!)* | **[🔊 `03:46`](02-ai-functions/AuraRec_Cat2_AI_Functions_Narrated_Presentation.mp4)** (`9.83 MB`) · [Transcript](02-ai-functions/NARRATED_TRANSCRIPT.md) | [10s PPTX](02-ai-functions/AuraRec_Cat2_AI_Functions.pptx) (`2.30 MB`) · [HTML](02-ai-functions/AuraRec_Cat2_AI_Functions.html) | **[FRICTION_LOG.md](02-ai-functions/FRICTION_LOG.md)** (`F16·F5·F6·F3·F17`) | [`03:20`](02-ai-functions/videos/00_cat2_ai_functions_full_silent.mp4) |
+| **3** | **[Cat 3 · Apache Iceberg](03-apache-iceberg/README.md)** | **[🔊 `03:50`](03-apache-iceberg/AuraRec_Cat3_Apache_Iceberg_Narrated_Presentation.mp4)** (`10.87 MB`) · [Transcript](03-apache-iceberg/NARRATED_TRANSCRIPT.md) | [10s PPTX](03-apache-iceberg/AuraRec_Cat3_Apache_Iceberg.pptx) (`2.66 MB`) · [HTML](03-apache-iceberg/AuraRec_Cat3_Apache_Iceberg.html) | **[FRICTION_LOG.md](03-apache-iceberg/FRICTION_LOG.md)** (**`F14 CRIT`** `· F12·F13·F15`) | [`03:10`](03-apache-iceberg/videos/00_cat3_apache_iceberg_full_silent.mp4) |
+| **4** | **[Cat 4 · Best Combo](04-best-combo/README.md)** *(Flagship)* | **[🔊 `03:55`](04-best-combo/AuraRec_Cat4_Best_Combo_Narrated_Presentation.mp4)** (`10.46 MB`) · [Transcript](04-best-combo/NARRATED_TRANSCRIPT.md) | [17s PPTX](04-best-combo/AuraRec_Cat4_Best_Combo.pptx) (`9.17 MB`) · [HTML](04-best-combo/AuraRec_Cat4_Best_Combo.html) | **[FRICTION_LOG.md](04-best-combo/FRICTION_LOG.md)** (`All F1–F18`) | [`04:08`](04-best-combo/videos/00_cat4_best_combo_full_silent.mp4) |
+| **5** | **[Best Friction Log](../../FRICTION_LOG.md)** *(Open to all)* | *(No video required — markdown report)* | **18 verified findings** (`1 Crit · 6 High · 7 Med · 4 Low`) | **[Master Doc](../../FRICTION_LOG.md)** · [GitHub](https://github.com/ramgopisetty/AuraRec/blob/main/FRICTION_LOG.md) | — |
+
+---
+
+## 5-Part Structure Inside Every Narrated Presentation Video
+
+1. **Part 1 · Intro, Presenter, Live App & Simple Concept:** Title, **Ramesh Gopisetty (PSO – Strategic Cloud Engineer)**, live **Aarav Sharma** walkthrough (`/for-you` `47°F` SF, `✨ On Me` Try-On, `/lookbook` `29 ms DB`), and plain-English everyday analogy.
+2. **Part 2 · Architecture:** 4 serverless building blocks co-located in `us-west1` (Cloud Run → AlloyDB Express PG 18.4 [`6s` setup, `1.2 ms` mTLS, `$0` idle] → GCS Apache Iceberg → Vertex AI Gemini).
+3. **Part 3 · Detailed Methods, Functions & Live SQL Proof:** Full table + real SQL + live app/smooth-scroll/EXPLAIN proof for every method & function in that exact category.
+4. **Part 4 · Pros, Cons & Future Scope:** Honest engineering evaluation grounded in live benchmarks & real `FRICTION_LOG.md` findings (incl. CRITICAL `F14`, `F16`, `F5/F6`, `F4/F8`, `F12`) + production roadmap.
+5. **Part 5 · Thank You & GitHub Reference:** Closing attribution + prominent **`https://github.com/ramgopisetty/AuraRec.git`** repository guide.
 
 ---
 
 ## Recommended Submission Combinations
 
-| If Organizers Allow... | Best Choice(s) to Submit | Why This Maximizes Your Odds |
+> **Quick rule check ([`alloydb-express-hackathon-requirements.md`](../../alloydb-express-hackathon-requirements.md)):** The Participant Guide does not forbid multiple tracks, and Category 5 (Best Friction Log) is explicitly open to all. Post a quick note in the **Hackathon Chat space** (`@shambhuhegde`, `@vinks`, `@darshanasivak`) to confirm multi-track award eligibility.
+
+| If Organizers Allow... | Recommended Folder(s) | Why |
 | :--- | :--- | :--- |
-| **1 Demo Track + Cat 5** | **`04-best-combo/`** + `FRICTION_LOG.md` | Showcases all 16 AlloyDB features, 3 live pages, and zero-ETL HTAP in one cohesive `04:08` flagship demo. |
-| **2 Demo Tracks + Cat 5** | **`02-ai-functions/`** + **`04-best-combo/`** *(or `03-apache-iceberg/` + `04-best-combo/`)* | Cat 2 nails **all 7 `ai.*` functions** + the explicit **Smart Batching bonus (25× cost, flat O(1) curve)** + **Gemini 4 Neon**! |
-| **3 Demo Tracks + Cat 5** | **`01-ai-search/`** + **`02-ai-functions/`** + **`03-apache-iceberg/`** *(or swap `01` → `04-best-combo/`)* | Every single track gets its own laser-focused `03:10–03:20` demo video & 8-slide deck — zero wasted seconds for track judges! |
-| **All 4 Demo Tracks + Cat 5** | **All 4 folders** + `FRICTION_LOG.md` | Every folder is already separated, self-contained, and tailored to that exact rubric. |
+| **1 Demo Track + Cat 5** | **`04-best-combo/`** + `FRICTION_LOG.md` | All 3 pillars + 16 features in one cohesive flagship narrated video. |
+| **2 Demo Tracks + Cat 5** | **`02-ai-functions/`** + **`04-best-combo/`** | Cat 2 nails all 7 `ai.*` functions + **Smart Batching 25× bonus** + Gemini 4 Neon. |
+| **3 Demo Tracks + Cat 5** | **`01-ai-search/`** + **`02-ai-functions/`** + **`03-apache-iceberg/`** | Each track judge gets a laser-focused 3–4 min narrated demo (or swap `01` → `04`). |
+| **All 4 Demo Tracks + Cat 5** | **All 4 folders** + `FRICTION_LOG.md` | Every folder is already completely separated and Drive-ready. |
 
 ---
 
-## What Makes Each Track Unique (Zero Copy-Paste Fluff!)
+## 1-Step Google Drive Upload
 
-1. **[`01-ai-search/`](01-ai-search/README.md) (`03:15` · 8 slides):** Spotlights `alloydb_scann` (768d MRL + inline filtering), unified text + raw photo `gemini-embedding-2`, native PG 18 `pg_textsearch` BM25 (`<@>`), 3-Way RRF `EXPLAIN`, PostGIS `ST_DWithin` exact km, `ai.rank()` rerank, and the **`268.7 ms`** live SQL Hybrid Search bench (`72.5% ScaNN + 20.861 BM25`).
-2. **[`02-ai-functions/`](02-ai-functions/README.md) (`03:20` · 8 slides):** Spotlights **all 7** `ai.*` SQL functions (`extract`, `classify`, `if`, `rank`, `generate`, `analyze_sentiment`, `summarize`), the **Smart Batching `AIFunctionApply` bonus** (flat O(1) 6–50 rows ~`20.9s`, **`12.5×` cost @ 50 / `25×` @ 100**, Adaptive Batching `≤25` scalar), **Gemini 4 Neon (`$3/$15`, 25% < Argon)**, and **`3.71s`** Virtual Try-On (zero legacy 2.5!).
-3. **[`03-apache-iceberg/`](03-apache-iceberg/README.md) (`03:10` · 8 slides):** Spotlights 2 live zero-ETL `USING iceberg` v2 Snappy Parquet tables on GCS (**50,000 + 1,560 rows**), **400 MB Columnar Engine** (`301.5 ms` agg), **`583.7 ms` live 3-way HTAP join** (Aarav's Espresso Overshirt #1 at `81.6% CTR`!), dynamic travel cohort switches (**SF `797` → Austin `890` → CHI `831` events** in `0.94–1.30s`), and our **CRITICAL F14** discovery.
-4. **[`04-best-combo/`](04-best-combo/README.md) (`04:08` · 15 slides):** The complete 5-Act flagship story uniting all 3 pillars across `/for-you`, `/lookbook`, `/`, and 24 OpenAPI endpoints — including 4 dedicated AlloyDB Feature-to-UI mapping slides (Pins 1–9).
+1. Drag your chosen folder(s) (`01-ai-search/`, `02-ai-functions/`, `03-apache-iceberg/`, `04-best-combo/`) into the **Hackathon Submissions Drive folder**.
+2. Each folder's **`AuraRec_Cat*_Narrated_Presentation.mp4`** is right at the top level — ready to watch immediately with voice-over! *(Optional silent clips remain inside `videos/` if you ever want to record with your own microphone.)*
+3. Every folder **already includes a standalone copy of `FRICTION_LOG.md`** (18 verified findings) for **Category 5: Best Friction Log** — zero extra copy step needed!
 
----
-
-## Fast Workflow: Voice-Over & Upload to Google Drive
-
-1. Pick the folder(s) you're submitting (e.g., `02-ai-functions/` and `04-best-combo/`).
-2. Drop `videos/00_cat*_full_silent.mp4` into **QuickTime / iMovie / Loom** and record your voice-over reading **§4** of that folder's `SPEAKER_NOTES_VOICEOVER.md` (or present the `.html` deck with **Press `N`** teleprompter!).
-3. Drag each chosen folder into the **Hackathon Submissions Drive folder** (each folder has its own local `images/` and `videos/` — zero broken links!), plus copy in repo root [`FRICTION_LOG.md`](../../FRICTION_LOG.md) for **Category 5**.
-4. *(Optional)* Upload `AuraRec_Cat*.pptx` → **Open with Google Slides** for live Demo Slam presenting.
-
-## Rebuild All 4 Kits
+## Rebuild Commands
 ```bash
-.venv/bin/python scripts/build_category_videos.py
-.venv/bin/python scripts/build_category_decks_and_docs.py
+# Voice-over narrated videos (all 4 tracks)
+.venv/bin/python scripts/synthesize_narrated_audio.py --voice Rishi --rate 172
+.venv/bin/python scripts/build_narrated_category_videos.py
+.venv/bin/python scripts/update_category_kits_with_narrated.py
 ```
-
-*(Original master 15-slide kit remains untouched at [`docs/presentation-kit/`](../presentation-kit/README.md).)*

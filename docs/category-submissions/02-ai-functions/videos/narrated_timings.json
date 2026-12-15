@@ -1,0 +1,84 @@
+{
+  "track": "02-ai-functions",
+  "category": "CATEGORY 2 \u00b7 AI FUNCTIONS (+ SMART BATCHING BONUS)",
+  "title": "AuraRec AI \u00b7 In-SQL Gemini Brain",
+  "presenter": "Ramesh Gopisetty (PSO \u2013 Strategic Cloud Engineer)",
+  "github": "https://github.com/ramgopisetty/AuraRec.git",
+  "voice_engine": "macos_say:Rishi@172",
+  "filename": "AuraRec_Cat2_AI_Functions_Narrated_Presentation.mp4",
+  "duration": "03:46",
+  "duration_s": 225.88,
+  "size_mb": 9.83,
+  "chapters": [
+    {
+      "id": "01_intro",
+      "part": "PART 1 \u00b7 INTRO",
+      "start_s": 0.0,
+      "end_s": 20.5,
+      "start": "00:00",
+      "end": "00:21",
+      "duration_s": 20.5,
+      "narration": "Hello! I am Ramesh Gopisetty, Strategic Cloud Engineer in Google Cloud P S O. Welcome to AuraRec A I for Category Two: A I Functions \u2014 including the Smart Batching bonus! In under four minutes, I will show the live app and simple concept, our architecture, all seven SQL A I functions plus 25-times Smart Batching proof, pros, cons, future scope, and our GitHub repo."
+    },
+    {
+      "id": "02_app_and_concept",
+      "part": "PART 1 \u00b7 CONCEPT",
+      "start_s": 20.5,
+      "end_s": 56.0,
+      "start": "00:21",
+      "end": "00:56",
+      "duration_s": 35.4,
+      "narration": "Meet Aarav in San Francisco at 47 degrees. A I writes a clear stylist note for his Warm Autumn palette. One tap on 'On Me' renders Aarav wearing the Cognac Suede jacket right on a San Francisco street! In our Admin Lookbook, the Smart-Batch A I 100 button checks 100 items inside SQL, and the Try-On modal shows Before and After with a 3-model picker \u2014 zero legacy Gemini 2.5 left! The simple concept: instead of looping 100 slow LLM calls in Python, we put A I straight inside SQL and prep ahead like a restaurant kitchen \u2014 batching 100 items on one Express Bus offline so Aarav gets 29-millisecond instant loads instead of waiting 23 seconds!"
+    },
+    {
+      "id": "03_architecture",
+      "part": "PART 2 \u00b7 ARCHITECTURE",
+      "start_s": 56.0,
+      "end_s": 90.2,
+      "start": "00:56",
+      "end": "01:30",
+      "duration_s": 34.3,
+      "narration": "Our serverless stack in U S west one eliminates LangChain glue. Cloud Run talks over 1.2-millisecond mTLS to AlloyDB Express PG 18.4 with google_ml_integration and Smart Batching enabled. We tier Vertex A I models globally for cost and speed: gemini-4-neon at 3 and 15 dollars per million tokens \u2014 25 percent cheaper than deprecated Argon \u2014 for vision and bulk SQL; gemini-3.5-flash-lite for 797-millisecond interactive scalar SQL; and gemini-3.1-flash-lite-image for 3.71-second Try-On, cached in GCS for 255-millisecond reloads."
+    },
+    {
+      "id": "04_seven_functions_card",
+      "part": "PART 3 \u00b7 7 AI FNS",
+      "start_s": 90.2,
+      "end_s": 123.5,
+      "start": "01:30",
+      "end": "02:03",
+      "duration_s": 33.2,
+      "narration": "Here are all seven native SQL A I functions we run. One: A I dot extract pulls structured JSON like colors and allergens from messy text. Two: A I dot classify tags Smart Casual or Spicy Bold. Three: A I dot if is our true-false allergy and weather gate \u2014 accelerated by Smart Batching! Four: A I dot rank scores candidates 1 to 10. Five: A I dot generate writes Aarav's full Day Plan in SQL. Six: A I dot analyze_sentiment scores every Like or Save right inside the OLTP write. And seven: A I dot summarize writes sharp catalog taglines \u2014 running alongside classify and extract in ONE SQL query!"
+    },
+    {
+      "id": "05_live_fns_and_smart_batch",
+      "part": "PART 3 \u00b7 LIVE PROOF",
+      "start_s": 123.5,
+      "end_s": 168.0,
+      "start": "02:03",
+      "end": "02:48",
+      "duration_s": 44.5,
+      "narration": "Watch them run live! In Studio, extract JSON pills, classify tags, and the generated Day Plan appear on top. Outfit cards show green A I dot if passes versus red flags, A I dot rank scores, and clicking Like fires analyze_sentiment equals positive! Catalog Enrichment executes classify, extract, and summarize in one query. Now the Smart Batching bonus! Toggling enable_ai_function_acceleration ON versus OFF on 50 rows changes the plan from Index Scan at 6.25 million cost to Custom Scan A I Function Apply at 500 thousand \u2014 12.5 times lower at 50 rows, 25 times lower at 100! Our measured curve proves flat constant-time scaling: 6, 12, 36, and 50 rows all took 20.9 seconds, crossing over scalar at 33 rows! And Aarav's four Try-Ons stay cached in GCS."
+    },
+    {
+      "id": "06_pros_cons_future",
+      "part": "PART 4 \u00b7 ANALYSIS",
+      "start_s": 168.0,
+      "end_s": 210.5,
+      "start": "02:48",
+      "end": "03:31",
+      "duration_s": 42.6,
+      "narration": "Honest review. Pros: all seven A I functions run in SQL with full EXPLAIN auditability, Smart Batching cuts 100-row planner cost 25 times, gemini-4-neon saves 25 percent with zero create_model setup, and Try-On is 3.1 times faster than old Gemini 2.5. Cons from our Friction Log: Smart Batching has a fixed 20-second setup cost, so we use Adaptive Batching \u2014 scalar for 25 rows or fewer, batched above. Subqueries with LIMIT silently disable A I Function Apply; use flat WHERE ANY arrays. Also, model_info_view hid GA gemini-4-neon and still listed retired 2.5-flash. Future scope: A I dot forecast demand trends, scheduled nightly Smart-Batch refreshes, SQL prompt A/B versioning, and multi-garment 360 Try-On."
+    },
+    {
+      "id": "07_thank_you",
+      "part": "PART 5 \u00b7 THANK YOU",
+      "start_s": 210.5,
+      "end_s": 225.9,
+      "start": "03:31",
+      "end": "03:46",
+      "duration_s": 15.3,
+      "narration": "Thank you for watching! All SQL queries, our Smart Batching benchmark code, decks, and 18-finding Friction Log are on GitHub at github dot com slash ram gopisetty slash AuraRec dot git for your reference. I am Ramesh Gopisetty, Strategic Cloud Engineer in P S O. Take care!"
+    }
+  ]
+}

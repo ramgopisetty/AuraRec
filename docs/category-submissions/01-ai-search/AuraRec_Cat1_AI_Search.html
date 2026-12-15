@@ -173,7 +173,8 @@
       <button class="abtn" data-range="7,7" onclick="show(7)">Summary</button>
     </div>
     <div class="controls">
-      <button class="tbtn master" onclick="openMaster()" title="Play combined full silent master video">▶ Full 03:15</button>
+      <!-- NARRATED_BTN_START --><button class="tbtn" style="background:linear-gradient(135deg,#10b981,#0ea5e9);color:#04131a;border-color:#10b981;font-weight:800;" onclick="openNarrated()" title="Watch full voice-over presentation by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)">🔊 Narrated 03:46</button><!-- NARRATED_BTN_END -->
+      <button class="tbtn master" onclick="openMaster()" title="Play combined full silent master video">▶ Silent 03:15</button>
       <button class="tbtn" onclick="go(-1)">←</button>
       <span id="counter" style="font-family:var(--mono);color:var(--acc-l);min-width:42px;text-align:center;">1 / 8</span>
       <button class="tbtn" onclick="go(1)">→</button>
@@ -208,7 +209,7 @@
           </div>
         </div>
       </div>
-      <div class="sfoot"><span>Featuring Aarav Sharma (San Francisco 47°F · Warm Autumn) · Press <b>N</b> for plain-English voice-over script · Click <b>▶ Full 03:15</b> for master video</span><span>1 / 8</span></div>
+      <div class="sfoot"><span>Featuring Aarav Sharma (San Francisco 47°F · Warm Autumn) · Press <b>N</b> for plain-English voice-over script · Click <b>▶ Silent 03:15</b> for master video</span><span>1 / 8</span></div>
     </section>
 
     
@@ -343,7 +344,7 @@ WHERE c.domain=&#x27;dress&#x27; OR ST_DWithin(c.location, ST_MakePoint(:lon,:la
     <section class="slide">
       <div class="eyebrow">Proof &amp; Category 5 Friction Log · Real Search Measurements</div>
       <h1 class="stitle">Verified Live Search Latencies + Actionable Engineering Findings</h1>
-      <div class="ssub">Measured live on aurarec-express-v2 (PG 18.4, 1 vCPU, us-west1) &amp; Cloud Run rev 00006-jb4 — full repros in FRICTION_LOG.md.</div>
+      <div class="ssub">Measured live on aurarec-express-v2 (PG 18.4, 1 vCPU, us-west1) &amp; Cloud Run rev 00006-jb4 — full repros in <a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a>.</div>
       <div class="body">
         <div class="two" style="grid-template-columns:0.94fr 1.06fr;gap:12px;">
           <div class="col" style="gap:7px;">
@@ -374,12 +375,12 @@ Limit (cost=397.83..448.48 rows=4 width=829)
               </table>
             </div>
             <div class="card" style="border-color:var(--amber);background:rgba(245,158,11,0.08);color:var(--amber-l);font-weight:700;flex-shrink:0;padding:8px 11px;">
-              📝 Full 18-item Friction Log (1 Critical · 6 High · 7 Medium · 4 Low) with exact repro SQL, C++ logs &amp; GCP op IDs in repo root <code>FRICTION_LOG.md</code> — attach for Category 5!
+              📝 Full 18-item Friction Log (1 Critical · 6 High · 7 Medium · 4 Low) with exact repro SQL, C++ logs &amp; GCP op IDs in repo root <code><a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a></code> — attach for Category 5!
             </div>
           </div>
         </div>
       </div>
-      <div class="sfoot"><span>Cat 1 · AI Search · Full evidence in FRICTION_LOG.md · 5/5 pytest passed on rev 00006-jb4</span><span>7 / 8</span></div>
+      <div class="sfoot"><span>Cat 1 · AI Search · Full evidence in <a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a> · 5/5 pytest passed on rev 00006-jb4</span><span>7 / 8</span></div>
     </section>
 
     <!-- SLIDE 8: BUSINESS VALUE & CHECKLIST -->
@@ -405,7 +406,7 @@ Limit (cost=397.83..448.48 rows=4 width=829)
           </div>
           <div class="card" style="border-color:var(--acc2);padding:10px 12px;display:flex;flex-direction:column;gap:6px;">
             <h4 style="color:var(--acc2-l);letter-spacing:0.04em;">📦 STANDALONE SUBMISSION KIT</h4>
-            <div class="card" style="background:var(--card2);padding:6px 9px;">✅ Silent Full Video (03:15 — inside 3–5 min rule!): videos/00_cat1_ai_search_full_silent.mp4</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ 3 Modular Silent Clips: 01_aarav_search (1:02) · 02_photo_multimodal (1:03) · 03_hybrid_bench (1:10)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Focused 8-Slide Decks: AuraRec_Cat1_AI_Search.pptx + interactive HTML (Press-N notes)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Plain-English Voice-Over Script: SPEAKER_NOTES_VOICEOVER.md (second-by-second sync)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Bonus Cat. 5 Friction Log: attach repo root FRICTION_LOG.md (18 verified findings, F1–F18)</div>
+            <div class="card" style="background:var(--card2);padding:6px 9px;">✅ Silent Full Video (03:15 — inside 3–5 min rule!): videos/00_cat1_ai_search_full_silent.mp4</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ 3 Modular Silent Clips: 01_aarav_search (1:02) · 02_photo_multimodal (1:03) · 03_hybrid_bench (1:10)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Focused 8-Slide Decks: AuraRec_Cat1_AI_Search.pptx + interactive HTML (Press-N notes)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Plain-English Voice-Over Script: SPEAKER_NOTES_VOICEOVER.md (second-by-second sync)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Bonus Cat. 5 Friction Log: bundled <a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a> (18 verified findings, F1–F18)</div>
             <button class="tbtn master" style="padding:6px;margin-top:auto;" onclick="openMaster()">▶ Play Full Combined Video (03:15 · 6.56 MB)</button>
           </div>
         </div>
@@ -439,6 +440,26 @@ Limit (cost=397.83..448.48 rows=4 width=829)
       </div>
     </div>
   </div>
+
+
+  <!-- NARRATED_MODAL_START -->
+  <div id="narratedModal" style="display:none;position:fixed;inset:0;background:rgba(4,7,14,0.90);z-index:120;align-items:center;justify-content:center;padding:18px;" onclick="if(event.target===this)closeNarrated()">
+    <div style="width:min(1040px,95vw);background:#121826;border:2px solid #10b981;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <b style="color:#6ee7b7;font-size:12.8px;">🔊 Full Narrated Presentation (03:46 · 9.42 MB) — Presented by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)</b>
+        <button class="tbtn" onclick="closeNarrated()">✕ Close (Esc)</button>
+      </div>
+      <video id="vidNarrated" controls preload="metadata" poster="images/01-ai-search_narrated_poster.png" style="width:100%;max-height:68vh;border-radius:8px;background:#000;">
+        <source src="AuraRec_Cat1_AI_Search_Narrated_Presentation.mp4" type="video/mp4" />
+      </video>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:10.5px;color:#93a2bd;font-weight:700;">Jump:</span>
+        <button class="tbtn" onclick="seekNarrated(0.0)">00:00 · PART 1 · INTRO</button><button class="tbtn" onclick="seekNarrated(18.1)">00:18 · PART 1 · CONCEPT</button><button class="tbtn" onclick="seekNarrated(54.0)">00:54 · PART 2 · ARCHITECTURE</button><button class="tbtn" onclick="seekNarrated(84.2)">01:24 · PART 3 · METHODS</button><button class="tbtn" onclick="seekNarrated(125.5)">02:06 · PART 3 · LIVE PROOF</button><button class="tbtn" onclick="seekNarrated(171.4)">02:51 · PART 4 · ANALYSIS</button><button class="tbtn" onclick="seekNarrated(210.6)">03:31 · PART 5 · THANK YOU</button>
+        <span style="margin-left:auto;font-family:monospace;font-size:10.5px;color:#7dd3fc;">https://github.com/ramgopisetty/AuraRec.git</span>
+      </div>
+    </div>
+  </div>
+  <!-- NARRATED_MODAL_END -->
 
   <script>
     const NOTES = ["Hello! I'm submitting AuraRec Search for Category 1: AI Search. The big idea is simple: when people look for an outfit, a restaurant, or something to do, they don't just type keywords \u2014 they think in vibes, photos, strict dietary terms like 'nut-free', and exact GPS distance. Normally building that needs three or four separate search engines. We built ALL four search superpowers inside ONE single AlloyDB Express PostgreSQL 18.4 database. Let's start with a quick 1-minute demo through the eyes of Aarav in San Francisco.", "[PLAY VIDEO 1 \u2014 01:02] Meet Aarav, a Cloud Architect waking up to a cool 47-degree morning in San Francisco. On our '/for-you' page, notice zero search jargon \u2014 just a Cognac Suede Chelsea Jacket scored '89% for you'. On 'Today's Plan', the exact same search table gives him a complete evening: what to wear, Saffron Cypress restaurant 1.7 km away, and Lands End trail 7.7 km away. Switching to '/lookbook', all 100 pre-ranked hybrid search hits load in just 29 milliseconds! Click Ranked List (#1\u2013#100) and in 45 ms you see exact PostGIS distances (0.5 km, 1.7 km) and ScaNN vector scores side-by-side. Even tapping 'Going somewhere?' re-runs the whole hybrid geo-search for any city on Earth.", "Why did we combine four search methods? Because any single one has a blind spot. Keyword-only search fails when you ask for a 'breezy rooftop vibe' and the jacket says 'cognac suede'. Vector-only search gets the vibe right, but can miss critical exact words like 'peanut-free' or 'Thai'. And neither knows if a restaurant is 1.5 km away or across the country! Think of our solution like three judges plus a GPS tape measure: ScaNN judges meaning, Image Embedding lets you show a photo, BM25 acts like a cookbook index for exact words, and PostGIS measures real kilometers. Reciprocal Rank Fusion combines their scorecards fairly \u2014 all on ONE table, with zero Pinecone or Elasticsearch to keep in sync.", "Here is the exact checklist of every AlloyDB AI Search feature and WHERE it runs on screen: (1) alloydb_scann with cosine similarity and inline filtering powers every vibe match. (2) ai.text_embedding with gemini-embedding-2 runs in 207 ms warm. (3) ai.image_embedding projects raw uploaded photos into the EXACT same 768-dimension space as text \u2014 true multimodal search in SQL! (4) Native PostgreSQL 18 pg_textsearch BM25 catches exact keywords using the <@> operator. (5) 3-Way RRF blends all three rankings, with optional ai.rank() reranking. (6) PostGIS 3.6.4 enforces exact GPS radius. Look at the bottom \u2014 that entire 4-in-1 hybrid search is one clean SQL query!", "[PLAY VIDEO 2 \u2014 01:03] Now let's watch live multimodal photo + GPS search in our Developer Studio. We upload a raw flatlay JPEG. AlloyDB converts the photo directly in SQL using ai.image_embedding('gemini-embedding-2') into 768 numbers and matches it against our 120 catalog items. On the dress cards, you can see ScaNN cosine (59.9%), BM25 score (16.84), and ai.rank() (7.5/10). Scroll to food and PostGIS tags exact walking/driving distances \u2014 1.51 km East Austin, 4.96 km Mueller \u2014 alongside 75.5% ScaNN and 16.55 BM25. Finally, we open the live PostgreSQL EXPLAIN plan and verify the exact 3-way RRF sort formula: text vector + BM25 + image vector!", "[PLAY VIDEO 3 \u2014 01:10] Here is our dedicated Hybrid AI Search Bench running live SQL. Query 1 searches across all domains for 'breathable emerald linen outfit for rooftop dinner' and surfaces ranked ScaNN + BM25 + RRF scores cleanly. Query 2 filters Food for 'spicy gluten-free peanut-free rooftop Thai Indian curry' \u2014 watch that latency pill: 268.7 milliseconds! #1 Siam Ember Rooftop hits 72.5% ScaNN AND 20.861 BM25, followed by Deccan Spice Room (68.1% / 17.636) \u2014 and notice the 'Rerank w/ ai.rank()' toggle right next to it! Next we see Aarav's Austin Summit trip (66\u00b0F), where shifting GPS automatically re-ranks Austin spots to #1, verify our live PG 18 extensions, and finish on the 24 documented OpenAPI endpoints.", "Every number on this slide was measured live on our 1-vCPU AlloyDB Express instance in us-west1: 1.2 ms pooled mTLS connector, 29 ms Aarav Top-100 DB read, 207 ms warm embedding, 268.7 ms live SQL hybrid query (492 ms warm HTTP end-to-end), and 5.76 seconds for full raw photo upload + multimodal RRF. On the bottom right are the real search-related rough edges we logged for Category 5 (Best Friction Log) \u2014 most notably F4, where gemini-embedding-2 ignored out_dimensions=>768 and returned 3072 dims, which caused F8 (ScaNN build timeout on 1 vCPU). Writing a 3-line Matryoshka L2-normalization SQL helper fixed both and dropped index build under a second!", "To wrap up: for any retail, travel, or marketplace customer already running PostgreSQL, AlloyDB Express turns a fragile 4-service search architecture into one clean SQL query \u2014 with zero sync lag, 6-second setup, and $0 idle auto-pause. Inside this folder you'll find the full 3-minute-15-second silent video, 3 modular short clips, this deck, and our full Friction Log. Thank you \u2014 happy to run any live search query you'd like!"];
@@ -482,6 +503,27 @@ Limit (cost=397.83..448.48 rows=4 width=829)
       else if (e.key === "End") show(slides.length - 1);
       else if (e.key === "n" || e.key === "N") toggleNotes();
     });
+
+    // NARRATED_JS_START
+    function openNarrated() {
+      document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch(e) {} });
+      const m = document.getElementById("narratedModal");
+      if (m) m.style.display = "flex";
+    }
+    function closeNarrated() {
+      document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch(e) {} });
+      const m = document.getElementById("narratedModal");
+      if (m) m.style.display = "none";
+    }
+    function seekNarrated(sec) {
+      const v = document.getElementById("vidNarrated");
+      if (!v) return;
+      v.currentTime = sec;
+      v.play().catch(() => {});
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeNarrated(); });
+    // NARRATED_JS_END
+
     show(0);
   </script>
 </body>

@@ -173,7 +173,8 @@
       <button class="abtn" data-range="7,7" onclick="show(7)">Summary</button>
     </div>
     <div class="controls">
-      <button class="tbtn master" onclick="openMaster()" title="Play combined full silent master video">▶ Full 03:10</button>
+      <!-- NARRATED_BTN_START --><button class="tbtn" style="background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#04131a;border-color:#38bdf8;font-weight:800;" onclick="openNarrated()" title="Watch full voice-over presentation by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)">🔊 Narrated 03:50</button><!-- NARRATED_BTN_END -->
+      <button class="tbtn master" onclick="openMaster()" title="Play combined full silent master video">▶ Silent 03:10</button>
       <button class="tbtn" onclick="go(-1)">←</button>
       <span id="counter" style="font-family:var(--mono);color:var(--acc-l);min-width:42px;text-align:center;">1 / 8</span>
       <button class="tbtn" onclick="go(1)">→</button>
@@ -208,7 +209,7 @@
           </div>
         </div>
       </div>
-      <div class="sfoot"><span>Featuring Aarav Sharma (San Francisco 47°F · Warm Autumn) · Press <b>N</b> for plain-English voice-over script · Click <b>▶ Full 03:10</b> for master video</span><span>1 / 8</span></div>
+      <div class="sfoot"><span>Featuring Aarav Sharma (San Francisco 47°F · Warm Autumn) · Press <b>N</b> for plain-English voice-over script · Click <b>▶ Silent 03:10</b> for master video</span><span>1 / 8</span></div>
     </section>
 
     
@@ -372,16 +373,16 @@ google_columnar_engine.enable_iceberg_predicate_pushdown = on
             <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;flex:1;min-height:0;">
               <table class="ft tall" style="font-size:clamp(7.2px,0.70vw,9.8px);">
                 <thead><tr><th>ID</th><th>Sev</th><th>What We Hit (Verified Live)</th><th>Workaround Applied</th></tr></thead>
-                <tbody><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F14</td><td><span class="sev crit">CRITICAL</span></td><td>google_columnar_engine_add(iceberg, force_foreground=&gt;true) spawns 2 workers on 1-vCPU Express, wedges PG (state stays READY!) &amp; fails restart!</td><td style="color:var(--green-l);">Skip force_foreground! Normal SELECT already uses Columnar Engine (301.5 ms). Full C++ logs &amp; op IDs in FRICTION_LOG.md.</td></tr><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F12</td><td><span class="sev high">HIGH</span></td><td>Direct Iceberg authenticates as per-cluster SA (c-...@gcp-sa-alloydb), NOT project agent service-&lt;NUM&gt;@ (caused 403).</td><td style="color:var(--green-l);">Auto-discover via gcloud clusters describe --format=&#x27;value(serviceAccountEmail)&#x27;.</td></tr><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F13</td><td><span class="sev med">MEDIUM</span></td><td>Iceberg NOT NULL schema parity is deferred until SELECT time — CREATE TABLE succeeded then queries failed!</td><td style="color:var(--green-l);">Match NOT NULL strictly against Iceberg required=true Avro fields in DDL.</td></tr><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F15</td><td><span class="sev med">LOW</span></td><td>Enabling google_columnar_engine.enable_iceberg_reads triggered a ~55s warm-pool flag restart; no CLI flags list (F11).</td><td style="color:var(--green-l);">Provision flags up-front in create_express.py; verify via SHOW commands.</td></tr></tbody>
+                <tbody><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F14</td><td><span class="sev crit">CRITICAL</span></td><td>google_columnar_engine_add(iceberg, force_foreground=&gt;true) spawns 2 workers on 1-vCPU Express, wedges PG (state stays READY!) &amp; fails restart!</td><td style="color:var(--green-l);">Skip force_foreground! Normal SELECT already uses Columnar Engine (301.5 ms). Full C++ logs &amp; op IDs in <a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a>.</td></tr><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F12</td><td><span class="sev high">HIGH</span></td><td>Direct Iceberg authenticates as per-cluster SA (c-...@gcp-sa-alloydb), NOT project agent service-&lt;NUM&gt;@ (caused 403).</td><td style="color:var(--green-l);">Auto-discover via gcloud clusters describe --format=&#x27;value(serviceAccountEmail)&#x27;.</td></tr><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F13</td><td><span class="sev med">MEDIUM</span></td><td>Iceberg NOT NULL schema parity is deferred until SELECT time — CREATE TABLE succeeded then queries failed!</td><td style="color:var(--green-l);">Match NOT NULL strictly against Iceberg required=true Avro fields in DDL.</td></tr><tr><td style="font-family:var(--mono);font-weight:800;color:#fff;">F15</td><td><span class="sev med">LOW</span></td><td>Enabling google_columnar_engine.enable_iceberg_reads triggered a ~55s warm-pool flag restart; no CLI flags list (F11).</td><td style="color:var(--green-l);">Provision flags up-front in create_express.py; verify via SHOW commands.</td></tr></tbody>
               </table>
             </div>
             <div class="card" style="border-color:var(--amber);background:rgba(245,158,11,0.08);color:var(--amber-l);font-weight:700;flex-shrink:0;padding:8px 11px;">
-              📝 Full 18-item Friction Log (1 Critical · 6 High · 7 Medium · 4 Low) with exact repro SQL, C++ logs &amp; GCP op IDs in repo root <code>FRICTION_LOG.md</code> — attach for Category 5!
+              📝 Full 18-item Friction Log (1 Critical · 6 High · 7 Medium · 4 Low) with exact repro SQL, C++ logs &amp; GCP op IDs in repo root <code><a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a></code> — attach for Category 5!
             </div>
           </div>
         </div>
       </div>
-      <div class="sfoot"><span>Cat 3 · Apache Iceberg · Full evidence in FRICTION_LOG.md · 5/5 pytest passed on rev 00006-jb4</span><span>7 / 8</span></div>
+      <div class="sfoot"><span>Cat 3 · Apache Iceberg · Full evidence in <a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a> · 5/5 pytest passed on rev 00006-jb4</span><span>7 / 8</span></div>
     </section>
 
     <!-- SLIDE 8: BUSINESS VALUE & CHECKLIST -->
@@ -407,7 +408,7 @@ google_columnar_engine.enable_iceberg_predicate_pushdown = on
           </div>
           <div class="card" style="border-color:var(--acc2);padding:10px 12px;display:flex;flex-direction:column;gap:6px;">
             <h4 style="color:var(--acc2-l);letter-spacing:0.04em;">📦 STANDALONE SUBMISSION KIT</h4>
-            <div class="card" style="background:var(--card2);padding:6px 9px;">✅ Silent Full Video (03:10 — inside 3–5 min rule!): videos/00_cat3_apache_iceberg_full_silent.mp4</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ 3 Modular Silent Clips: 01_aarav_trends (1:00) · 02_travel_cohorts (1:02) · 03_50k_htap_join (1:08)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Focused 8-Slide Decks: AuraRec_Cat3_Apache_Iceberg.pptx + interactive HTML (Press-N notes)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Plain-English Voice-Over Script: SPEAKER_NOTES_VOICEOVER.md (with Library analogy!)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Bonus Cat. 5 Friction Log: attach repo root FRICTION_LOG.md (CRITICAL F14 + F12/F13/F15!)</div>
+            <div class="card" style="background:var(--card2);padding:6px 9px;">✅ Silent Full Video (03:10 — inside 3–5 min rule!): videos/00_cat3_apache_iceberg_full_silent.mp4</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ 3 Modular Silent Clips: 01_aarav_trends (1:00) · 02_travel_cohorts (1:02) · 03_50k_htap_join (1:08)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Focused 8-Slide Decks: AuraRec_Cat3_Apache_Iceberg.pptx + interactive HTML (Press-N notes)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Plain-English Voice-Over Script: SPEAKER_NOTES_VOICEOVER.md (with Library analogy!)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Bonus Cat. 5 Friction Log: bundled <a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a> (CRITICAL F14 + F12/F13/F15!)</div>
             <button class="tbtn master" style="padding:6px;margin-top:auto;" onclick="openMaster()">▶ Play Full Combined Video (03:10 · 6.07 MB)</button>
           </div>
         </div>
@@ -441,6 +442,26 @@ google_columnar_engine.enable_iceberg_predicate_pushdown = on
       </div>
     </div>
   </div>
+
+
+  <!-- NARRATED_MODAL_START -->
+  <div id="narratedModal" style="display:none;position:fixed;inset:0;background:rgba(4,7,14,0.90);z-index:120;align-items:center;justify-content:center;padding:18px;" onclick="if(event.target===this)closeNarrated()">
+    <div style="width:min(1040px,95vw);background:#121826;border:2px solid #38bdf8;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <b style="color:#7dd3fc;font-size:12.8px;">🔊 Full Narrated Presentation (03:50 · 10.87 MB) — Presented by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)</b>
+        <button class="tbtn" onclick="closeNarrated()">✕ Close (Esc)</button>
+      </div>
+      <video id="vidNarrated" controls preload="metadata" poster="images/03-apache-iceberg_narrated_poster.png" style="width:100%;max-height:68vh;border-radius:8px;background:#000;">
+        <source src="AuraRec_Cat3_Apache_Iceberg_Narrated_Presentation.mp4" type="video/mp4" />
+      </video>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:10.5px;color:#93a2bd;font-weight:700;">Jump:</span>
+        <button class="tbtn" onclick="seekNarrated(0.0)">00:00 · PART 1 · INTRO</button><button class="tbtn" onclick="seekNarrated(21.3)">00:21 · PART 1 · CONCEPT</button><button class="tbtn" onclick="seekNarrated(55.2)">00:55 · PART 2 · ARCHITECTURE</button><button class="tbtn" onclick="seekNarrated(84.2)">01:24 · PART 3 · FEATURES & SQL</button><button class="tbtn" onclick="seekNarrated(120.6)">02:01 · PART 3 · LIVE PROOF</button><button class="tbtn" onclick="seekNarrated(166.6)">02:47 · PART 4 · ANALYSIS</button><button class="tbtn" onclick="seekNarrated(214.1)">03:34 · PART 5 · THANK YOU</button>
+        <span style="margin-left:auto;font-family:monospace;font-size:10.5px;color:#7dd3fc;">https://github.com/ramgopisetty/AuraRec.git</span>
+      </div>
+    </div>
+  </div>
+  <!-- NARRATED_MODAL_END -->
 
   <script>
     const NOTES = ["Hello! I'm submitting AuraRec Lakehouse HTAP for Category 3: Direct Apache Iceberg Access. Every real recommendation engine hits the same wall: live data (users, products, clicks from 2 seconds ago) lives in PostgreSQL, while massive historical clickstreams live in a Cloud Storage data lake. Usually merging them requires fragile nightly ETL pipelines and duplicate storage. With AlloyDB Express's Direct Apache Iceberg Access, we read 50,000+ Iceberg v2 Parquet rows straight off Cloud Storage \u2014 zero ETL, zero copies \u2014 and join them live with operational PostgreSQL tables in 583.7 milliseconds! Let's see how that shows up for Aarav first.", "[PLAY VIDEO 1 \u2014 01:00] Meet Aarav in San Francisco (47\u00b0F). On his calm '/for-you' page, see that emerald pill in the corner \u2014 'Trending in San Francisco'? That wasn't hardcoded or ETL'd; it comes directly from Apache Iceberg v2 Parquet files sitting in Google Cloud Storage! Every item in his 'Today's Plan' trio is boosted by real cohort demand. Now open the Admin Lookbook: right in the header it shows 'Iceberg HTAP (797 cohort events)' plus a one-click 'Iceberg Surging' filter pill. Look at the shoppable cards \u2014 real lakehouse lift and CTR badges right next to Buy links (+26% / 37% CTR, +50% / 64% CTR), and in Ranked List (#1\u2013#100), every row shows its Iceberg lift in 45 ms DB!", "Here's the simplest way to explain Direct Apache Iceberg Access \u2014 think of a Public Library. The old ETL way is like photocopying 50,000 books onto your desk every single night: slow, expensive, and already out of date by morning! With AlloyDB Express, we simply point a PostgreSQL table at our Cloud Storage bucket using `USING iceberg`. AlloyDB acts like a smart reader: it opens the book straight off the shelf, jumps directly to the right city and season chapter using predicate pushdown, scans only the columns it needs inside the 400 MB Columnar Engine, and merges it with live clicks from 2 seconds ago. Plus those open Parquet files stay 100% shareable with BigQuery and Spark!", "Here is our exact Iceberg configuration and WHERE each feature shows up: We host two live Iceberg v2 Snappy Parquet tables (with Avro manifests and zero delete files) in a private us-west1 GCS bucket: `iceberg_user_interactions` (50,000 rows, 1.0 MB) and `iceberg_regional_trends` (1,560 rows, 39 KB). We enable three flags: the 400 MB Columnar Engine, `enable_iceberg_reads`, and `enable_iceberg_predicate_pushdown`, secured via read-only IAM on the cluster's own service account. Look at the real SQL at the bottom \u2014 standard `CREATE TABLE ... USING iceberg`, then a completely ordinary 3-way JOIN across GCS Iceberg, `catalog_items`, and live `user_feedback`!", "[PLAY VIDEO 2 \u2014 01:02] One of the coolest things about zero-ETL Iceberg is watching the cohort slice shift when a user travels. At home in San Francisco (47\u00b0F winter), Aarav's picks are backed by 797 winter-SF Iceberg cohort events. Click once onto his Austin, TX Summit trip (66\u00b0F mild spring): instantly the active cohort shifts to 890 Austin Iceberg events and surfaces local Austin conference & dining favorites! Tap 'Plan Future Travel' \u2014 enter Tokyo or any city, and AlloyDB queries GCS Iceberg live and writes a brand-new Top-100 in around one second. Check the Audit Log (20 ms DB): Chicago took 0.94s, Austin 1.02s, SF 1.30s \u2014 zero ETL batch pipelines! And even the Virtual Try-On modal displays '+26.4% Iceberg Lift' right above the 4 store links.", "[PLAY VIDEO 3 \u2014 01:08] Now let's look directly under the hood at the live 50K Iceberg HTAP tab! First, the architecture diagram: GCS Parquet -> USING iceberg -> 400 MB Columnar Engine -> live PG OLTP join. Now the real live screen: 50,000 zero-ETL rows \u00b7 583.7 ms 3-way HTAP join \u00b7 400 MB Columnar Engine! Look at Row #1 in the Live HTAP Join table on the right: 'Espresso Tech-Wool Overshirt & Terracotta Tee' \u2014 49 Iceberg events, 81.6% CTR, $672 historical revenue \u2014 that's literally one of Aarav's own Try-On outfits! Scroll down to inspect all seasonal trends (+66.2% surging) and live database flags. Then see the '+56.5% \u00b7 72% engagement' boost fused with fresh OLTP sentiment, and verify the real PostgreSQL EXPLAIN showing Hash Left Joins on both Iceberg tables!", "Here are our verified live GCS measurements \u2014 remember, ZERO of those 51,560 rows live inside PostgreSQL storage: 301.5 ms for a 50K filtered aggregate, 513 ms full `COUNT(*)`, 583.7 ms for our live 3-way HTAP join, and 0.94s\u20131.30s for complete city-travel recomputation! Also don't miss our Category 5 Friction Log on the right \u2014 we hit a CRITICAL production-grade bug (F14) while stress-testing Iceberg on 1-vCPU Express: calling `google_columnar_engine_add(..., force_foreground=>true)` spawns 2 workers, wedges Postgres while status still reads READY, and blocks restarts! Our workaround \u2014 simply skip force-load because normal SELECT already uses the Columnar Engine at 301.5 ms \u2014 plus F12 (per-cluster SA IAM) and F13 (deferred NOT NULL parity) are fully documented with C++ logs and GCP op IDs!", "To summarize: Direct Apache Iceberg Access on AlloyDB Express eliminates an entire layer of ETL infrastructure. Store shared open Parquet history once in Cloud Storage, join it live with operational PostgreSQL transactions in half a second, spin it up in 6 seconds, and pay $0 when idle. This folder includes our full 3-minute-10-second silent video, 3 short clips, this deck, plain-English voice-over script, and we've attached our Friction Log with CRITICAL finding F14. Thank you \u2014 happy to run a live Iceberg query for any city and season!"];
@@ -484,6 +505,27 @@ google_columnar_engine.enable_iceberg_predicate_pushdown = on
       else if (e.key === "End") show(slides.length - 1);
       else if (e.key === "n" || e.key === "N") toggleNotes();
     });
+
+    // NARRATED_JS_START
+    function openNarrated() {
+      document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch(e) {} });
+      const m = document.getElementById("narratedModal");
+      if (m) m.style.display = "flex";
+    }
+    function closeNarrated() {
+      document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch(e) {} });
+      const m = document.getElementById("narratedModal");
+      if (m) m.style.display = "none";
+    }
+    function seekNarrated(sec) {
+      const v = document.getElementById("vidNarrated");
+      if (!v) return;
+      v.currentTime = sec;
+      v.play().catch(() => {});
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeNarrated(); });
+    // NARRATED_JS_END
+
     show(0);
   </script>
 </body>

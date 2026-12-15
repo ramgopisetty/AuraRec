@@ -173,7 +173,8 @@
       <button class="abtn" data-range="7,7" onclick="show(7)">Summary</button>
     </div>
     <div class="controls">
-      <button class="tbtn master" onclick="openMaster()" title="Play combined full silent master video">▶ Full 03:20</button>
+      <!-- NARRATED_BTN_START --><button class="tbtn" style="background:linear-gradient(135deg,#a78bfa,#0ea5e9);color:#04131a;border-color:#a78bfa;font-weight:800;" onclick="openNarrated()" title="Watch full voice-over presentation by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)">🔊 Narrated 03:46</button><!-- NARRATED_BTN_END -->
+      <button class="tbtn master" onclick="openMaster()" title="Play combined full silent master video">▶ Silent 03:20</button>
       <button class="tbtn" onclick="go(-1)">←</button>
       <span id="counter" style="font-family:var(--mono);color:var(--acc-l);min-width:42px;text-align:center;">1 / 8</span>
       <button class="tbtn" onclick="go(1)">→</button>
@@ -208,7 +209,7 @@
           </div>
         </div>
       </div>
-      <div class="sfoot"><span>Featuring Aarav Sharma (San Francisco 47°F · Warm Autumn) · Press <b>N</b> for plain-English voice-over script · Click <b>▶ Full 03:20</b> for master video</span><span>1 / 8</span></div>
+      <div class="sfoot"><span>Featuring Aarav Sharma (San Francisco 47°F · Warm Autumn) · Press <b>N</b> for plain-English voice-over script · Click <b>▶ Silent 03:20</b> for master video</span><span>1 / 8</span></div>
     </section>
 
     
@@ -372,12 +373,12 @@ OFF: Index Scan (item_id = ANY(..)) (cost=0.14..6250111.94)</div>
               </table>
             </div>
             <div class="card" style="border-color:var(--amber);background:rgba(245,158,11,0.08);color:var(--amber-l);font-weight:700;flex-shrink:0;padding:8px 11px;">
-              📝 Full 18-item Friction Log (1 Critical · 6 High · 7 Medium · 4 Low) with exact repro SQL, C++ logs &amp; GCP op IDs in repo root <code>FRICTION_LOG.md</code> — attach for Category 5!
+              📝 Full 18-item Friction Log (1 Critical · 6 High · 7 Medium · 4 Low) with exact repro SQL, C++ logs &amp; GCP op IDs in repo root <code><a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a></code> — attach for Category 5!
             </div>
           </div>
         </div>
       </div>
-      <div class="sfoot"><span>Cat 2 · AI Functions · Full evidence in FRICTION_LOG.md · 5/5 pytest passed on rev 00006-jb4</span><span>7 / 8</span></div>
+      <div class="sfoot"><span>Cat 2 · AI Functions · Full evidence in <a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a> · 5/5 pytest passed on rev 00006-jb4</span><span>7 / 8</span></div>
     </section>
 
     <!-- SLIDE 8: BUSINESS VALUE & CHECKLIST -->
@@ -403,7 +404,7 @@ OFF: Index Scan (item_id = ANY(..)) (cost=0.14..6250111.94)</div>
           </div>
           <div class="card" style="border-color:var(--acc2);padding:10px 12px;display:flex;flex-direction:column;gap:6px;">
             <h4 style="color:var(--acc2-l);letter-spacing:0.04em;">📦 STANDALONE SUBMISSION KIT</h4>
-            <div class="card" style="background:var(--card2);padding:6px 9px;">✅ Silent Full Video (03:20 — inside 3–5 min rule!): videos/00_cat2_ai_functions_full_silent.mp4</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ 3 Modular Silent Clips: 01_aarav_tryon (1:08) · 02_seven_sql_fns (1:06) · 03_smart_batching_25x (1:06)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Focused 8-Slide Decks: AuraRec_Cat2_AI_Functions.pptx + interactive HTML (Press-N notes)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Plain-English Voice-Over Script: SPEAKER_NOTES_VOICEOVER.md (with Express Bus analogy!)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Bonus Cat. 5 Friction Log: attach repo root FRICTION_LOG.md (F3, F5, F6, F16, F17 + 13 more)</div>
+            <div class="card" style="background:var(--card2);padding:6px 9px;">✅ Silent Full Video (03:20 — inside 3–5 min rule!): videos/00_cat2_ai_functions_full_silent.mp4</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ 3 Modular Silent Clips: 01_aarav_tryon (1:08) · 02_seven_sql_fns (1:06) · 03_smart_batching_25x (1:06)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Focused 8-Slide Decks: AuraRec_Cat2_AI_Functions.pptx + interactive HTML (Press-N notes)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Plain-English Voice-Over Script: SPEAKER_NOTES_VOICEOVER.md (with Express Bus analogy!)</div><div class="card" style="background:var(--card2);padding:6px 9px;">✅ Bonus Cat. 5 Friction Log: bundled <a href="FRICTION_LOG.md" target="_blank" style="color:#fcd34d;text-decoration:underline;font-weight:700;">FRICTION_LOG.md ↗</a> (F3, F5, F6, F16, F17 + 13 more)</div>
             <button class="tbtn master" style="padding:6px;margin-top:auto;" onclick="openMaster()">▶ Play Full Combined Video (03:20 · 6.84 MB)</button>
           </div>
         </div>
@@ -437,6 +438,26 @@ OFF: Index Scan (item_id = ANY(..)) (cost=0.14..6250111.94)</div>
       </div>
     </div>
   </div>
+
+
+  <!-- NARRATED_MODAL_START -->
+  <div id="narratedModal" style="display:none;position:fixed;inset:0;background:rgba(4,7,14,0.90);z-index:120;align-items:center;justify-content:center;padding:18px;" onclick="if(event.target===this)closeNarrated()">
+    <div style="width:min(1040px,95vw);background:#121826;border:2px solid #a78bfa;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <b style="color:#ddd6fe;font-size:12.8px;">🔊 Full Narrated Presentation (03:46 · 9.83 MB) — Presented by Ramesh Gopisetty (PSO – Strategic Cloud Engineer)</b>
+        <button class="tbtn" onclick="closeNarrated()">✕ Close (Esc)</button>
+      </div>
+      <video id="vidNarrated" controls preload="metadata" poster="images/02-ai-functions_narrated_poster.png" style="width:100%;max-height:68vh;border-radius:8px;background:#000;">
+        <source src="AuraRec_Cat2_AI_Functions_Narrated_Presentation.mp4" type="video/mp4" />
+      </video>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:10.5px;color:#93a2bd;font-weight:700;">Jump:</span>
+        <button class="tbtn" onclick="seekNarrated(0.0)">00:00 · PART 1 · INTRO</button><button class="tbtn" onclick="seekNarrated(20.5)">00:21 · PART 1 · CONCEPT</button><button class="tbtn" onclick="seekNarrated(56.0)">00:56 · PART 2 · ARCHITECTURE</button><button class="tbtn" onclick="seekNarrated(90.2)">01:30 · PART 3 · 7 AI FNS</button><button class="tbtn" onclick="seekNarrated(123.5)">02:03 · PART 3 · LIVE PROOF</button><button class="tbtn" onclick="seekNarrated(168.0)">02:48 · PART 4 · ANALYSIS</button><button class="tbtn" onclick="seekNarrated(210.5)">03:31 · PART 5 · THANK YOU</button>
+        <span style="margin-left:auto;font-family:monospace;font-size:10.5px;color:#7dd3fc;">https://github.com/ramgopisetty/AuraRec.git</span>
+      </div>
+    </div>
+  </div>
+  <!-- NARRATED_MODAL_END -->
 
   <script>
     const NOTES = ["Hello! I'm submitting AuraRec's SQL AI Brain for Category 2: AI Functions \u2014 including the Smart Batching bonus! Most apps pull data out of PostgreSQL, loop through slow Python LLM calls, and try to write results back. We did the exact opposite: we run ALL SEVEN native Gemini AI functions directly inside AlloyDB Express PostgreSQL 18.4 SQL, accelerate 100-row batches with Smart Batching (25\u00d7 lower planner cost!), and upgraded cleanly to GA Gemini 4 Neon (25% cheaper than deprecated Argon, zero legacy 2.5!). Let's start by seeing what it feels like for Aarav.", "[PLAY VIDEO 1 \u2014 01:08] Meet Aarav in San Francisco (47\u00b0F). On '/for-you', AI wrote a clean one-sentence stylist note tailored to his Warm Autumn palette. He taps 'On Me' \u2014 and Gemini 3.1 Flash-Lite Image renders Aarav wearing the Cognac Suede jacket right on a San Francisco street! On '/lookbook', notice the 'Smart-Batch AI (100)' button \u2014 one click validates 100 catalog rows with ai.if() in SQL. Open the Try-On modal: 3.1-flash-lite-image generates fresh looks in 3.71 seconds (3.1\u00d7 faster than old 2.5!), with a 3-model live picker right inside the dialog. All 4 of Aarav's looks stay cached in AlloyDB + Cloud Storage for 255 ms warm reloads.", "Here are the two big design ideas that make in-SQL AI genuinely practical for real apps. First, Smart Batching \u2014 think of the 'Express Bus' analogy. Checking 100 items row-by-row sends 100 tiny taxis to the AI endpoint (~12.5 million planner cost). Turning on one AlloyDB flag puts all 100 items on ONE express bus: Custom Scan (AIFunctionApply) \u2014 dropping planner cost 25\u00d7 and running 6, 12, 36, or 50 rows in a flat ~21 seconds! Second, we combine that with the 'Restaurant Kitchen Prep' pattern (above) and Adaptive Batching: direct scalar SQL (797 ms) for \u226425 interactive rows, Smart Batching for bulk 100-row Top-100 prep offline, so Aarav's clicks take just 29 ms!", "Here is every single one of our 7 SQL AI functions and exactly WHERE it powers the UI: (1) ai.extract() pulls structured JSON (colors, fabrics, allergens) from messy user notes; (2) ai.classify() tags Smart Casual / Spicy-Bold; (3) ai.if() is our allergy & weather safety gate (and runs in 100-row Smart Batching!); (4) ai.rank() scores picks 1\u201310; (5) ai.generate() writes the full personalized Day Plan; (6) ai.analyze_sentiment() tags every Like/Save/Skip right inside the OLTP feedback write; and (7) ai.summarize() writes editorial taglines! Look at the bottom SQL \u2014 zero LangChain, zero JSON parsing boilerplate, pure PostgreSQL 18.", "[PLAY VIDEO 2 \u2014 01:06] Let's watch all 7 SQL AI functions execute live on Google Cloud. First, we upload a photo and a messy note: 'love spicy Thai, strictly avoid peanuts!'. Right away you see ai.extract() JSON pills, ai.classify() Style & Cuisine tags, and ai.generate() writing a cohesive personalized Day Plan. Scroll down to outfits: ai.if() passes matching items in green and FLAGS an unsuitable outfit in red, ai.rank() scores 7.5/10, and clicking Like fires ai.analyze_sentiment() = 'positive' live! Scroll to food: strict allergen gating + ai.rank() 9.5/10. Finally, open AI Enrichment: ai.classify() + ai.extract() JSON + ai.summarize() tagline \u2014 three Gemini functions in ONE single SQL SELECT!", "[PLAY VIDEO 3 \u2014 01:06] Now for the Smart Batching bonus! On our Smart Batching Lab, we evaluate 50 catalog rows with enable_ai_function_acceleration ON versus OFF \u2014 exact same SQL! Look at the side-by-side EXPLAIN: ON uses Custom Scan (AIFunctionApply) at cost 500,029; OFF uses row-by-row Index Scan at 6,250,111 \u2014 12.5\u00d7 lower at 50 rows, and 25\u00d7 lower at 100 rows! Combined with Kitchen Prep, offline batching gives Aarav 29 ms storefront reads, and every batch job + EXPLAIN plan is audited inside AlloyDB (20 ms query). Look at our measured scaling curve: 6, 12, 36, and 50 rows are completely flat at ~20.9 seconds, crossing over scalar around 33 rows!", "Here's the full empirical matrix we verified live on Dec 14, 2026 \u2014 including every Gemini 4 tier (`neon` at $3/$15 is 25% cheaper than deprecated `argon` at $4/$20, and `hydrogen` is $1.50/$7.50!). Notice our 5 biggest AI-function Friction Log discoveries on the right: F16 (model_info_view only listed deprecated Argon, hiding cheaper GA Neon \u2014 yet Neon worked directly in SQL with zero create_model()!), F5 (~20s fixed batch startup overhead -> Adaptive Batching), F6 (subquery LIMIT silently kills AIFunctionApply!), F3 (retired 2.5-flash still listed -> 404), and F17 (Gemini 4 thinking_level=LOW + 1536 token floor). That's real engineering telemetry for the AlloyDB AI team.", "Bottom line: AlloyDB Express turns every SQL engineer into an AI engineer \u2014 no glue pipelines, full governance, 25\u00d7 lower batch planner cost, 25% cheaper Gemini 4 Neon tokens, and $0 idle auto-pause. Inside this folder you have the 3-minute-20-second silent video, 3 short focused clips, this deck, plain-English voice-over script, and our Friction Log. Thank you \u2014 happy to toggle Smart Batching live!"];
@@ -480,6 +501,27 @@ OFF: Index Scan (item_id = ANY(..)) (cost=0.14..6250111.94)</div>
       else if (e.key === "End") show(slides.length - 1);
       else if (e.key === "n" || e.key === "N") toggleNotes();
     });
+
+    // NARRATED_JS_START
+    function openNarrated() {
+      document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch(e) {} });
+      const m = document.getElementById("narratedModal");
+      if (m) m.style.display = "flex";
+    }
+    function closeNarrated() {
+      document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch(e) {} });
+      const m = document.getElementById("narratedModal");
+      if (m) m.style.display = "none";
+    }
+    function seekNarrated(sec) {
+      const v = document.getElementById("vidNarrated");
+      if (!v) return;
+      v.currentTime = sec;
+      v.play().catch(() => {});
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeNarrated(); });
+    // NARRATED_JS_END
+
     show(0);
   </script>
 </body>
